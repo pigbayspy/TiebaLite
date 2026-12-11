@@ -168,7 +168,6 @@ dependencies {
     kapt(libs.androidx.hilt.compiler)
 
     implementation(libs.accompanist.drawablepainter)
-    implementation(libs.accompanist.insets.ui)
     implementation(libs.accompanist.placeholder.material)
     implementation(libs.accompanist.navigation.material)
 
