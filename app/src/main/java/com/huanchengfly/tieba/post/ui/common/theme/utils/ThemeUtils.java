@@ -31,8 +31,6 @@ import java.lang.reflect.Method;
 
 public class ThemeUtils {
     private static ThemeSwitcher mThemeSwitcher;
-    private static Field sRecycler;
-    private static Method sRecycleViewClearMethod;
     private static Field sRecyclerBin;
     private static Method sListViewClearMethod;
 
@@ -145,10 +143,10 @@ public class ThemeUtils {
             }
             if (view instanceof RecyclerView) {
                 try {
-                    sRecycler = RecyclerView.class.getDeclaredField("mRecycler");
+                    Field sRecycler = RecyclerView.class.getDeclaredField("mRecycler");
                     sRecycler.setAccessible(true);
-                    sRecycleViewClearMethod = Class.forName("androidx.recyclerview.widget.RecyclerView$Recycler")
-                            .getDeclaredMethod("clear");
+                    Method sRecycleViewClearMethod = Class.forName("androidx.recyclerview.widget.RecyclerView$Recycler")
+                        .getDeclaredMethod("clear");
                     sRecycleViewClearMethod.setAccessible(true);
                     sRecycleViewClearMethod.invoke(sRecycler.get(view));
                 } catch (NoSuchMethodException e) {

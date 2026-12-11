@@ -26,12 +26,6 @@ public class OperationManager implements TextWatcher {
         this.editText = editText;
     }
 
-    public static OperationManager setup(EditText editText) {
-        OperationManager mgr = new OperationManager(editText);
-        editText.addTextChangedListener(mgr);
-        return mgr;
-    }
-
     public OperationManager disable() {
         enable = false;
         return this;
@@ -142,7 +136,7 @@ public class OperationManager implements TextWatcher {
     }
 
     private static class EditOperation implements Parcelable, Serializable {
-        public static final Creator<EditOperation> CREATOR = new Creator<EditOperation>() {
+        public static final Creator<EditOperation> CREATOR = new Creator<>() {
             @Override
             public EditOperation createFromParcel(Parcel source) {
                 return new EditOperation(source);
