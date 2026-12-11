@@ -5,9 +5,7 @@ import android.content.Context;
 import android.util.Log;
 import android.view.View;
 
-import androidx.appcompat.content.res.AppCompatResources;
 import androidx.appcompat.view.menu.MenuPopupHelper;
-import androidx.appcompat.widget.ListPopupWindow;
 import androidx.appcompat.widget.MenuPopupWindow;
 import androidx.appcompat.widget.PopupMenu;
 
@@ -19,38 +17,6 @@ import java.lang.reflect.Field;
 @SuppressLint("RestrictedApi")
 public class PopupUtil {
     private PopupUtil() {
-    }
-
-    public static void replaceBackground(ListPopupWindow listPopupWindow) {
-        try {
-            Field contextField = ListPopupWindow.class.getDeclaredField("mContext");
-            contextField.setAccessible(true);
-            Context context = (Context) contextField.get(listPopupWindow);
-            if (ThemeUtil.INSTANCE.getCurrentTheme().equals(ThemeUtil.THEME_TRANSLUCENT_LIGHT)) {
-                listPopupWindow.setBackgroundDrawable(
-                        ThemeUtils.tintDrawable(
-                                AppCompatResources.getDrawable(context, R.drawable.bg_popup),
-                                context.getResources().getColor(R.color.theme_color_background_light)
-                        )
-                );
-            } else if (ThemeUtil.INSTANCE.getCurrentTheme().equals(ThemeUtil.THEME_TRANSLUCENT_DARK)) {
-                listPopupWindow.setBackgroundDrawable(
-                        ThemeUtils.tintDrawable(
-                                AppCompatResources.getDrawable(context, R.drawable.bg_popup),
-                                context.getResources().getColor(R.color.theme_color_background_dark)
-                        )
-                );
-            } else {
-                listPopupWindow.setBackgroundDrawable(
-                        ThemeUtils.tintDrawable(
-                                AppCompatResources.getDrawable(context, R.drawable.bg_popup),
-                                ThemeUtils.getColorByAttr(context, R.attr.colorCard)
-                        )
-                );
-            }
-        } catch (NoSuchFieldException | IllegalAccessException e) {
-            e.printStackTrace();
-        }
     }
 
     private static void replaceBackground(PopupMenu popupMenu) {

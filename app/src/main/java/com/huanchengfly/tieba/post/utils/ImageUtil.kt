@@ -16,7 +16,6 @@ import android.net.Uri
 import android.os.Build
 import android.os.Environment
 import android.provider.MediaStore
-import android.text.TextUtils
 import android.util.Base64
 import android.webkit.URLUtil
 import android.widget.ImageView
@@ -183,37 +182,6 @@ object ImageUtil {
         try {
             srcChannel = src.channel
             dstChannel = dest.channel
-            srcChannel.transferTo(0, srcChannel.size(), dstChannel)
-        } catch (e: IOException) {
-            e.printStackTrace()
-            return false
-        }
-        try {
-            srcChannel.close()
-            dstChannel.close()
-        } catch (e: IOException) {
-            e.printStackTrace()
-        }
-        return true
-    }
-
-    fun copyFile(src: File?, dest: File?): Boolean {
-        if (src == null || dest == null) {
-            return false
-        }
-        if (dest.exists()) {
-            dest.delete()
-        }
-        try {
-            dest.createNewFile()
-        } catch (e: IOException) {
-            e.printStackTrace()
-        }
-        val srcChannel: FileChannel?
-        val dstChannel: FileChannel?
-        try {
-            srcChannel = FileInputStream(src).channel
-            dstChannel = FileOutputStream(dest).channel
             srcChannel.transferTo(0, srcChannel.size(), dstChannel)
         } catch (e: IOException) {
             e.printStackTrace()
@@ -411,35 +379,9 @@ object ImageUtil {
         }
     }
 
-    private fun checkGifFile(file: File) {
-        if (isGifFile(file)) {
-            val gifFile = File(file.parentFile, FileUtil.changeFileExtension(file.name, ".gif"))
-            if (gifFile.exists()) {
-                file.delete()
-            } else {
-                file.renameTo(gifFile)
-            }
-        }
-    }
-
     fun getPicId(picUrl: String?): String {
         val fileName = URLUtil.guessFileName(picUrl, null, "image/jpeg")
         return fileName.replace(".jpg", "")
-    }
-
-    @JvmStatic
-    fun getNonNullString(vararg strings: String?): String? {
-        for (url in strings) {
-            if (!TextUtils.isEmpty(url)) {
-                return url
-            }
-        }
-        return null
-    }
-
-    @JvmStatic
-    fun getRadiusPx(context: Context): Int {
-        return DisplayUtil.dp2px(context, getRadiusDp(context).toFloat())
     }
 
     private fun getRadiusDp(context: Context): Int {

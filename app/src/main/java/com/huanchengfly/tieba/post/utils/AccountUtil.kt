@@ -257,14 +257,6 @@ object AccountUtil {
         return account?.bduss
     }
 
-    @JvmStatic
-    fun getBdussCookie(): String? {
-        val bduss = getBduss()
-        return if (bduss != null) {
-            getBdussCookie(bduss)
-        } else null
-    }
-
     fun getBdussCookie(bduss: String): String {
         return "BDUSS=$bduss; Path=/; Max-Age=315360000; Domain=.baidu.com; Httponly"
     }

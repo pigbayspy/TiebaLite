@@ -7,12 +7,6 @@ import android.os.Build
 val Context.clipBoardManager
     get() = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
 
-fun Context.getClipBoardHtmlText(): String? {
-    val data = clipBoardManager.primaryClip ?: return null
-    val item = data.getItemAt(0)
-    return item?.coerceToHtmlText(this)
-}
-
 fun Context.getClipBoardText(): String? {
     val data = clipBoardManager.primaryClip ?: return null
     val item = data.getItemAt(0)

@@ -62,12 +62,6 @@ object DateTimeUtils {
         }
     }
 
-    private fun Calendar.clearTime() {
-        set(Calendar.HOUR_OF_DAY, 0)
-        set(Calendar.MINUTE, 0)
-        set(Calendar.SECOND, 0)
-    }
-
     @JvmStatic
     fun isToday(timestamp: Long): Boolean {
         val date = DateFormat.getDateInstance().format(timestamp)

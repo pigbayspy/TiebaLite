@@ -1,16 +1,12 @@
 package com.huanchengfly.tieba.post.utils
 
 import android.app.DownloadManager
-import android.content.ContentResolver
-import android.content.ContentUris
 import android.content.Context
 import android.net.Uri
 import android.os.Build
 import android.os.Environment
-import android.provider.DocumentsContract
 import android.provider.MediaStore
 import android.text.TextUtils
-import android.webkit.URLUtil
 import com.huanchengfly.tieba.post.R
 import com.huanchengfly.tieba.post.utils.PermissionUtils.PermissionData
 import com.huanchengfly.tieba.post.utils.PermissionUtils.askPermission
@@ -48,104 +44,6 @@ object FileUtil {
         }
     }
 
-    /**
-     * @param context 上下文对象
-     * @param dir     存储目录
-     * @return
-     */
-    fun getFilePath(context: Context, dir: String): String {
-        var directoryPath = ""
-        //判断SD卡是否可用
-        directoryPath = if (Environment.MEDIA_MOUNTED == Environment.getExternalStorageState()) {
-            context.getExternalFilesDir(dir)!!.absolutePath
-        } else {
-            context.filesDir.toString() + File.separator + dir
-        }
-        val file = File(directoryPath)
-        if (!file.exists()) {
-            file.mkdirs()
-        }
-        return directoryPath
-    }
-
-    fun getFilePathByUri(context: Context, uri: Uri): String? {
-        val path: String?
-        if (ContentResolver.SCHEME_FILE == uri.scheme) {
-            path = uri.path
-            return path
-        }
-        if (ContentResolver.SCHEME_CONTENT == uri.scheme) {
-            if (DocumentsContract.isDocumentUri(context, uri)) {
-                if (isExternalStorageDocument(uri)) {
-                    val docId = DocumentsContract.getDocumentId(uri)
-                    val split =
-                        docId.split(":".toRegex()).dropLastWhile { it.isEmpty() }.toTypedArray()
-                    val type = split[0]
-                    if ("primary".equals(type, ignoreCase = true)) {
-                        path = Environment.getExternalStorageDirectory().toString() + "/" + split[1]
-                        return path
-                    }
-                } else if (isDownloadsDocument(uri)) {
-                    val id = DocumentsContract.getDocumentId(uri)
-                    val contentUri = ContentUris.withAppendedId(
-                        Uri.parse("content://downloads/public_downloads"),
-                        java.lang.Long.valueOf(id)
-                    )
-                    path = getDataColumn(context, contentUri, null, null)
-                    return path
-                } else if (isMediaDocument(uri)) {
-                    val docId = DocumentsContract.getDocumentId(uri)
-                    val split =
-                        docId.split(":".toRegex()).dropLastWhile { it.isEmpty() }.toTypedArray()
-                    val type = split[0]
-                    var contentUri: Uri? = null
-                    if ("image" == type) {
-                        contentUri = MediaStore.Images.Media.EXTERNAL_CONTENT_URI
-                    } else if ("video" == type) {
-                        contentUri = MediaStore.Video.Media.EXTERNAL_CONTENT_URI
-                    } else if ("audio" == type) {
-                        contentUri = MediaStore.Audio.Media.EXTERNAL_CONTENT_URI
-                    }
-                    val selection = "_id=?"
-                    val selectionArgs = arrayOf(split[1])
-                    path = getDataColumn(context, contentUri, selection, selectionArgs)
-                    return path
-                }
-            }
-        }
-        return null
-    }
-
-    private fun getDataColumn(
-        context: Context,
-        uri: Uri?,
-        selection: String?,
-        selectionArgs: Array<String>?,
-    ): String? {
-        val column = "_data"
-        val projection = arrayOf(column)
-        context.contentResolver.query(uri!!, projection, selection, selectionArgs, null)
-            .use { cursor ->
-                if (cursor != null && cursor.moveToFirst()) {
-                    val column_index = cursor.getColumnIndexOrThrow(column)
-                    return cursor.getString(column_index)
-                }
-            }
-        return null
-    }
-
-    private fun isExternalStorageDocument(uri: Uri): Boolean {
-        return "com.android.externalstorage.documents" == uri.authority
-    }
-
-    private fun isDownloadsDocument(uri: Uri): Boolean {
-        return "com.android.providers.downloads.documents" == uri.authority
-    }
-
-    private fun isMediaDocument(uri: Uri): Boolean {
-        return "com.android.providers.media.documents" == uri.authority
-    }
-
     @JvmStatic
     fun getRealPathFromUri(context: Context, contentUri: Uri?): String {
         val proj = arrayOf(MediaStore.Images.Media.DATA)
@@ -157,11 +55,6 @@ object FileUtil {
             }
         }
         return ""
-    }
-
-    fun downloadBySystem(context: Context, fileType: Int, url: String?) {
-        val fileName = URLUtil.guessFileName(url, null, null)
-        downloadBySystem(context, fileType, url, fileName)
     }
 
     private fun downloadBySystemWithPermission(
@@ -244,27 +137,6 @@ object FileUtil {
             fos.write(content.toByteArray())
             fos.flush()
             fos.close()
-            return true
-        } catch (e: IOException) {
-            e.printStackTrace()
-        }
-        return false
-    }
-
-    fun writeFile(file: File, inputStream: InputStream): Boolean {
-        if (!file.exists() || !file.canWrite()) {
-            return false
-        }
-        try {
-            val fos = FileOutputStream(file)
-            val buffer = ByteArray(1024)
-            var byteCount: Int
-            while (inputStream.read(buffer).also { byteCount = it } != -1) {
-                fos.write(buffer, 0, byteCount)
-            }
-            fos.flush()
-            fos.close()
-            inputStream.close()
             return true
         } catch (e: IOException) {
             e.printStackTrace()

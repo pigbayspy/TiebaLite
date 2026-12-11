@@ -2,22 +2,18 @@ package com.huanchengfly.tieba.post.utils
 
 import android.app.Activity
 import android.content.Context
-import android.content.res.ColorStateList
 import android.graphics.Color
 import android.graphics.drawable.BitmapDrawable
 import android.os.Build
 import android.view.View
 import android.view.ViewGroup
 import android.webkit.WebView
-import android.widget.TextView
-import androidx.annotation.ColorInt
 import androidx.annotation.StyleRes
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableStateOf
 import androidx.coordinatorlayout.widget.CoordinatorLayout
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
-import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import com.github.panpf.sketch.fetch.newFileUri
 import com.github.panpf.sketch.request.DisplayRequest
 import com.github.panpf.sketch.request.DisplayResult
@@ -30,14 +26,12 @@ import com.huanchengfly.tieba.post.App.Companion.translucentBackground
 import com.huanchengfly.tieba.post.R
 import com.huanchengfly.tieba.post.activities.BaseActivity
 import com.huanchengfly.tieba.post.dataStore
-import com.huanchengfly.tieba.post.getBoolean
 import com.huanchengfly.tieba.post.getInt
 import com.huanchengfly.tieba.post.getString
 import com.huanchengfly.tieba.post.interfaces.BackgroundTintable
 import com.huanchengfly.tieba.post.putBoolean
 import com.huanchengfly.tieba.post.putString
 import com.huanchengfly.tieba.post.ui.common.theme.utils.ThemeUtils
-import com.huanchengfly.tieba.post.ui.widgets.theme.TintSwipeRefreshLayout
 import kotlinx.coroutines.launch
 import java.util.Locale
 
@@ -85,19 +79,6 @@ object ThemeUtil {
     val dataStore: DataStore<Preferences>
         get() = INSTANCE.dataStore
 
-    fun getTextColor(context: Context?): Int {
-        return ThemeUtils.getColorByAttr(context, R.attr.colorText)
-    }
-
-    @JvmStatic
-    fun getSecondaryTextColor(context: Context?): Int {
-        return ThemeUtils.getColorByAttr(context, R.attr.colorTextSecondary)
-    }
-
-    fun switchToNightMode(context: Activity) {
-        switchToNightMode(context, true)
-    }
-
     private fun refreshUI(activity: Activity?) {
         if (activity is BaseActivity) {
             activity.refreshUIIfNeed()
@@ -122,11 +103,6 @@ object ThemeUtil {
         }
         dataStore.putString(KEY_THEME, newTheme)
         themeState.value = newTheme
-    }
-
-    fun switchDynamicTheme() {
-        val currentUseDynamicTheme = dataStore.getBoolean(KEY_USE_DYNAMIC_THEME, false)
-        dataStore.putBoolean(KEY_USE_DYNAMIC_THEME, !currentUseDynamicTheme)
     }
 
     fun setUseDynamicTheme(useDynamicTheme: Boolean) {
@@ -157,37 +133,6 @@ object ThemeUtil {
         switchTheme(getOldTheme(), recordOldTheme = false)
         if (recreate) {
             refreshUI(context)
-        }
-    }
-
-    @JvmStatic
-    fun setChipThemeByLevel(level: String?, parent: View, vararg textViews: TextView) {
-        setChipTheme(Util.getIconColorByLevel(level), parent, *textViews)
-    }
-
-    fun setChipTheme(@ColorInt color: Int, parent: View, vararg textViews: TextView) {
-        parent.backgroundTintList = ColorStateList.valueOf(color)
-        for (textView in textViews) {
-            textView.setTextColor(ThemeUtils.getColorByAttr(parent.context, R.attr.colorOnAccent))
-        }
-    }
-
-    @JvmStatic
-    fun setThemeForSwipeRefreshLayout(swipeRefreshLayout: SwipeRefreshLayout) {
-        if (swipeRefreshLayout is TintSwipeRefreshLayout) {
-            swipeRefreshLayout.tint()
-            return
-        }
-        val context = swipeRefreshLayout.context
-        val resources = context.resources
-        if (resources != null) {
-            swipeRefreshLayout.setProgressBackgroundColorSchemeColor(resources.getColor(R.color.color_swipe_refresh_bg))
-            swipeRefreshLayout.setColorSchemeColors(
-                ThemeUtils.getColorByAttr(
-                    context,
-                    R.attr.colorAccent
-                )
-            )
         }
     }
 
@@ -289,17 +234,6 @@ object ThemeUtil {
                 setAppBarFitsSystemWindow(view.getChildAt(i), appBarFitsSystemWindow)
             }
         }
-    }
-
-    fun setTranslucentBackground(view: View?) {
-        if (view == null) {
-            return
-        }
-        if (!isTranslucentTheme()) {
-            return
-        }
-        view.backgroundTintList = null
-        view.setBackgroundColor(Color.TRANSPARENT)
     }
 
     @JvmStatic

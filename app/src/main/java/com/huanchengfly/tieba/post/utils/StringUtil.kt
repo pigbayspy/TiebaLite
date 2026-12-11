@@ -3,10 +3,6 @@ package com.huanchengfly.tieba.post.utils
 import android.content.Context
 import android.text.Spannable
 import android.text.SpannableString
-import android.text.SpannableStringBuilder
-import android.text.Spanned
-import android.text.TextUtils
-import android.text.style.ForegroundColorSpan
 import android.widget.TextView
 import androidx.compose.runtime.Stable
 import androidx.compose.ui.graphics.Color
@@ -71,27 +67,6 @@ object StringUtil {
             }
             spannableString
         }
-    }
-
-    @JvmStatic
-    fun getUsernameString(context: Context, username: String, nickname: String?): CharSequence {
-        val showBoth = context.appPreferences.showBothUsernameAndNickname
-        if (TextUtils.isEmpty(nickname)) {
-            return if (TextUtils.isEmpty(username)) "" else username
-        } else if (showBoth && !TextUtils.isEmpty(username) && !TextUtils.equals(
-                username,
-                nickname
-            )
-        ) {
-            val builder = SpannableStringBuilder(nickname)
-            builder.append(
-                "($username)",
-                ForegroundColorSpan(ThemeUtils.getColorByAttr(context, R.attr.color_text_disabled)),
-                Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
-            )
-            return builder
-        }
-        return nickname ?: ""
     }
 
     @Stable
@@ -189,4 +164,5 @@ object StringUtil {
             "$this"
         }
     }
+
 }

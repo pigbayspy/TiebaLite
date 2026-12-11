@@ -20,16 +20,6 @@ fun isNetworkConnected(context: Context = App.INSTANCE): Boolean {
 }
 
 object NetworkUtil {
-    fun isNetworkConnected(context: Context?): Boolean {
-        if (context == null) {
-            return false
-        }
-        val mConnectivityManager = context
-            .getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
-        val mNetworkInfo = mConnectivityManager.activeNetworkInfo ?: return false
-        return mNetworkInfo.isConnected
-    }
-
     fun isWifiConnected(context: Context?): Boolean {
         if (context == null) {
             return false
@@ -39,16 +29,5 @@ object NetworkUtil {
         val mWiFiNetworkInfo = mConnectivityManager
             .getNetworkInfo(ConnectivityManager.TYPE_WIFI) ?: return false
         return mWiFiNetworkInfo.isConnected
-    }
-
-    fun isMobileConnected(context: Context?): Boolean {
-        if (context == null) {
-            return false
-        }
-        val mConnectivityManager = context
-            .getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
-        val mMobileNetworkInfo = mConnectivityManager
-            .getNetworkInfo(ConnectivityManager.TYPE_MOBILE) ?: return false
-        return mMobileNetworkInfo.isConnected
     }
 }

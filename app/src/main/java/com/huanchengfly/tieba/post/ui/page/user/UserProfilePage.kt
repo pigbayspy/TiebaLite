@@ -105,7 +105,6 @@ import com.huanchengfly.tieba.post.ui.widgets.compose.states.StateScreen
 import com.huanchengfly.tieba.post.utils.AccountUtil.LocalAccount
 import com.huanchengfly.tieba.post.utils.BlockManager
 import com.huanchengfly.tieba.post.utils.StringUtil
-import com.huanchengfly.tieba.post.utils.StringUtil.getShortNumString
 import com.huanchengfly.tieba.post.utils.TiebaUtil
 import androidx.navigation.NavHostController
 import kotlinx.collections.immutable.ImmutableList
@@ -115,6 +114,7 @@ import kotlinx.coroutines.launch
 import kotlin.math.absoluteValue
 import kotlin.math.max
 import kotlin.math.min
+import com.huanchengfly.tieba.post.utils.StringUtil.getShortNumString
 @Composable
 fun UserProfilePage(
     uid: Long,

@@ -52,8 +52,8 @@ import com.huanchengfly.tieba.post.ui.widgets.compose.MyScaffold
 import com.huanchengfly.tieba.post.ui.widgets.compose.Sizes
 import com.huanchengfly.tieba.post.ui.widgets.compose.TitleCentredToolbar
 import com.huanchengfly.tieba.post.ui.widgets.compose.states.StateScreen
-import com.huanchengfly.tieba.post.utils.StringUtil.getShortNumString
 import androidx.navigation.NavHostController
+import com.huanchengfly.tieba.post.utils.StringUtil.getShortNumString
 @Composable
 fun ForumDetailPage(
     forumId: Long,

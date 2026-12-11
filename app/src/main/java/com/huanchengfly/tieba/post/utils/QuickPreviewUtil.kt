@@ -1,7 +1,6 @@
 package com.huanchengfly.tieba.post.utils
 
 import android.content.Context
-import android.net.Uri
 import androidx.annotation.DrawableRes
 import androidx.compose.runtime.Immutable
 import androidx.lifecycle.Lifecycle
@@ -28,59 +27,6 @@ import retrofit2.Callback
 import retrofit2.Response
 
 object QuickPreviewUtil {
-    private fun isTiebaUrl(host: String?): Boolean {
-        return host != null && (host.equals("wapp.baidu.com", ignoreCase = true) ||
-                host.equals("tieba.baidu.com", ignoreCase = true) ||
-                host.equals("tiebac.baidu.com", ignoreCase = true))
-    }
-
-    @JvmStatic
-    fun isForumUrl(uri: Uri?): Boolean {
-        if (uri == null || uri.host == null || uri.path == null) {
-            return false
-        }
-        val path = uri.path
-        val kw = uri.getQueryParameter("kw")
-        val word = uri.getQueryParameter("word")
-        return (path.equals("/f", ignoreCase = true) || path.equals(
-            "/mo/q/m",
-            ignoreCase = true
-        )) &&
-                kw != null || word != null
-    }
-
-    @JvmStatic
-    fun isThreadUrl(uri: Uri?): Boolean {
-        if (uri == null || uri.host == null || uri.path == null) {
-            return false
-        }
-        val path = uri.path
-        val kz = uri.getQueryParameter("kz")
-        return (path.equals("/f", ignoreCase = true) || path.equals(
-            "/mo/q/m",
-            ignoreCase = true
-        )) &&
-                kz != null || path!!.startsWith("/p/")
-    }
-
-    @JvmStatic
-    fun getForumName(uri: Uri?): String? {
-        if (uri == null || uri.host == null || uri.path == null) {
-            return null
-        }
-        val path = uri.path
-        val kw = uri.getQueryParameter("kw")
-        val word = uri.getQueryParameter("word")
-        if (path.equals("/f", ignoreCase = true) || path.equals("/mo/q/m", ignoreCase = true)) {
-            if (kw != null) {
-                return kw
-            } else if (word != null) {
-                return word
-            }
-        }
-        return null
-    }
-
     private fun getThreadPreviewInfo(
         context: Context,
         link: ClipBoardThreadLink,
@@ -217,27 +163,6 @@ object QuickPreviewUtil {
         )
         return listOfNotNull(flow, detailFlow).merge()
             .apply { if (lifeCycle != null) flowWithLifecycle(lifeCycle) }
-    }
-
-    @JvmStatic
-    fun getPreviewInfo(
-        context: Context,
-        link: ClipBoardLink,
-        callback: CommonCallback<PreviewInfo>,
-    ) {
-        when (link) {
-            is ClipBoardForumLink -> getForumPreviewInfo(context, link, callback)
-            is ClipBoardThreadLink -> getThreadPreviewInfo(context, link, callback)
-            else -> callback.onSuccess(
-                PreviewInfo(
-                    clipBoardLink = link,
-                    url = link.url,
-                    title = link.url,
-                    subtitle = context.getString(R.string.subtitle_link),
-                    icon = Icon(R.drawable.ic_link)
-                )
-            )
-        }
     }
 
     @Immutable
