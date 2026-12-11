@@ -45,7 +45,6 @@ object Routes {
     const val LOGIN = "login"
     const val HOT_TOPIC_LIST = "hot_topic_list"
     const val HOT_PAGE = "hot"
-    const val MONET_TEST = "monet_test"
     const val COPY_DIALOG = "copy_dialog/{text}"  // Dialog
 
     // 参数名常量

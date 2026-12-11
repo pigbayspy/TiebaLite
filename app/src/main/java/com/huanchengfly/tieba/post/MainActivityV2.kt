@@ -96,7 +96,6 @@ import com.huanchengfly.tieba.post.ui.page.login.LoginPage
 import com.huanchengfly.tieba.post.ui.page.main.MainPage
 import com.huanchengfly.tieba.post.ui.page.main.explore.hot.HotPage
 import com.huanchengfly.tieba.post.ui.page.main.notifications.NotificationsPage
-import com.huanchengfly.tieba.post.ui.page.MonetTestPage
 import com.huanchengfly.tieba.post.ui.page.reply.ReplyPage
 import com.huanchengfly.tieba.post.ui.page.search.SearchPage
 import com.huanchengfly.tieba.post.ui.page.settings.SettingsPage
@@ -736,7 +735,6 @@ class MainActivityV2 : BaseComposeActivity() {
                             composable(Routes.LOGIN) { LoginPage(navigator = navController) }
                             composable(Routes.HOT_TOPIC_LIST) { HotTopicListPage(navigator = navController) }
                             composable(Routes.HOT_PAGE) { HotPage(navigator = navController) }
-                            composable(Routes.MONET_TEST) { MonetTestPage() }
 
                             composable(
                                 route = Routes.COPY_DIALOG,

@@ -12,11 +12,6 @@ import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContract
 import androidx.appcompat.app.AppCompatActivity
 import com.huanchengfly.tieba.post.App
-import com.huanchengfly.tieba.post.R
-import com.zhihu.matisse.Matisse
-import com.zhihu.matisse.MimeType
-import com.zhihu.matisse.engine.impl.GlideEngine
-import com.zhihu.matisse.ui.MatisseActivity
 
 fun AppCompatActivity.registerPickMediasLauncher(callback: (PickMediasResult) -> Unit): ActivityResultLauncher<PickMediasRequest> {
     return registerForActivityResult(
@@ -61,13 +56,6 @@ fun Intent.getClipDataUris(): List<Uri> {
     return resultSet.toList()
 }
 
-@SuppressLint("NewApi")
-private fun getMaxItems() = if (shouldUsePhotoPicker()) {
-    MediaStore.getPickImagesMaxLimit()
-} else {
-    Integer.MAX_VALUE
-}
-
 data class PickMediasRequest(
     val id: String = "",
     val maxItems: Int = 1,
@@ -108,27 +96,23 @@ object PickMediasContract : ActivityResultContract<PickMediasRequest, PickMedias
 
     override fun createIntent(context: Context, input: PickMediasRequest): Intent {
         curRequestId = input.id
+        val mimeType = PickMediasRequest.getMimeType(input.mediaType)
         if (shouldUsePhotoPicker()) {
             return Intent(MediaStore.ACTION_PICK_IMAGES).apply {
-                type = PickMediasRequest.getMimeType(input.mediaType)
+                type = mimeType
                 if (input.maxItems > 1) {
                     putExtra(MediaStore.EXTRA_PICK_IMAGES_MAX, input.maxItems)
                 }
             }
         }
-        val mimeType: Set<MimeType> = when (val mediaType = input.mediaType) {
-            is PickMediasRequest.ImageOnly -> MimeType.ofImage()
-            is PickMediasRequest.VideoOnly -> MimeType.ofVideo()
-            is PickMediasRequest.SingleMimeType -> setOf(MimeType.valueOf(mediaType.mimeType))
-            is PickMediasRequest.ImageAndVideo -> MimeType.ofAll()
+        // Fallback for devices without the system photo picker: use the document picker
+        return Intent(Intent.ACTION_GET_CONTENT).apply {
+            type = mimeType ?: "*/*"
+            addCategory(Intent.CATEGORY_OPENABLE)
+            if (input.maxItems > 1) {
+                putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true)
+            }
         }
-        Matisse.from(context as Activity)
-            .choose(mimeType)
-            .theme(if (ThemeUtil.isNightMode()) R.style.Matisse_Dracula else R.style.Matisse_Zhihu)
-            .countable(input.maxItems > 1)
-            .maxSelectable(input.maxItems)
-            .imageEngine(GlideEngine())
-        return Intent(context, MatisseActivity::class.java)
     }
 
     override fun parseResult(resultCode: Int, intent: Intent?): PickMediasResult {
@@ -137,9 +121,6 @@ object PickMediasContract : ActivityResultContract<PickMediasRequest, PickMedias
         if (resultCode != Activity.RESULT_OK || intent == null) {
             return PickMediasResult(id, emptyList())
         }
-        if (shouldUsePhotoPicker()) {
-            return PickMediasResult(id, intent.getClipDataUris())
-        }
-        return PickMediasResult(id, Matisse.obtainResult(intent))
+        return PickMediasResult(id, intent.getClipDataUris())
     }
 }

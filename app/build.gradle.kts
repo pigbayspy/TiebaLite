@@ -201,7 +201,6 @@ dependencies {
     implementation(libs.oaid)
 
     implementation(libs.kotlin.stdlib)
-    implementation(libs.kotlin.reflect)
 
     implementation(libs.kotlinx.coroutines.core)
     implementation(libs.kotlinx.coroutines.android)
@@ -220,10 +219,10 @@ dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.core.splashscreen)
     implementation(libs.androidx.datastore.preferences)
-    implementation(libs.androidx.gridlayout)
     implementation(libs.androidx.palette)
     implementation(libs.androidx.window)
     implementation(libs.androidx.startup)
+    implementation(libs.androidx.swiperefreshlayout)
 
     //Glide
     implementation(libs.glide.core)
@@ -240,7 +239,6 @@ dependencies {
     implementation(libs.litepal)
     implementation(libs.jaredrummler.colorpicker)
 
-    implementation(libs.matisse)
     implementation(libs.xxpermissions)
     implementation(libs.immersionbar)
 

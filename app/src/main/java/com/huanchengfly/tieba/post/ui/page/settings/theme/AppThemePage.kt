@@ -70,7 +70,6 @@ import com.godaddy.android.colorpicker.harmony.HarmonyColorPicker
 import com.huanchengfly.tieba.post.App
 import com.huanchengfly.tieba.post.R
 import com.huanchengfly.tieba.post.activities.TranslucentThemeActivity
-import com.huanchengfly.tieba.post.components.dialogs.CustomThemeDialog
 import com.huanchengfly.tieba.post.goToActivity
 import com.huanchengfly.tieba.post.rememberPreferenceAsMutableState
 import com.huanchengfly.tieba.post.rememberPreferenceAsState
@@ -87,6 +86,7 @@ import com.huanchengfly.tieba.post.ui.widgets.compose.rememberDialogState
 import com.huanchengfly.tieba.post.utils.ThemeUtil
 import com.huanchengfly.tieba.post.utils.appPreferences
 import com.huanchengfly.tieba.post.utils.extension.toHexString
+import com.huanchengfly.tieba.post.utils.extension.toArgbHexString
 import androidx.navigation.NavHostController
 @Composable
 fun AppThemePage(
@@ -134,7 +134,7 @@ fun AppThemePage(
                 onClick = {
                     customStatusBarFontDark = customStatusBarFontDark || !customToolbarPrimaryColor
                     context.appPreferences.customPrimaryColor =
-                        CustomThemeDialog.toString(customPrimaryColor.toArgb())
+                        customPrimaryColor.toArgbHexString()
                     context.appPreferences.toolbarPrimaryColor = customToolbarPrimaryColor
                     context.appPreferences.customStatusBarFontDark = customStatusBarFontDark
                     ThemeUtil.setUseDynamicTheme(false)

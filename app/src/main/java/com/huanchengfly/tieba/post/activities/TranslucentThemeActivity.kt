@@ -45,6 +45,7 @@ import com.huanchengfly.tieba.post.ui.widgets.theme.TintMaterialButton
 import com.huanchengfly.tieba.post.utils.*
 import com.huanchengfly.tieba.post.utils.ThemeUtil.TRANSLUCENT_THEME_DARK
 import com.huanchengfly.tieba.post.utils.ThemeUtil.TRANSLUCENT_THEME_LIGHT
+import com.huanchengfly.tieba.post.utils.extension.toArgbHexString
 import com.jaredrummler.android.colorpicker.ColorPickerDialog
 import com.jaredrummler.android.colorpicker.ColorPickerDialogListener
 import com.yalantis.ucrop.UCrop
@@ -264,7 +265,7 @@ class TranslucentThemeActivity : BaseActivity(), View.OnClickListener, OnSeekBar
             LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false)
         mTranslucentThemeColorAdapter.onItemClickListener =
             OnItemClickListener { _: View?, themeColor: Int, _: Int, _: Int ->
-                appPreferences.translucentPrimaryColor = toString(themeColor)
+                appPreferences.translucentPrimaryColor = themeColor.toArgbHexString()
                 maskView.post { ThemeUtils.refreshUI(this, this) }
             }
         (findViewById<RecyclerView>(R.id.select_color_recycler_view)).apply {
@@ -329,7 +330,7 @@ class TranslucentThemeActivity : BaseActivity(), View.OnClickListener, OnSeekBar
     }
 
     override fun onColorSelected(dialogId: Int, color: Int) {
-        appPreferences.translucentPrimaryColor = toString(color)
+        appPreferences.translucentPrimaryColor = color.toArgbHexString()
         ThemeUtils.refreshUI(this, this)
     }
 
@@ -518,35 +519,5 @@ class TranslucentThemeActivity : BaseActivity(), View.OnClickListener, OnSeekBar
     companion object {
         val TAG = TranslucentThemeActivity::class.java.simpleName
         const val REQUEST_CODE_CHOOSE = 2
-        fun toString(alpha: Int, red: Int, green: Int, blue: Int): String {
-            val hr = Integer.toHexString(red)
-            val hg = Integer.toHexString(green)
-            val hb = Integer.toHexString(blue)
-            val ha = Integer.toHexString(alpha)
-            return "#" + fixHexString(ha) + fixHexString(hr) + fixHexString(hg) + fixHexString(hb)
-        }
-
-        private fun fixHexString(string: String): String {
-            var hexStr = string
-            if (hexStr.isEmpty()) {
-                hexStr = "00"
-            }
-            if (hexStr.length == 1) {
-                hexStr = "0$hexStr"
-            }
-            if (hexStr.length > 2) {
-                hexStr = hexStr.substring(0, 2)
-            }
-            return hexStr
-        }
-
-        fun toString(@ColorInt color: Int): String {
-            return toString(
-                Color.alpha(color),
-                Color.red(color),
-                Color.green(color),
-                Color.blue(color)
-            )
-        }
     }
 }
