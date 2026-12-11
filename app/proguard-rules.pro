@@ -126,8 +126,6 @@
 
 -keep public class com.huanchengfly.tieba.post.utils.TiebaLiteJavaScript { *; }
 
--dontwarn com.yanzhenjie.permission.**
-
 -keep public class * implements com.bumptech.glide.module.GlideModule
 -keep public class * extends com.bumptech.glide.module.AppGlideModule
 -keep public enum com.bumptech.glide.load.ImageHeaderParser$** {
