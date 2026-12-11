@@ -51,8 +51,8 @@ import androidx.compose.ui.unit.sp
 import com.github.panpf.sketch.compose.rememberAsyncImageState
 import com.github.panpf.sketch.request.LoadState
 import com.github.panpf.zoomimage.SketchZoomAsyncImage
-import com.google.accompanist.systemuicontroller.SystemUiController
 import com.huanchengfly.tieba.post.R
+import com.huanchengfly.tieba.post.utils.setSystemBarsHidden
 import com.huanchengfly.tieba.post.arch.BaseComposeActivityWithParcelable
 import com.huanchengfly.tieba.post.models.PhotoViewData
 import com.huanchengfly.tieba.post.toastShort
@@ -327,8 +327,9 @@ class PhotoViewActivity : BaseComposeActivityWithParcelable<PhotoViewData>() {
         }
     }
 
-    override fun onCreateContent(systemUiController: SystemUiController) {
-        systemUiController.isSystemBarsVisible = false
+    override fun onCreateContent() {
+        super.onCreateContent()
+        setSystemBarsHidden(true)
     }
 
     override fun dispatchTouchEvent(ev: MotionEvent): Boolean {

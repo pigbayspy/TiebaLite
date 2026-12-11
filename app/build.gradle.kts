@@ -169,7 +169,6 @@ dependencies {
 
     implementation(libs.accompanist.drawablepainter)
     implementation(libs.accompanist.insets.ui)
-    implementation(libs.accompanist.systemuicontroller)
     implementation(libs.accompanist.placeholder.material)
     implementation(libs.accompanist.navigation.material)
 
@@ -240,7 +239,6 @@ dependencies {
     implementation(libs.jaredrummler.colorpicker)
 
     implementation(libs.xxpermissions)
-    implementation(libs.immersionbar)
 
     implementation(libs.ucrop)
 }

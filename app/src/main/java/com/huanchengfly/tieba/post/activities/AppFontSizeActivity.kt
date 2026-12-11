@@ -2,9 +2,13 @@ package com.huanchengfly.tieba.post.activities
 
 import android.os.Bundle
 import android.util.TypedValue
+import android.view.View
 import android.widget.SeekBar
 import android.widget.TextView
 import androidx.appcompat.widget.Toolbar
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.updatePadding
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.appbar.CollapsingToolbarLayout
@@ -44,6 +48,16 @@ class AppFontSizeActivity : BaseActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // 根布局为 RelativeLayout，不会向子 View 分发 WindowInsets，这里手动给 appbar 加状态栏内边距，
+        // 让标题栏背景延伸到状态栏、toolbar 内容避开状态栏
+        findViewById<View>(R.id.appbar).let { appbar ->
+            ViewCompat.setOnApplyWindowInsetsListener(appbar) { v, insets ->
+                v.updatePadding(
+                    top = insets.getInsets(WindowInsetsCompat.Type.statusBars()).top
+                )
+                insets
+            }
+        }
         ThemeUtil.setTranslucentThemeBackground(this, findViewById(R.id.background))
         setSupportActionBar(toolbar)
         supportActionBar?.apply {

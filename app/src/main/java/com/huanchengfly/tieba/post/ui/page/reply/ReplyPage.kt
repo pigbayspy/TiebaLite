@@ -28,6 +28,7 @@ import androidx.compose.foundation.layout.imeAnimationTarget
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.requiredHeightIn
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.windowInsetsBottomHeight
 import androidx.compose.foundation.layout.wrapContentHeight
@@ -428,13 +429,16 @@ internal fun ReplyPageContent(
 
     val textFieldScrollState = rememberScrollState()
 
+    val statusBarModifier = if (isDialog) Modifier else Modifier.statusBarsPadding()
     val parentModifier = if (curKeyboardType == NONE && !closingPanel) {
         Modifier
             .fillMaxWidth()
+            .then(statusBarModifier)
             .navigationBarsPadding()
     } else {
         Modifier
             .fillMaxWidth()
+            .then(statusBarModifier)
             .navigationBarsPadding()
             .consumeWindowInsets(WindowInsets.ime)
     }

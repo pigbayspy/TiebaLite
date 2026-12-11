@@ -72,7 +72,6 @@ import com.github.panpf.sketch.fetch.newFileUri
 import com.google.accompanist.navigation.material.BottomSheetNavigator
 import com.google.accompanist.navigation.material.ExperimentalMaterialNavigationApi
 import com.google.accompanist.navigation.material.ModalBottomSheetLayout
-import com.google.accompanist.systemuicontroller.SystemUiController
 import com.huanchengfly.tieba.post.api.retrofit.exception.getErrorMessage
 import com.huanchengfly.tieba.post.arch.BaseComposeActivity
 import com.huanchengfly.tieba.post.arch.GlobalEvent
@@ -355,8 +354,8 @@ class MainActivityV2 : BaseComposeActivity() {
         intent?.let { checkIntent(it) }
     }
 
-    override fun onCreateContent(systemUiController: SystemUiController) {
-        super.onCreateContent(systemUiController)
+    override fun onCreateContent() {
+        super.onCreateContent()
         fetchAccount()
         initAutoSign()
     }
