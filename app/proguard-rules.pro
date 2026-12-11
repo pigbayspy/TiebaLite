@@ -121,8 +121,6 @@
 # OkHttp platform used only on JVM and when Conscrypt dependency is available.
 -dontwarn okhttp3.internal.platform.ConscryptPlatform
 
--keep class cn.jzvd.*{*;}
-
 -keep class com.huanchengfly.tieba.post.models.** { *; }
 -keep class com.huanchengfly.tieba.post.api.models.** { *; }
 
@@ -149,8 +147,6 @@
 -keep class * implements com.google.gson.JsonDeserializer {
     *;
 }
-
--keep class com.lijiankun24.** { *; }
 
 # uCrop
 -dontwarn com.yalantis.ucrop**
@@ -180,7 +176,6 @@
 # Retrofit
 -dontwarn retrofit2.**
 -keep class retrofit2.** { *; }
--keep class com.alibaba.android.vlayout.ExposeLinearLayoutManagerEx { *; }
 -keep class androidx.recyclerview.widget.RecyclerView$LayoutManager { *; }
 -keep class androidx.recyclerview.widget.RecyclerView$LayoutParams { *; }
 -keep class androidx.recyclerview.widget.RecyclerView$ViewHolder { *; }
