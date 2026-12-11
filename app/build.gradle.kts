@@ -201,8 +201,6 @@ dependencies {
 
     implementation(libs.oaid)
 
-    implementation(libs.jetbrains.annotations)
-
     implementation(libs.kotlin.stdlib)
     implementation(libs.kotlin.reflect)
 
@@ -251,8 +249,4 @@ dependencies {
 
     implementation(libs.butterknife)
     kapt(libs.butterknifecompiler)
-
-    implementation(libs.appcenter.analytics)
-    implementation(libs.appcenter.crashes)
-    implementation(libs.appcenter.distribute)
 }

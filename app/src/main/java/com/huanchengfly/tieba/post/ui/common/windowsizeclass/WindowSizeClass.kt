@@ -4,7 +4,6 @@ import androidx.compose.runtime.Immutable
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
-import org.jetbrains.annotations.TestOnly
 
 /**
  * Window size classes are a set of opinionated viewport breakpoints to design, develop, and test
@@ -33,7 +32,6 @@ class WindowSizeClass private constructor(
          * @param size of the window
          * @return [WindowSizeClass] corresponding to the given width and height
          */
-        @TestOnly
         fun calculateFromSize(size: DpSize): WindowSizeClass {
             val windowWidthSizeClass = WindowWidthSizeClass.fromWidth(size.width)
             val windowHeightSizeClass = WindowHeightSizeClass.fromHeight(size.height)

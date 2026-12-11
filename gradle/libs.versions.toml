@@ -6,7 +6,6 @@ hilt = "2.51.1"
 wire = "4.9.3"
 accompanist = "0.36.0"
 sketch = "3.3.0"
-appcenter = "5.0.4"
 composeBom = "2024.12.01"
 coroutines = "1.7.3"
 media3 = "1.4.1"
@@ -104,11 +103,7 @@ immersionbar = { group = "com.gyf.immersionbar", name = "immersionbar", version 
 ucrop = { group = "com.github.yalantis", name = "ucrop", version = "2.2.8" }
 butterknife = { group = "com.jakewharton", name = "butterknife", version = "10.2.3" }
 butterknifecompiler = { group = "com.jakewharton", name = "butterknife-compiler", version = "10.2.3" }
-appcenter-analytics = { group = "com.microsoft.appcenter", name = "appcenter-analytics", version.ref = "appcenter" }
-appcenter-crashes = { group = "com.microsoft.appcenter", name = "appcenter-crashes", version.ref = "appcenter" }
-appcenter-distribute = { group = "com.microsoft.appcenter", name = "appcenter-distribute", version.ref = "appcenter" }
 oaid = { group = "com.github.gzu-liyujiang", name = "Android_CN_OAID", version = "4.2.4" }
-jetbrains-annotations = { group = "org.jetbrains", name = "annotations", version = "24.1.0" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
