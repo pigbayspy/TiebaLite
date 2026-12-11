@@ -147,7 +147,6 @@ android {
 }
 
 dependencies {
-    implementation(libs.semver)
     implementation(libs.godaddy.colorpicker)
 
     implementation(libs.airbnb.lottie)
@@ -246,7 +245,4 @@ dependencies {
     implementation(libs.immersionbar)
 
     implementation(libs.ucrop)
-
-    implementation(libs.butterknife)
-    kapt(libs.butterknifecompiler)
 }

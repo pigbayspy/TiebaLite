@@ -93,7 +93,6 @@ glide-okhttp-integration = { group = "com.github.bumptech.glide", name = "okhttp
 glide-ksp = { group = "com.github.bumptech.glide", name = "ksp", version.ref = "glide" }
 
 # Misc
-semver = { group = "net.swiftzer.semver", name = "semver", version = "1.3.0" }
 godaddy-colorpicker = { group = "com.godaddy.android.colorpicker", name = "compose-color-picker", version = "0.7.0" }
 litepal = { group = "org.litepal.android", name = "kotlin", version = "3.0.0" }
 jaredrummler-colorpicker = { group = "com.jaredrummler", name = "colorpicker", version = "1.1.0" }
@@ -101,8 +100,6 @@ matisse = { group = "com.github.lwj1994", name = "Matisse", version = "0.5.3-202
 xxpermissions = { group = "com.github.getActivity", name = "XXPermissions", version = "18.6" }
 immersionbar = { group = "com.gyf.immersionbar", name = "immersionbar", version = "3.0.0" }
 ucrop = { group = "com.github.yalantis", name = "ucrop", version = "2.2.8" }
-butterknife = { group = "com.jakewharton", name = "butterknife", version = "10.2.3" }
-butterknifecompiler = { group = "com.jakewharton", name = "butterknife-compiler", version = "10.2.3" }
 oaid = { group = "com.github.gzu-liyujiang", name = "Android_CN_OAID", version = "4.2.4" }
 
 [plugins]
