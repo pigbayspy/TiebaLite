@@ -118,8 +118,12 @@ fun NotificationsListPage(
                             Column(
                                 modifier = Modifier
                                     .clickable {
-                                        if (info.isFloor == "1") {
-                                            navigator.navigate("subposts/${info.threadId!!.toLong()}?subPostId=${info.postId!!.toLong()}")
+                                        if (info.isFloor == "1" && info.quotePid != null) {
+                                            val floorPid = info.quotePid.toLong()
+                                            val subPostId = info.postId?.toLongOrNull() ?: 0L
+                                            navigator.navigate(
+                                                "subposts/${info.threadId!!.toLong()}?postId=$floorPid&subPostId=$subPostId"
+                                            )
                                         } else {
                                             navigator.navigate("thread/${info.threadId!!.toLong()}")
                                         }
