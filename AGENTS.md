@@ -48,7 +48,7 @@ TiebaLite（贴吧 Lite）是**非官方**百度贴吧 Android 客户端，GPL v
 - 外观/显隐统一用 `utils/SystemBarController`（基于 `WindowInsetsControllerCompat`）：`applySystemBarStyle()` / `setSystemBarsHidden()`
 - 布局留白：Compose 用 `WindowInsets`（`statusBarsPadding` / `navigationBarsPadding` / `windowInsetsTopHeight`）；View 页面用 `ViewCompat.setOnApplyWindowInsetsListener`
 - 系统栏透明，背景由内容绘制；透明主题使用浅色状态栏图标
-- ⚠️ `RelativeLayout` 不向子 View 分发 WindowInsets，此类页面需手动给 appbar 加 inset（见 `AppFontSizeActivity`）
+- `RelativeLayout` 不向子 View 分发 WindowInsets，此类页面需手动给 appbar 加 inset（见 `AppFontSizeActivity`）
 - 已移除：immersionbar、accompanist-systemuicontroller、StatusBarUtil
 
 ## 已知坑
