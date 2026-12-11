@@ -1,25 +1,36 @@
 import com.android.build.gradle.internal.api.BaseVariantOutputImpl
+import java.util.Properties
 
 plugins {
-    autowire(libs.plugins.com.android.application)
-    autowire(libs.plugins.kotlin.android)
-    autowire(libs.plugins.kotlin.kapt)
-    autowire(libs.plugins.kotlin.serialization)
-    autowire(libs.plugins.kotlin.parcelize)
-    autowire(libs.plugins.kotlin.compose.compiler)
-    autowire(libs.plugins.hilt.android)
-    autowire(libs.plugins.kotlin.ksp)
-    autowire(libs.plugins.com.squareup.wire)
+    alias(libs.plugins.android.application)
+    alias(libs.plugins.kotlin.android)
+    alias(libs.plugins.kotlin.kapt)
+    alias(libs.plugins.kotlin.serialization)
+    alias(libs.plugins.kotlin.parcelize)
+    alias(libs.plugins.kotlin.compose.compiler)
+    alias(libs.plugins.hilt)
+    alias(libs.plugins.kotlin.ksp)
+    alias(libs.plugins.wire)
 }
 
 val sha: String? = System.getenv("GITHUB_SHA")
 val isCI: String? = System.getenv("CI")
 val isSelfBuild = isCI.isNullOrEmpty() || !isCI.equals("true", ignoreCase = true)
-val applicationVersionCode = property.versionCode
-var applicationVersionName = property.versionName
-val isPerVersion = property.isPreRelease
+
+val appProperties = Properties().apply {
+    val file = rootProject.file("application.properties")
+    if (file.exists()) file.inputStream().use { load(it) }
+}
+val keystoreProperties = Properties().apply {
+    val file = rootProject.file("keystore.properties")
+    if (file.exists()) file.inputStream().use { load(it) }
+}
+
+val applicationVersionCode = appProperties.getProperty("versionCode").toInt()
+var applicationVersionName = appProperties.getProperty("versionName")
+val isPerVersion = appProperties.getProperty("isPreRelease").toBoolean()
 if (isPerVersion) {
-    applicationVersionName += "-${property.preReleaseName}.${property.preReleaseVer}"
+    applicationVersionName += "-${appProperties.getProperty("preReleaseName")}.${appProperties.getProperty("preReleaseVer")}"
 }
 if (!isSelfBuild && !sha.isNullOrEmpty()) {
     applicationVersionName += "+${sha.substring(0, 7)}"
@@ -47,7 +58,6 @@ android {
         }
         versionCode = applicationVersionCode
         versionName = applicationVersionName
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
             useSupportLibrary = true
         }
@@ -61,12 +71,13 @@ android {
         includeSourceInformation = false
     }
     signingConfigs {
-        if (property.keystore.file.isNotBlank()) {
+        val keystoreFile = keystoreProperties.getProperty("keystore.file")
+        if (!keystoreFile.isNullOrBlank()) {
             create("config") {
-                storeFile = file(File(rootDir, property.keystore.file))
-                storePassword = property.keystore.password
-                keyAlias = property.keystore.key.alias
-                keyPassword = property.keystore.key.password
+                storeFile = file(File(rootDir, keystoreFile))
+                storePassword = keystoreProperties.getProperty("keystore.password")
+                keyAlias = keystoreProperties.getProperty("keystore.key.alias")
+                keyPassword = keystoreProperties.getProperty("keystore.key.password")
                 enableV1Signing = true
                 enableV2Signing = true
                 enableV3Signing = true
@@ -136,129 +147,112 @@ android {
 }
 
 dependencies {
-    //Local Files
-//    implementation fileTree(include: ["*.jar"], dir: "libs")
+    implementation(libs.semver)
+    implementation(libs.godaddy.colorpicker)
 
-    implementation(net.swiftzer.semver.semver)
-    implementation(godaddy.color.picker)
+    implementation(libs.airbnb.lottie)
+    implementation(libs.airbnb.lottiecompose)
 
-    implementation(airbnb.lottie)
-    implementation(airbnb.lottie.compose)
+    implementation(libs.kotlinx.serialization.json)
+    implementation(libs.kotlinx.collections.immutable)
 
-    implementation(kotlinx.serialization.json)
-    implementation(kotlinx.collections.immutable)
+    implementation(libs.androidx.media3.exoplayer)
+    implementation(libs.androidx.media3.ui)
 
-    implementation(androidx.media3.exoplayer)
-    implementation(androidx.media3.ui)
+    implementation(libs.androidx.navigation.compose)
 
-    implementation(androidx.navigation.compose)
+    api(libs.wire.runtime)
 
-    api(wire.runtime)
+    implementation(libs.hilt.android)
+    kapt(libs.hilt.compiler)
+    implementation(libs.androidx.hilt.navigation.compose)
+    kapt(libs.androidx.hilt.compiler)
 
-    implementation(hilt.android)
-    kapt(hilt.compiler)
-    implementation(androidx.hilt.navigation.compose)
-    kapt(androidx.hilt.compiler)
+    implementation(libs.accompanist.drawablepainter)
+    implementation(libs.accompanist.insets.ui)
+    implementation(libs.accompanist.systemuicontroller)
+    implementation(libs.accompanist.placeholder.material)
+    implementation(libs.accompanist.navigation.material)
 
-    implementation(accompanist.drawablepainter)
-    implementation(accompanist.insets.ui)
-    implementation(accompanist.systemuicontroller)
-    implementation(accompanist.placeholder.material)
-    implementation(accompanist.navigation.material)
+    implementation(libs.sketch.core)
+    implementation(libs.sketch.compose)
+    implementation(libs.sketch.ext.compose)
+    implementation(libs.sketch.gif)
+    implementation(libs.sketch.okhttp)
 
-    implementation(sketch.core)
-    implementation(sketch.compose)
-    implementation(sketch.ext.compose)
-    implementation(sketch.gif)
-    implementation(sketch.okhttp)
+    implementation(libs.zoomimage)
 
-    implementation(zoomimage.compose.sketch)
+    implementation(platform(libs.compose.bom))
 
-    implementation(compose.bom)
-    androidTestImplementation(compose.bom)
-
-    runtimeOnly(compose.runtime.tracing)
-    implementation(compose.animation)
-    implementation(compose.animation.graphics)
-    implementation(compose.material)
-    implementation(compose.material.icons.core)
+    runtimeOnly(libs.compose.runtime.tracing)
+    implementation(libs.compose.animation.base)
+    implementation(libs.compose.animation.graphics)
+    implementation(libs.compose.material.base)
+    implementation(libs.compose.material.icons.core)
     // Optional - Add full set of material icons
-    implementation(compose.material.icons.extended)
-    implementation(compose.ui.util)
-//    implementation "androidx.compose.material3:material3"
+    implementation(libs.compose.material.icons.extended)
+    implementation(libs.compose.ui.util)
 
     // Android Studio Preview support
-    implementation(compose.ui.tooling.preview)
-    debugImplementation(compose.ui.tooling)
+    implementation(libs.compose.ui.preview)
+    debugImplementation(libs.compose.ui.tooling)
 
-    // UI Tests
-    androidTestImplementation(compose.ui.test.junit4)
-    debugRuntimeOnly(compose.ui.test.manifest)
+    implementation(libs.compose.constraintlayout)
 
-    implementation(androidx.constraintlayout.compose)
+    implementation(libs.oaid)
 
-    implementation(github.oaid)
+    implementation(libs.jetbrains.annotations)
 
-    implementation(org.jetbrains.annotations)
+    implementation(libs.kotlin.stdlib)
+    implementation(libs.kotlin.reflect)
 
-    implementation(kotlin.stdlib)
-    implementation(kotlin.reflect)
+    implementation(libs.kotlinx.coroutines.core)
+    implementation(libs.kotlinx.coroutines.android)
 
-    implementation(kotlinx.coroutines.core)
-    implementation(kotlinx.coroutines.android)
-
-    implementation(androidx.lifecycle.runtime)
-    implementation(androidx.lifecycle.viewmodel)
-    implementation(androidx.lifecycle.viewmodel.compose)
+    implementation(libs.androidx.lifecycle.runtime.ktx)
+    implementation(libs.androidx.lifecycle.viewmodel.ktx)
+    implementation(libs.androidx.lifecycle.viewmodel.compose)
 
     //AndroidX
-    implementation(androidx.activity)
-    implementation(androidx.activity.compose)
-    implementation(androidx.appcompat)
-    implementation(androidx.annotation)
-    implementation(androidx.browser)
-    implementation(androidx.constraintlayout)
-    implementation(androidx.core)
-    implementation(androidx.core.splashscreen)
-    implementation(androidx.datastore.preferences)
-    implementation(androidx.gridlayout)
-    implementation(androidx.palette)
-    implementation(androidx.window)
-    implementation(androidx.startup.runtime)
-
-    //Test
-    testImplementation(junit.junit)
-    androidTestImplementation(androidx.test.core)
-    androidTestImplementation(androidx.test.ext.junit)
-    androidTestImplementation(androidx.test.rules)
-    androidTestImplementation(androidx.test.espresso.core)
-    androidTestRuntimeOnly(androidx.test.runner)
+    implementation(libs.androidx.activity.ktx)
+    implementation(libs.androidx.activity.compose)
+    implementation(libs.androidx.appcompat)
+    implementation(libs.androidx.annotation)
+    implementation(libs.androidx.browser)
+    implementation(libs.androidx.constraintlayout)
+    implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.core.splashscreen)
+    implementation(libs.androidx.datastore.preferences)
+    implementation(libs.androidx.gridlayout)
+    implementation(libs.androidx.palette)
+    implementation(libs.androidx.window)
+    implementation(libs.androidx.startup)
 
     //Glide
-    implementation(glide.core)
-    ksp(glide.ksp)
-    implementation(glide.okhttp3.integration)
+    implementation(libs.glide.core)
+    ksp(libs.glide.ksp)
+    implementation(libs.glide.okhttp.integration)
 
-    implementation(google.material)
+    implementation(libs.google.material)
 
-    implementation(okhttp3.core)
-    implementation(retrofit2.core)
-    implementation(retrofit2.converter.wire)
+    implementation(libs.okhttp.core)
+    implementation(libs.retrofit.core)
+    implementation(libs.retrofit.converter.wire)
 
-    implementation(google.gson)
-    implementation(org.litepal.android.kotlin)
-    implementation(com.jaredrummler.colorpicker)
+    implementation(libs.google.gson)
+    implementation(libs.litepal)
+    implementation(libs.jaredrummler.colorpicker)
 
-    implementation(github.matisse)
-    implementation(xx.permissions)
-    implementation(com.gyf.immersionbar.immersionbar)
+    implementation(libs.matisse)
+    implementation(libs.xxpermissions)
+    implementation(libs.immersionbar)
 
-    implementation(com.github.yalantis.ucrop)
+    implementation(libs.ucrop)
 
-    implementation(com.jakewharton.butterknife)
-    kapt(com.jakewharton.butterknife.compiler)
+    implementation(libs.butterknife)
+    kapt(libs.butterknifecompiler)
 
-    implementation(appcenter.analytics)
-    implementation(appcenter.crashes)
-    implementation(appcenter.distribute)
+    implementation(libs.appcenter.analytics)
+    implementation(libs.appcenter.crashes)
+    implementation(libs.appcenter.distribute)
 }
