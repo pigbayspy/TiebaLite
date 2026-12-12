@@ -13,7 +13,6 @@ import android.widget.Toast
 import androidx.annotation.ColorRes
 import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.content.ContextCompat
-import androidx.fragment.app.Fragment
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
 import com.huanchengfly.tieba.post.utils.GsonUtil
@@ -71,8 +70,6 @@ fun Any.toJson(): String = Gson().toJson(this)
 
 fun String.toMD5(): String = MD5Util.toMd5(this)
 
-fun ByteArray.toMD5(): String = MD5Util.toMd5(this)
-
 fun Context.getColorCompat(@ColorRes id: Int): Int {
     return ContextCompat.getColor(this, id)
 }
@@ -87,14 +84,6 @@ inline fun <reified T : Activity> Context.goToActivity() {
 
 inline fun <reified T : Activity> Context.goToActivity(pre: Intent.() -> Unit) {
     startActivity(Intent(this, T::class.java).apply(pre))
-}
-
-inline fun <reified T : Activity> Fragment.goToActivity() {
-    startActivity(Intent(requireContext(), T::class.java))
-}
-
-inline fun <reified T : Activity> Fragment.goToActivity(pre: Intent.() -> Unit) {
-    startActivity(Intent(requireContext(), T::class.java).apply(pre))
 }
 
 fun Context.toastShort(text: String) {

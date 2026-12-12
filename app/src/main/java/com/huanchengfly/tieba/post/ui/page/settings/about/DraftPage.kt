@@ -1,7 +1,5 @@
 package com.huanchengfly.tieba.post.ui.page.settings.about
 
-import com.huanchengfly.tieba.post.utils.AppLog
-
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -37,13 +35,11 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
-import com.huanchengfly.tieba.post.R
 import com.huanchengfly.tieba.post.models.database.Draft
 import com.huanchengfly.tieba.post.toastShort
 import com.huanchengfly.tieba.post.ui.common.theme.compose.ExtendedTheme
 import com.huanchengfly.tieba.post.ui.widgets.compose.MyScaffold
 import com.huanchengfly.tieba.post.ui.widgets.compose.TitleCentredToolbar
-import com.huanchengfly.tieba.post.utils.DateTimeUtils
 import org.litepal.LitePal
 import java.text.SimpleDateFormat
 import java.util.Date
