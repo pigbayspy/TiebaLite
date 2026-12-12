@@ -75,15 +75,6 @@ object ImageUtil {
     const val LOAD_TYPE_NO_RADIUS = 2
     const val LOAD_TYPE_ALWAYS_ROUND = 3
     const val TAG = "ImageUtil"
-    private fun isGifFile(file: File?): Boolean {
-        if (file == null) return false
-        try {
-            return FileInputStream(file).use { isGifFile(it) }
-        } catch (e: FileNotFoundException) {
-            e.printStackTrace()
-        }
-        return false
-    }
 
     //判断是否为GIF文件
     private fun isGifFile(inputStream: InputStream?): Boolean {

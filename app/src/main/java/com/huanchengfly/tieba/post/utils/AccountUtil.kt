@@ -105,11 +105,6 @@ object AccountUtil {
     }
 
     @JvmStatic
-    fun getAccountInfoByBduss(bduss: String): Account {
-        return where("bduss = ?", bduss).findFirst(Account::class.java)
-    }
-
-    @JvmStatic
     fun isLoggedIn(): Boolean {
         return getLoginInfo() != null
     }

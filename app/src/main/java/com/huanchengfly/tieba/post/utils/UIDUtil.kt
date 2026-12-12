@@ -44,9 +44,6 @@ object UIDUtil {
         return sha1
     }
 
-    val newCUID: String
-        get() = "baidutiebaapp$uUID"
-
     val cUID: String
         get() {
             val androidId = androidId
