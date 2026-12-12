@@ -2,7 +2,6 @@ package com.huanchengfly.tieba.post.ui.utils
 
 import com.huanchengfly.tieba.post.api.models.protos.Media
 import com.huanchengfly.tieba.post.api.models.protos.Post
-import com.huanchengfly.tieba.post.api.models.protos.ThreadInfo
 import com.huanchengfly.tieba.post.models.LoadPicPageData
 import com.huanchengfly.tieba.post.models.PhotoViewData
 import com.huanchengfly.tieba.post.models.PicItem
@@ -43,19 +42,6 @@ fun getPhotoViewData(
                 postId = post.id
             )
         )
-    )
-}
-
-fun getPhotoViewData(
-    threadInfo: ThreadInfo,
-    index: Int
-): PhotoViewData {
-    return getPhotoViewData(
-        medias = threadInfo.media,
-        forumId = threadInfo.forumId,
-        forumName = threadInfo.forumName,
-        threadId = threadInfo.threadId,
-        index = index
     )
 }
 

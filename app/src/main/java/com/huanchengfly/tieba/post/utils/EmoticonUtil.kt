@@ -1,6 +1,5 @@
 package com.huanchengfly.tieba.post.utils
 
-import androidx.annotation.DrawableRes
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.ExperimentalTextApi
 import androidx.compose.ui.text.buildAnnotatedString
@@ -23,7 +22,6 @@ object EmoticonUtil {
 
     @RegExp
     private val REGEX = "#\\((([一-龥\\w~])+)\\)"
-    private val EMPTY_MAP: Map<String, Int> = emptyMap()
     private val EMOTICON_ALL_WEB_MAP: MutableMap<String, Int> = mutableMapOf()
     private val EMOTICON_CLASSIC_WEB_MAP: MutableMap<String, Int> = mutableMapOf()
     private val EMOTICON_EMOJI_WEB_MAP: MutableMap<String, Int> = mutableMapOf()
@@ -91,29 +89,6 @@ object EmoticonUtil {
             EMOTICON_ALL_WEB_TYPE, EMOTICON_CLASSIC_WEB_TYPE, EMOTICON_EMOJI_WEB_TYPE -> return REGEX_WEB
         }
         return REGEX
-    }
-
-    @JvmStatic
-    @DrawableRes
-    fun getImgByName(EmoticonType: Int, imgName: String): Int {
-        var integer: Int? = null
-        when (EmoticonType) {
-            EMOTICON_ALL_WEB_TYPE -> integer = EMOTICON_ALL_WEB_MAP[imgName]
-            EMOTICON_CLASSIC_WEB_TYPE -> integer = EMOTICON_CLASSIC_WEB_MAP[imgName]
-            EMOTICON_EMOJI_WEB_TYPE -> integer = EMOTICON_EMOJI_WEB_MAP[imgName]
-            else -> {}
-        }
-        return integer ?: -1
-    }
-
-    @JvmStatic
-    fun getEmojiMap(emoticonType: Int): Map<String, Int> {
-        return when (emoticonType) {
-            EMOTICON_ALL_WEB_TYPE -> EMOTICON_ALL_WEB_MAP
-            EMOTICON_CLASSIC_WEB_TYPE -> EMOTICON_CLASSIC_WEB_MAP
-            EMOTICON_EMOJI_WEB_TYPE -> EMOTICON_EMOJI_WEB_MAP
-            else -> EMPTY_MAP
-        }
     }
 
     @OptIn(ExperimentalTextApi::class)
