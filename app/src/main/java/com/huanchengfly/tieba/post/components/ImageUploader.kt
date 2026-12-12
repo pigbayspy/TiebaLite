@@ -41,8 +41,6 @@ class ImageUploader(
         const val IMAGE_MAX_SIZE = 5242880
         const val ORIGIN_IMAGE_MAX_SIZE = 10485760
 
-        const val PIC_WATER_TYPE_NO = "0"
-        const val PIC_WATER_TYPE_USER_NAME = "1"
         const val PIC_WATER_TYPE_FORUM_NAME = "2"
     }
 

@@ -24,10 +24,6 @@ abstract class BaseAdapter<Item>(
 
     val footers: MutableList<View> = mutableListOf()
 
-    open fun setOnItemClickListener(listener: OnItemClickListener<Item>?) {
-        onItemClickListener = listener
-    }
-
     open fun setOnItemClickListener(listener: ((viewHolder: MyViewHolder, item: Item, position: Int) -> Unit)?) {
         onItemClickListener = object : OnItemClickListener<Item> {
             override fun onClick(viewHolder: MyViewHolder, item: Item, position: Int) {
@@ -36,74 +32,6 @@ abstract class BaseAdapter<Item>(
                 }
             }
         }
-    }
-
-    fun setOnItemLongClickListener(listener: OnItemLongClickListener<Item>?) {
-        onItemLongClickListener = listener
-    }
-
-    fun setOnItemLongClickListener(listener: ((viewHolder: MyViewHolder, item: Item, position: Int) -> Boolean)?) {
-        onItemLongClickListener = object : OnItemLongClickListener<Item> {
-            override fun onLongClick(viewHolder: MyViewHolder, item: Item, position: Int): Boolean {
-                listener?.invoke(viewHolder, item, position)
-                return false
-            }
-        }
-    }
-
-    fun setOnItemChildClickListener(viewId: Int, listener: OnItemChildClickListener<Item>?) {
-        onItemChildClickListeners[viewId] = listener
-    }
-
-    fun setOnItemChildClickListener(
-        viewId: Int,
-        listener: ((viewHolder: MyViewHolder, item: Item, position: Int) -> Unit)?
-    ) {
-        onItemChildClickListeners[viewId] = object : OnItemChildClickListener<Item> {
-            override fun onItemChildClick(viewHolder: MyViewHolder, item: Item, position: Int) {
-                listener?.invoke(viewHolder, item, position)
-            }
-        }
-    }
-
-    fun addHeaderView(view: View) {
-        headers.add(Layout(view = view))
-        notifyItemInserted(headers.size - 1)
-    }
-
-    fun addHeaderView(layoutRes: Int, viewInitializer: (View.() -> Unit)?) {
-        headers.add(Layout(layoutRes = layoutRes, viewInitializer = viewInitializer))
-        notifyItemInserted(headers.size - 1)
-    }
-
-    fun removeHeaderViewAt(position: Int) {
-        if (position >= 0) {
-            headers.removeAt(position)
-            notifyItemRemoved(position)
-        }
-    }
-
-    fun clearHeaderViews() {
-        headers.clear()
-        notifyDataSetChanged()
-    }
-
-    fun addFooterView(view: View) {
-        footers.add(view)
-        notifyItemInserted(headers.size + getDataSize() + footers.size - 1)
-    }
-
-    fun removeFooterView(view: View) {
-        val index = footers.indexOf(view)
-        if (index >= 0) {
-            footers.removeAt(index)
-            notifyItemRemoved(headers.size + getDataSize() + index)
-        }
-    }
-
-    fun clearFooterViews() {
-        footers.clear()
-        notifyDataSetChanged()
     }
 
     override fun getItemCount(): Int = headers.size + getDataSize() + footers.size
@@ -168,8 +96,6 @@ abstract class BaseAdapter<Item>(
 
     fun getItem(position: Int): Item = itemList[position]
 
-    fun getItemList(): MutableList<Item> = itemList
-
     fun getDataSize() = itemList.size
 
     fun setData(items: List<Item>?) {
@@ -200,19 +126,6 @@ abstract class BaseAdapter<Item>(
 
     open fun insert(items: List<Item>) {
         this.insert(items, getDataSize())
-    }
-
-    open fun insert(data: Item, position: Int) {
-        this.insert(listOf(data), position)
-    }
-
-    open fun insert(data: Item) {
-        this.insert(listOf(data))
-    }
-
-    open fun reset() {
-        itemList.clear()
-        notifyDataSetChanged()
     }
 
     class Layout(

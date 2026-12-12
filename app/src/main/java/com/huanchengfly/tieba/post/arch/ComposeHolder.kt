@@ -5,11 +5,6 @@ import androidx.compose.runtime.Stable
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 
-@Stable
-class StableHolder<T>(val item: T) {
-    operator fun component1(): T = item
-}
-
 @Immutable
 class ImmutableHolder<T>(val item: T) {
     operator fun component1(): T = item
@@ -41,11 +36,7 @@ class ImmutableHolder<T>(val item: T) {
     fun <R> isNotNull(getter: T.() -> R): Boolean = getter(item) != null
 }
 
-fun <T> ImmutableHolder<T>?.getOrDefault(defaultVal: T): T = this?.get() ?: defaultVal
-
 fun <T> ImmutableHolder<T>?.getOrNull(): T? = this?.get()
-
-fun <T> wrapStable(item: T): StableHolder<T> = StableHolder(item)
 
 fun <T> wrapImmutable(item: T): ImmutableHolder<T> = ImmutableHolder(item)
 

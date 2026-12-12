@@ -36,5 +36,4 @@ object AddWebCookieInterceptor : Interceptor {
                 .build()
         )
     }
-
 }

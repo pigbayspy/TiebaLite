@@ -1,14 +1,11 @@
 package com.huanchengfly.tieba.post.components
 
 import android.content.Context
-import android.graphics.drawable.Drawable
 import android.view.LayoutInflater
 import android.view.View
 import android.view.View.OnLongClickListener
 import android.view.ViewGroup
-import android.widget.ImageView
 import android.widget.TextView
-import androidx.annotation.DrawableRes
 import androidx.annotation.IdRes
 import androidx.annotation.LayoutRes
 import androidx.annotation.StringRes
@@ -23,10 +20,6 @@ class MyViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
     )
 
     fun <T : View> getView(@IdRes id: Int): T {
-        return itemView.findViewById(id)
-    }
-
-    fun <T : View> getViewOrNull(@IdRes id: Int): T? {
         return itemView.findViewById(id)
     }
 
@@ -63,13 +56,5 @@ class MyViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
 
     fun setText(@IdRes id: Int, @StringRes string: Int) {
         setText(id, mContext.getString(string))
-    }
-
-    fun setImageDrawable(@IdRes id: Int, drawable: Drawable?) {
-        getView<ImageView>(id).setImageDrawable(drawable)
-    }
-
-    fun setImageResource(@IdRes id: Int, @DrawableRes drawableRes: Int) {
-        getView<ImageView>(id).setImageResource(drawableRes)
     }
 }
