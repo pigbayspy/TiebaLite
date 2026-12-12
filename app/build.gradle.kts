@@ -207,7 +207,6 @@ dependencies {
     implementation(libs.androidx.palette)
     implementation(libs.androidx.window)
     implementation(libs.androidx.startup)
-    implementation(libs.androidx.swiperefreshlayout)
 
     //Glide
     implementation(libs.glide.core)
