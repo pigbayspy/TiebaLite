@@ -230,7 +230,7 @@ fun UserPostPage(
                             if (isSubPost) {
                                 navigator.navigate("subposts/0")
                             } else {
-                                navigator.navigate("thread/threadId")
+                                navigator.navigate("thread/$threadId?postId=$postId&scrollToReply=true")
                             }
                         }
                     },
