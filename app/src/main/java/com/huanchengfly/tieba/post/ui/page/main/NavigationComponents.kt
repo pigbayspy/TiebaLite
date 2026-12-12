@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
@@ -63,20 +62,6 @@ import kotlinx.collections.immutable.ImmutableList
 
 enum class LayoutType {
     HEADER, CONTENT
-}
-
-@Composable
-fun PermanentNavigationDrawer(
-    drawerContent: @Composable () -> Unit,
-    modifier: Modifier = Modifier,
-    content: @Composable () -> Unit
-) {
-    Row(modifier.fillMaxSize()) {
-        drawerContent()
-        Box(modifier = Modifier.weight(1f)) {
-            content()
-        }
-    }
 }
 
 private val ActiveIndicatorHeight = 56.dp

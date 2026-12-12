@@ -157,34 +157,6 @@ fun AlertDialog(
     dialogState: DialogState,
     modifier: Modifier = Modifier,
     onDismiss: (() -> Unit)? = null,
-    confirmText: String = stringResource(id = R.string.button_ok),
-    title: @Composable (DialogScope.() -> Unit) = {},
-    content: @Composable (DialogScope.() -> Unit) = {},
-) {
-    Dialog(
-        modifier = modifier,
-        dialogState = dialogState,
-        onDismiss = onDismiss,
-        title = title,
-        buttons = {
-            DialogPositiveButton(text = confirmText)
-        },
-    ) {
-        Column(modifier = Modifier.padding(horizontal = 24.dp)) {
-            ProvideTextStyle(value = MaterialTheme.typography.body1) {
-                ProvideContentColor(color = ExtendedTheme.colors.text) {
-                    content()
-                }
-            }
-        }
-    }
-}
-
-@Composable
-fun AlertDialog(
-    dialogState: DialogState,
-    modifier: Modifier = Modifier,
-    onDismiss: (() -> Unit)? = null,
     title: @Composable (DialogScope.() -> Unit) = {},
     content: @Composable (DialogScope.() -> Unit) = {},
     buttons: @Composable (DialogScope.() -> Unit) = {},

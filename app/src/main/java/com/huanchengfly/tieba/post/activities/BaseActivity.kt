@@ -1,8 +1,6 @@
 package com.huanchengfly.tieba.post.activities
 
 import android.app.Activity
-import android.app.Dialog
-import android.content.res.ColorStateList
 import android.content.res.Configuration
 import android.content.res.Resources
 import android.graphics.Color
@@ -13,11 +11,7 @@ import android.view.Menu
 import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
-import android.widget.ImageView
-import android.widget.TextView
 import androidx.annotation.CallSuper
-import androidx.annotation.ColorInt
-import androidx.annotation.Keep
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.Toolbar
@@ -68,14 +62,6 @@ abstract class BaseActivity : AppCompatActivity(), ExtraRefreshable, CoroutineSc
             resources.updateConfiguration(configuration, resources.displayMetrics)
         }
         return resources
-    }
-
-    protected fun showDialog(dialog: Dialog): Boolean {
-        if (isActivityRunning) {
-            dialog.show()
-            return true
-        }
-        return false
     }
 
     fun showDialog(builder: AlertDialog.Builder.() -> Unit): AlertDialog {
@@ -247,25 +233,6 @@ abstract class BaseActivity : AppCompatActivity(), ExtraRefreshable, CoroutineSc
     }
 
     override fun refreshSpecificView(view: View) {}
-
-    @Keep
-    protected class TextViewAnimWrapper(private val mTarget: TextView) {
-        @get:ColorInt
-        var textColor: Int
-            get() = mTarget.currentTextColor
-            set(color) {
-                mTarget.setTextColor(color)
-            }
-    }
-
-    @Keep
-    protected class ImageViewAnimWrapper(private val mTarget: ImageView) {
-        var tint: Int
-            get() = if (mTarget.imageTintList != null) mTarget.imageTintList!!.defaultColor else 0x00000000
-            set(color) {
-                mTarget.imageTintList = ColorStateList.valueOf(color)
-            }
-    }
 
     open fun getLayoutId(): Int = -1
 }

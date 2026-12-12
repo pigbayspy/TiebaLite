@@ -188,16 +188,6 @@ class MyMultipartBody internal constructor(
             this.type = type
         }
 
-        /** Add a part to the body. */
-        fun addPart(body: RequestBody) = apply {
-            addPart(Part.create(body))
-        }
-
-        /** Add a part to the body. */
-        fun addPart(headers: Headers?, body: RequestBody) = apply {
-            addPart(Part.create(headers, body))
-        }
-
         /** Add a form data part to the body. */
         fun addFormDataPart(name: String, value: String) = apply {
             addPart(Part.createFormData(name, value))

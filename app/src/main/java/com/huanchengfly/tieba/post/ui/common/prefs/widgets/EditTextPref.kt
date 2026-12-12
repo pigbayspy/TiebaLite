@@ -1,8 +1,6 @@
 package com.huanchengfly.tieba.post.ui.common.prefs.widgets
 
 import android.util.Log
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.padding
 import androidx.compose.material.ExperimentalMaterialApi
 import androidx.compose.material.MaterialTheme
 import androidx.compose.material.Text
@@ -19,12 +17,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.onGloballyPositioned
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.toSize
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import com.huanchengfly.tieba.post.ui.common.prefs.LocalPrefsDataStore
-import com.huanchengfly.tieba.post.ui.common.prefs.ifNotNullThen
 import com.huanchengfly.tieba.post.ui.widgets.compose.PromptDialog
 import com.huanchengfly.tieba.post.ui.widgets.compose.rememberDialogState
 import kotlinx.coroutines.flow.collectLatest
@@ -151,81 +147,5 @@ fun EditTextPref(
                 Text(text = dialogMessage)
             }
         }
-    }
-//        AlertDialog(
-//            modifier = Modifier
-//                .fillMaxWidth(0.9f)
-//                .onGloballyPositioned {
-//                    dialogSize = it.size.toSize()
-//                },
-//            onDismissRequest = { showDialog = false },
-//            title = null,
-//            text = null,
-//            buttons = {
-//                Column(
-//                    verticalArrangement = Arrangement.SpaceBetween,
-//                ) {
-//                    DialogHeader(dialogTitle, dialogMessage)
-//
-//                    OutlinedTextField(
-//                        value = textVal,
-//                        modifier = Modifier
-//                            .fillMaxWidth()
-//                            .padding(16.dp)
-//                            .weight(1f, fill = false),
-//                        onValueChange = {
-//                            textVal = it
-//                            onValueChange(it)
-//                        }
-//                    )
-//
-//                    Row(
-//                        verticalAlignment = Alignment.CenterVertically,
-//                        horizontalArrangement = Arrangement.End,
-//                        modifier = Modifier.width(with(LocalDensity.current) { dialogSize.width.toDp() })
-//                    ) {
-//                        TextButton(
-//                            modifier = Modifier.padding(end = 16.dp),
-//                            onClick = { showDialog = false }
-//                        ) {
-//                            Text("Cancel", style = MaterialTheme.typography.body1)
-//                        }
-//
-//                        TextButton(
-//                            modifier = Modifier.padding(end = 16.dp),
-//                            onClick = {
-//                                edit()
-//                                showDialog = false
-//                            }
-//                        ) {
-//                            Text("Save", style = MaterialTheme.typography.body1)
-//                        }
-//                    }
-//
-//                }
-//
-//            },
-//            properties = DialogProperties(usePlatformDefaultWidth = false),
-//            backgroundColor = dialogBackgroundColor,
-//        )
-}
-
-@Composable
-fun DialogHeader(dialogTitle: String?, dialogMessage: String?) {
-
-    Column(modifier = Modifier.padding(16.dp)) {
-        dialogTitle.ifNotNullThen {
-            Text(
-                text = dialogTitle!!,
-                style = MaterialTheme.typography.h6
-            )
-        }?.invoke()
-
-        dialogMessage.ifNotNullThen {
-            Text(
-                text = dialogMessage!!,
-                style = MaterialTheme.typography.subtitle1
-            )
-        }?.invoke()
     }
 }

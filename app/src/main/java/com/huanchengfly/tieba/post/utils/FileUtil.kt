@@ -11,11 +11,8 @@ import com.huanchengfly.tieba.post.R
 import com.huanchengfly.tieba.post.utils.PermissionUtils.PermissionData
 import com.huanchengfly.tieba.post.utils.PermissionUtils.askPermission
 import java.io.File
-import java.io.FileInputStream
 import java.io.FileOutputStream
 import java.io.IOException
-import java.io.InputStream
-import java.nio.charset.StandardCharsets
 import java.util.Arrays
 
 object FileUtil {
@@ -23,26 +20,6 @@ object FileUtil {
     const val FILE_TYPE_VIDEO = 1
     const val FILE_TYPE_AUDIO = 2
     const val FILE_FOLDER = "TiebaLite"
-    fun deleteAllFiles(root: File) {
-        val files = root.listFiles()
-        if (files != null) for (f in files) {
-            if (f.isDirectory) { // 判断是否为文件夹
-                deleteAllFiles(f)
-                try {
-                    f.delete()
-                } catch (e: Exception) {
-                }
-            } else {
-                if (f.exists()) { // 判断是否存在
-                    deleteAllFiles(f)
-                    try {
-                        f.delete()
-                    } catch (e: Exception) {
-                    }
-                }
-            }
-        }
-    }
 
     @JvmStatic
     fun getRealPathFromUri(context: Context, contentUri: Uri?): String {
@@ -108,23 +85,6 @@ object FileUtil {
             downloadBySystemWithPermission(context, fileType, url, fileName)
             null
         }
-    }
-
-    @JvmStatic
-    fun readFile(file: File?): String? {
-        if (file == null || !file.exists() || !file.canRead()) {
-            return null
-        }
-        try {
-            val `is`: InputStream = FileInputStream(file)
-            val length = `is`.available()
-            val buffer = ByteArray(length)
-            `is`.read(buffer)
-            return String(buffer, StandardCharsets.UTF_8)
-        } catch (e: IOException) {
-            e.printStackTrace()
-        }
-        return null
     }
 
     @JvmStatic
