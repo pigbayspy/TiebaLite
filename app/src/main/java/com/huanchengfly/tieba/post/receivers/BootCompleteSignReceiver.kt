@@ -37,9 +37,15 @@ class BootCompleteSignReceiver : BroadcastReceiver() {
                         pendingIntentFlagMutable()
                     )
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                        alarmManager.setExactAndAllowWhileIdle(
-                            AlarmManager.RTC_WAKEUP, time, pendingIntent
-                        )
+                        if (alarmManager.canScheduleExactAlarms()) {
+                            alarmManager.setExactAndAllowWhileIdle(
+                                AlarmManager.RTC_WAKEUP, time, pendingIntent
+                            )
+                        } else {
+                            alarmManager.setAndAllowWhileIdle(
+                                AlarmManager.RTC_WAKEUP, time, pendingIntent
+                            )
+                        }
                     } else {
                         alarmManager.setInexactRepeating(
                             AlarmManager.RTC_WAKEUP, time,

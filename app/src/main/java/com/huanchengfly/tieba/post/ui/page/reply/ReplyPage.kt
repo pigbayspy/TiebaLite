@@ -63,7 +63,6 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
@@ -124,6 +123,7 @@ import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filter
+import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.sample
 import kotlinx.coroutines.launch
 import org.litepal.LitePal
@@ -369,34 +369,24 @@ internal fun ReplyPageContent(
     val imeInset = WindowInsets.ime
     val imeAnimationTargetInset = WindowInsets.imeAnimationTarget
 
-    val imeCurrentHeight by produceState(initialValue = 0, imeInset, density) {
+    val imeCurrentHeight by remember(imeInset, density) {
         snapshotFlow { imeInset.getBottom(density) }
             .distinctUntilChanged()
-            .collect { value = it }
-    }
-    val imeAnimationTargetHeight by produceState(
-        initialValue = 0,
-        imeAnimationTargetInset,
-        density
-    ) {
+    }.collectAsState(initial = 0)
+    val imeAnimationTargetHeight by remember(imeAnimationTargetInset, density) {
         snapshotFlow { imeAnimationTargetInset.getBottom(density) }
             .distinctUntilChanged()
-            .collect { value = it }
-    }
+    }.collectAsState(initial = 0)
     val imeAnimationEnd by remember { derivedStateOf { imeCurrentHeight == imeAnimationTargetHeight } }
-    val imeVisibleHeightPx by produceState(
-        initialValue = remember { context.appPreferences.imeHeight },
-        imeAnimationTargetInset,
-        density
-    ) {
+    val imeVisibleHeightFlow = remember(imeAnimationTargetInset, density) {
         snapshotFlow { imeAnimationTargetInset.getBottom(density) }
             .filter { it > 0 }
             .distinctUntilChanged()
-            .collect {
-                context.appPreferences.imeHeight = it
-                value = it
-            }
+            .onEach { context.appPreferences.imeHeight = it }
     }
+    val imeVisibleHeightPx by imeVisibleHeightFlow.collectAsState(
+        initial = remember { context.appPreferences.imeHeight }
+    )
 
     val panelHeight by remember {
         derivedStateOf { max(imeVisibleHeightPx.pxToDpFloat(), 150f).dp }
