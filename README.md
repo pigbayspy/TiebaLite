@@ -72,7 +72,4 @@ Tieba Lite is an **unofficial** Baidu Tieba client for Android, built with Kotli
 
 ## 版权 / Credits
 
-原项目由 [HuanCheng65](https://github.com/HuanCheng65) 开发并于 2024 年归档；本 Fork 由 AI 协助维护，原始代码与架构贡献均归原作者所有。
-Original project by [HuanCheng65](https://github.com/HuanCheng65), archived in 2024. This fork is maintained with AI assistance; all original code and contributions belong to the original author.
-
 许可证 / License: [GPL v3](LICENSE)
