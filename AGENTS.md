@@ -34,8 +34,9 @@ TiebaLite（贴吧 Lite）是**非官方**百度贴吧 Android 客户端，GPL v
 
 - 环境：JDK 17+、Android SDK（compileSdk 36）
 - 命令：`./gradlew :app:assembleDebug` / `./gradlew :app:assembleRelease`
-- 签名：`keystore.properties` → `app/tblite_debug.jks`（统一密钥，保证覆盖安装）
-- 版本号：`application.properties`（versionCode / versionName / pre-release）
+- 签名：debug 使用 `app/tblite_debug.jks`；release 使用 `keystore.properties` 指向的正式密钥
+- 版本号：以 `vX.Y.Z` Git Tag 为准；`versionName=X.Y.Z`，`versionCode=100000*X+1000*Y+Z`
+- 创建版本 Tag：在干净的 `main` 工作区运行 `./gradlew createReleaseTag -Pbump=patch`（也支持 `minor` / `major`，不自动推送）
 
 ## 依赖管理约定
 

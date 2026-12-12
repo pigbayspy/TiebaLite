@@ -1,4 +1,3 @@
-import com.android.build.gradle.internal.api.BaseVariantOutputImpl
 import java.util.Properties
 
 plugins {
@@ -13,27 +12,16 @@ plugins {
     alias(libs.plugins.wire)
 }
 
-val sha: String? = System.getenv("GITHUB_SHA")
+apply(from = rootProject.file("gradle/versioning.gradle.kts"))
+
 val isCI: String? = System.getenv("CI")
 val isSelfBuild = isCI.isNullOrEmpty() || !isCI.equals("true", ignoreCase = true)
+val applicationVersionCode = extensions.extraProperties["applicationVersionCode"] as Int
+val applicationVersionName = extensions.extraProperties["applicationVersionName"] as String
 
-val appProperties = Properties().apply {
-    val file = rootProject.file("application.properties")
-    if (file.exists()) file.inputStream().use { load(it) }
-}
 val keystoreProperties = Properties().apply {
     val file = rootProject.file("keystore.properties")
     if (file.exists()) file.inputStream().use { load(it) }
-}
-
-val applicationVersionCode = appProperties.getProperty("versionCode").toInt()
-var applicationVersionName = appProperties.getProperty("versionName")
-val isPerVersion = appProperties.getProperty("isPreRelease").toBoolean()
-if (isPerVersion) {
-    applicationVersionName += "-${appProperties.getProperty("preReleaseName")}.${appProperties.getProperty("preReleaseVer")}"
-}
-if (!isSelfBuild && !sha.isNullOrEmpty()) {
-    applicationVersionName += "+${sha.substring(0, 7)}"
 }
 
 wire {
@@ -71,9 +59,15 @@ android {
         includeSourceInformation = false
     }
     signingConfigs {
+        getByName("debug") {
+            storeFile = rootProject.file("app/tblite_debug.jks")
+            storePassword = "tiebalite"
+            keyAlias = "tiebalite"
+            keyPassword = "tiebalite"
+        }
         val keystoreFile = keystoreProperties.getProperty("keystore.file")
         if (!keystoreFile.isNullOrBlank()) {
-            create("config") {
+            create("release") {
                 storeFile = file(File(rootDir, keystoreFile))
                 storePassword = keystoreProperties.getProperty("keystore.password")
                 keyAlias = keystoreProperties.getProperty("keystore.key.alias")
@@ -86,13 +80,13 @@ android {
         }
     }
     buildTypes {
-        all {
-            signingConfig =
-                if (signingConfigs.any { it.name == "config" })
-                    signingConfigs.getByName("config")
-                else signingConfigs.getByName("debug")
+        debug {
+            signingConfig = signingConfigs.getByName("debug")
         }
         release {
+            if (signingConfigs.any { it.name == "release" }) {
+                signingConfig = signingConfigs.getByName("release")
+            }
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(
@@ -131,16 +125,9 @@ android {
     }
     namespace = "com.huanchengfly.tieba.post"
     applicationVariants.configureEach {
-        val variant = this
-        outputs.configureEach {
-            val fileName =
-                "${variant.buildType.name}-${applicationVersionName}(${applicationVersionCode}).apk"
-
-            (this as BaseVariantOutputImpl).outputFileName = fileName
-        }
         kotlin.sourceSets {
-            getByName(variant.name) {
-                kotlin.srcDir("build/generated/ksp/${variant.name}/kotlin")
+            getByName(name) {
+                kotlin.srcDir("build/generated/ksp/$name/kotlin")
             }
         }
     }
