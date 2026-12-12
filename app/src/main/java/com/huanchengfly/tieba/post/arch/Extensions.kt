@@ -6,8 +6,8 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.InternalComposeApi
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.currentComposer
-import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.platform.LocalContext
@@ -51,22 +51,15 @@ inline fun <reified T : UiState, A> Flow<T>.collectPartialAsState(
     prop1: KProperty1<T, A>,
     initial: A,
 ): State<A> {
-    return produceState(
-        initialValue = initial,
-        key1 = this,
-        key2 = prop1,
-        key3 = initial
-    ) {
+    val partialFlow = remember(this, prop1, initial) {
         this@collectPartialAsState
             .map {
                 prop1.get(it)
             }
             .distinctUntilChanged()
             .flowOn(Dispatchers.IO)
-            .collect {
-                value = it
-            }
     }
+    return partialFlow.collectAsState(initial = initial)
 }
 
 @Composable
