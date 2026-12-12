@@ -54,7 +54,7 @@ TiebaLite（贴吧 Lite）是**非官方**百度贴吧 Android 客户端，GPL v
 ## 已知坑
 
 - release 的 proguard 用 `-assumenosideeffects` 剥离 Log，排障请用 debug 包 + logcat
-- KAPT 增量缓存损坏 → 删 `app/build/tmp/kapt3` 后重建
+- KSP 增量缓存或生成代码异常 → 删 `app/build/generated/ksp` 与 `app/build/ksp` 后重建
 - Windows 下 Gradle 缓存文件锁（`AccessDeniedException`）→ `./gradlew --stop` 后重试
 
 ## 提交规范
