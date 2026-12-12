@@ -1,7 +1,5 @@
 package com.huanchengfly.tieba.post.activities
 
-import android.animation.ObjectAnimator
-import android.animation.ValueAnimator
 import android.app.Activity
 import android.app.Dialog
 import android.content.res.ColorStateList
@@ -15,7 +13,6 @@ import android.view.Menu
 import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
-import android.view.animation.AccelerateDecelerateInterpolator
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.annotation.CallSuper
@@ -38,10 +35,8 @@ import com.huanchengfly.tieba.post.utils.DialogUtil
 import com.huanchengfly.tieba.post.utils.HandleBackUtil
 import com.huanchengfly.tieba.post.utils.ThemeUtil
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.launch
 import kotlin.coroutines.CoroutineContext
 
 abstract class BaseActivity : AppCompatActivity(), ExtraRefreshable, CoroutineScope {
@@ -161,10 +156,6 @@ abstract class BaseActivity : AppCompatActivity(), ExtraRefreshable, CoroutineSc
         job.cancel()
     }
 
-    fun exitApplication() {
-        INSTANCE.removeAllActivity()
-    }
-
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         when (item.itemId) {
             android.R.id.home -> {
@@ -204,9 +195,6 @@ abstract class BaseActivity : AppCompatActivity(), ExtraRefreshable, CoroutineSc
         }
     }
 
-    open fun setTitle(newTitle: String?) {}
-    open fun setSubTitle(newTitle: String?) {}
-
     private fun getDeviceDensity() {
         val metrics = DisplayMetrics()
         windowManager.defaultDisplay.getMetrics(metrics)
@@ -218,30 +206,6 @@ abstract class BaseActivity : AppCompatActivity(), ExtraRefreshable, CoroutineSc
         App.ScreenInfo.DENSITY = metrics.density
         App.ScreenInfo.SCREEN_HEIGHT = (height / density).toInt()
         App.ScreenInfo.SCREEN_WIDTH = (width / density).toInt()
-    }
-
-    protected fun colorAnim(view: ImageView, vararg value: Int): ValueAnimator {
-        val animator: ValueAnimator =
-            ObjectAnimator.ofArgb(ImageViewAnimWrapper(view), "tint", *value)
-        animator.duration = 150
-        animator.interpolator = AccelerateDecelerateInterpolator()
-        return animator
-    }
-
-    protected fun colorAnim(view: TextView, vararg value: Int): ValueAnimator {
-        val animator: ValueAnimator =
-            ObjectAnimator.ofArgb(TextViewAnimWrapper(view), "textColor", *value)
-        animator.duration = 150
-        animator.interpolator = AccelerateDecelerateInterpolator()
-        return animator
-    }
-
-    fun setCustomStatusColor(customStatusColor: Int) {
-        if (ThemeUtil.isTranslucentTheme()) {
-            return
-        }
-        this.customStatusColor = customStatusColor
-        refreshStatusBarColor()
     }
 
     open fun refreshStatusBarColor() {
@@ -304,11 +268,4 @@ abstract class BaseActivity : AppCompatActivity(), ExtraRefreshable, CoroutineSc
     }
 
     open fun getLayoutId(): Int = -1
-
-    fun launchIO(
-        start: CoroutineStart = CoroutineStart.DEFAULT,
-        block: suspend CoroutineScope.() -> Unit
-    ): Job {
-        return launch(Dispatchers.IO + job, start, block)
-    }
 }

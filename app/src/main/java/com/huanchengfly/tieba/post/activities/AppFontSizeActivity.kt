@@ -123,7 +123,6 @@ class AppFontSizeActivity : BaseActivity() {
         const val FONT_SCALE_MIN = 0.8f
         const val FONT_SCALE_MAX = 1.3f
         const val FONT_SCALE_STEP = 0.05f
-        const val DEFAULT_FONT_SCALE = 1f
 
         val SIZE_TEXT_MAPPING = mapOf(
             R.string.text_size_small to 0..1,

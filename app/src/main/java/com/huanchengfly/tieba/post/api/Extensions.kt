@@ -3,12 +3,9 @@ package com.huanchengfly.tieba.post.api
 import com.huanchengfly.tieba.post.api.retrofit.body.MyMultipartBody
 import okhttp3.FormBody
 import okio.Buffer
-import java.net.URLDecoder
 import java.net.URLEncoder
 
 fun String.urlEncode(): String = runCatching { URLEncoder.encode(this, "UTF-8") }.getOrDefault(this)
-
-fun String.urlDecode(): String = runCatching { URLDecoder.decode(this, "UTF-8") }.getOrDefault(this)
 
 fun FormBody.containsEncodedName(name: String): Boolean {
     repeat(size) {
@@ -98,19 +95,6 @@ fun MyMultipartBody.Part.fileName(): String? {
 
 fun MyMultipartBody.newBuilder(): MyMultipartBody.Builder =
     MyMultipartBody.Builder(boundary).setType(type)
-
-fun MyMultipartBody.sort(): MyMultipartBody {
-    val builder = newBuilder()
-    val fileParts = mutableListOf<MyMultipartBody.Part>()
-    parts.forEach {
-        if (it.fileName() != null) {
-            fileParts.add(it)
-        }
-    }
-    parts.filterNot { it in fileParts }.sortedBy { it.name() }.forEach { builder.addPart(it) }
-    if (fileParts.isNotEmpty()) fileParts.sortedBy { it.fileName() }.forEach { builder.addPart(it) }
-    return builder.build()
-}
 
 fun MyMultipartBody.Part.readString(): String {
     val buffer = Buffer()
