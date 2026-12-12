@@ -66,10 +66,6 @@ val PostInfoList.abstractText: String
 
 val ThreadInfo.hasAgree: Int
     get() = agree?.hasAgree ?: 0
-val ThreadInfo.hasAgreed: Boolean
-    get() = hasAgree == 1
-val ThreadInfo.hasAbstract: Boolean
-    get() = richAbstract.any { (it.type == 0 && it.text.isNotBlank()) || it.type == 2 }
 
 fun ThreadInfo.updateAgreeStatus(
     hasAgree: Int
@@ -380,11 +376,6 @@ val User.bawuType: String?
     get() = if (is_bawu == 1) {
         if (bawu_type == "manager") "吧主" else "小吧主"
     } else null
-
-val Post.subPostContents: ImmutableList<AnnotatedString>
-    get() = sub_post_list?.sub_post_list?.map { it.getContentText(origin_thread_info?.author?.id) }
-        ?.toImmutableList()
-        ?: persistentListOf()
 
 val Post.subPosts: ImmutableList<SubPostItemData>
     get() = sub_post_list?.sub_post_list?.map {
