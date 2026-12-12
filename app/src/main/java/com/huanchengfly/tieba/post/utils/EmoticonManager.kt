@@ -11,7 +11,6 @@ import androidx.compose.foundation.text.InlineTextContent
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
@@ -27,7 +26,6 @@ import com.github.panpf.sketch.fetch.newResourceUri
 import com.github.panpf.sketch.request.LoadRequest
 import com.github.panpf.sketch.request.LoadResult
 import com.github.panpf.sketch.request.execute
-import com.google.accompanist.drawablepainter.rememberDrawablePainter
 import com.huanchengfly.tieba.post.App
 import com.huanchengfly.tieba.post.R
 import com.huanchengfly.tieba.post.fromJson
@@ -278,13 +276,6 @@ object EmoticonManager {
             return ""
         }
         return newFileUri(emoticonFile)
-    }
-
-    @Composable
-    fun rememberEmoticonPainter(id: String): Painter {
-        val context = LocalContext.current
-        val drawable = remember(id) { getEmoticonDrawable(context, id) }
-        return rememberDrawablePainter(drawable = drawable)
     }
 
     @Composable

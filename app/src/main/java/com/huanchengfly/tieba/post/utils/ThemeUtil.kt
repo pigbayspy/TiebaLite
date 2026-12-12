@@ -7,7 +7,6 @@ import android.graphics.drawable.BitmapDrawable
 import android.os.Build
 import android.view.View
 import android.view.ViewGroup
-import android.webkit.WebView
 import androidx.annotation.StyleRes
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableStateOf
@@ -211,17 +210,6 @@ object ThemeUtil {
         return nowTheme
     }
 
-    @JvmStatic
-    fun setTranslucentThemeWebViewBackground(webView: WebView?) {
-        if (webView == null) {
-            return
-        }
-        if (!isTranslucentTheme()) {
-            return
-        }
-        webView.setBackgroundColor(Color.WHITE)
-    }
-
     private fun setAppBarFitsSystemWindow(view: View?, appBarFitsSystemWindow: Boolean) {
         if (view == null) return
         if (view is AppBarLayout) {
@@ -234,23 +222,6 @@ object ThemeUtil {
                 setAppBarFitsSystemWindow(view.getChildAt(i), appBarFitsSystemWindow)
             }
         }
-    }
-
-    @JvmStatic
-    fun setTranslucentDialogBackground(view: View?) {
-        if (view == null) {
-            return
-        }
-        if (!isTranslucentTheme()) {
-            return
-        }
-        view.backgroundTintList = null
-        view.setBackgroundColor(
-            ThemeUtils.getColorById(
-                view.context,
-                R.color.theme_color_card_grey_dark
-            )
-        )
     }
 
     fun setTranslucentThemeBackground(

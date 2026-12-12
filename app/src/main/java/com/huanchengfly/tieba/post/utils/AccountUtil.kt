@@ -204,22 +204,6 @@ object AccountUtil {
             .associate { it.first() to it.drop(1).joinToString("=") }
     }
 
-    @JvmStatic
-    fun updateLoginInfo(cookie: String): Boolean {
-        val cookies = parseCookie(cookie).mapKeys { it.key.uppercase() }
-        val bduss = cookies["BDUSS"]
-        val sToken = cookies["STOKEN"]
-        if (bduss != null && sToken != null) {
-            val account = getAccountInfoByBduss(bduss)
-            account.apply {
-                this.sToken = sToken
-                this.cookie = cookie
-            }.update(account.id.toLong())
-            return true
-        }
-        return false
-    }
-
     fun exit(context: Context) {
         var accounts = allAccounts
         var account = getLoginInfo() ?: return

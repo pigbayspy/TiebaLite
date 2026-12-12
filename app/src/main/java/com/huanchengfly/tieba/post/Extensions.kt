@@ -7,8 +7,6 @@ import android.content.Context
 import android.content.ContextWrapper
 import android.content.Intent
 import android.content.res.ColorStateList
-import android.content.res.Configuration
-import android.content.res.Configuration.SCREENLAYOUT_SIZE_MASK
 import android.os.Build
 import android.view.ViewGroup
 import android.widget.Toast
@@ -34,9 +32,6 @@ fun Float.dpToPx(): Int =
 fun Float.dpToPxFloat(): Float =
     this * App.ScreenInfo.DENSITY + 0.5f
 
-fun Float.spToPx(context: Context = App.INSTANCE): Int =
-    (this * context.scaledDensity + 0.5f).roundToInt()
-
 fun Float.spToPxFloat(context: Context = App.INSTANCE): Float =
     this * context.scaledDensity + 0.5f
 
@@ -50,8 +45,6 @@ fun Float.pxToSp(context: Context = App.INSTANCE): Int =
     (this / context.scaledDensity + 0.5f).roundToInt()
 
 fun Int.dpToPx(): Int = this.toFloat().dpToPx()
-
-fun Int.spToPx(): Int = this.toFloat().spToPx()
 
 fun Int.pxToDp(): Int = this.toFloat().pxToDp()
 
@@ -116,18 +109,6 @@ fun ViewGroup.enableChangingLayoutTransition() {
     this.layoutTransition = LayoutTransition()
     this.layoutTransition.enableTransitionType(LayoutTransition.CHANGING)
 }
-
-val Configuration.isPortrait: Boolean
-    get() = orientation == Configuration.ORIENTATION_PORTRAIT
-
-val Configuration.isLandscape: Boolean
-    get() = orientation == Configuration.ORIENTATION_LANDSCAPE
-
-val Configuration.isTablet: Boolean
-    get() = (screenLayout and SCREENLAYOUT_SIZE_MASK) >= Configuration.SCREENLAYOUT_SIZE_LARGE
-
-val Context.isTablet: Boolean
-    get() = resources.configuration.isTablet
 
 fun Context.findActivity(): Activity? = when (this) {
     is Activity -> this

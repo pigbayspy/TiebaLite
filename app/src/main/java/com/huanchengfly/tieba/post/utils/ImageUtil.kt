@@ -49,7 +49,6 @@ import java.io.FileNotFoundException
 import java.io.FileOutputStream
 import java.io.IOException
 import java.io.InputStream
-import java.nio.channels.FileChannel
 
 object ImageUtil {
     /**
@@ -171,29 +170,6 @@ object ImageUtil {
         drawable.setBounds(0, 0, drawable.intrinsicWidth, drawable.intrinsicHeight)
         drawable.draw(canvas)
         return bitmap
-    }
-
-    fun copyFile(src: FileInputStream?, dest: FileOutputStream?): Boolean {
-        if (src == null || dest == null) {
-            return false
-        }
-        val srcChannel: FileChannel?
-        val dstChannel: FileChannel?
-        try {
-            srcChannel = src.channel
-            dstChannel = dest.channel
-            srcChannel.transferTo(0, srcChannel.size(), dstChannel)
-        } catch (e: IOException) {
-            e.printStackTrace()
-            return false
-        }
-        try {
-            srcChannel.close()
-            dstChannel.close()
-        } catch (e: IOException) {
-            e.printStackTrace()
-        }
-        return true
     }
 
     private fun changeBrightness(imageView: ImageView, brightness: Int) {

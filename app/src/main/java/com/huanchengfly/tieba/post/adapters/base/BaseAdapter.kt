@@ -124,10 +124,6 @@ abstract class BaseAdapter<Item>(
         }
     }
 
-    open fun insert(items: List<Item>) {
-        this.insert(items, getDataSize())
-    }
-
     class Layout(
         val layoutRes: Int = -1,
         val view: View? = null,
