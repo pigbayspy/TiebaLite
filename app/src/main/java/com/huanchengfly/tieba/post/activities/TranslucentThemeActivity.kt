@@ -20,7 +20,6 @@ import androidx.coordinatorlayout.widget.CoordinatorLayout
 import androidx.core.content.ContextCompat
 import androidx.core.text.HtmlCompat
 import androidx.palette.graphics.Palette
-import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.github.panpf.sketch.request.DisplayRequest
 import com.github.panpf.sketch.request.DisplayResult
@@ -33,9 +32,6 @@ import com.huanchengfly.tieba.post.utils.applySystemBarStyle
 import com.huanchengfly.tieba.post.*
 import com.huanchengfly.tieba.post.App.Companion.translucentBackground
 import com.huanchengfly.tieba.post.adapters.TranslucentThemeColorAdapter
-import com.huanchengfly.tieba.post.adapters.WallpaperAdapter
-import com.huanchengfly.tieba.post.api.LiteApi
-import com.huanchengfly.tieba.post.api.retrofit.doIfSuccess
 import com.huanchengfly.tieba.post.components.MyLinearLayoutManager
 import com.huanchengfly.tieba.post.components.dividers.HorizontalSpacesDecoration
 import com.huanchengfly.tieba.post.components.transformations.SketchBlurTransformation
@@ -49,7 +45,6 @@ import com.huanchengfly.tieba.post.utils.extension.toArgbHexString
 import com.jaredrummler.android.colorpicker.ColorPickerDialog
 import com.jaredrummler.android.colorpicker.ColorPickerDialogListener
 import com.yalantis.ucrop.UCrop
-import kotlinx.coroutines.Dispatchers.IO
 import kotlinx.coroutines.launch
 import java.io.File
 
@@ -61,10 +56,6 @@ class TranslucentThemeActivity : BaseActivity(), View.OnClickListener, OnSeekBar
     private var mPalette: Palette? = null
 
     val mSelectColor: View by lazy { findViewById(R.id.select_color) }
-
-    val recommendWallpapers: View by lazy { findViewById(R.id.recommend_wallpapers) }
-
-    val recommendWallpapersRv: RecyclerView by lazy { findViewById(R.id.wallpapers_rv) }
 
     val mProgress: View by lazy { findViewById(R.id.progress) }
 
@@ -90,13 +81,6 @@ class TranslucentThemeActivity : BaseActivity(), View.OnClickListener, OnSeekBar
             launchUCrop(sourceUri)
         }
     }
-
-    var wallpapers: List<String>? = null
-        set(value) {
-            field = value
-            refreshWallpapers()
-        }
-    private val wallpaperAdapter: WallpaperAdapter by lazy { WallpaperAdapter(this) }
 
     private val mTranslucentThemeColorAdapter: TranslucentThemeColorAdapter by lazy {
         TranslucentThemeColorAdapter(
@@ -176,15 +160,6 @@ class TranslucentThemeActivity : BaseActivity(), View.OnClickListener, OnSeekBar
         }
     }
 
-    private fun refreshWallpapers() {
-        if (wallpapers.isNullOrEmpty()) {
-            recommendWallpapers.visibility = View.GONE
-        } else {
-            recommendWallpapers.visibility = View.VISIBLE
-            wallpaperAdapter.setData(wallpapers)
-        }
-    }
-
     private fun refreshBackground() {
         mProgress.visibility = View.VISIBLE
         if (mUri == null) {
@@ -244,24 +219,7 @@ class TranslucentThemeActivity : BaseActivity(), View.OnClickListener, OnSeekBar
         ).forEach {
             it.setOnClickListener(this@TranslucentThemeActivity)
         }
-        wallpapers =
-            CacheUtil.getCache(this, "recommend_wallpapers", List::class.java) as List<String>?
         colorTheme.enableChangingLayoutTransition()
-        wallpaperAdapter.setOnItemClickListener { _, item, _ ->
-            launchUCrop(Uri.parse(item))
-        }
-        recommendWallpapersRv.addItemDecoration(
-            HorizontalSpacesDecoration(
-                0,
-                0,
-                16.dpToPx(),
-                16.dpToPx(),
-                false
-            )
-        )
-        recommendWallpapersRv.adapter = wallpaperAdapter
-        recommendWallpapersRv.layoutManager =
-            LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false)
         mTranslucentThemeColorAdapter.onItemClickListener =
             OnItemClickListener { _: View?, themeColor: Int, _: Int, _: Int ->
                 appPreferences.translucentPrimaryColor = themeColor.toArgbHexString()
@@ -314,18 +272,6 @@ class TranslucentThemeActivity : BaseActivity(), View.OnClickListener, OnSeekBar
         }
         refreshBackground()
         refreshTheme()
-        fetchWallpapers()
-    }
-
-    private fun fetchWallpapers() {
-        launch(IO + job) {
-            LiteApi.instance
-                .wallpapersAsync()
-                .doIfSuccess {
-                    CacheUtil.putCache(this@TranslucentThemeActivity, "recommend_wallpapers", it)
-                    wallpapers = it
-                }
-        }
     }
 
     override fun onColorSelected(dialogId: Int, color: Int) {

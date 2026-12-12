@@ -258,7 +258,6 @@
     <string name="title_ui_settings">界面设置</string>
     <string name="dark_color">深色</string>
     <string name="light_color">浅色</string>
-    <string name="title_translucent_theme_wallpapers">推荐壁纸</string>
     <string name="title_translucent_theme_experimental_feature">透明主题当前仍为实验性特性</string>
     <string name="title_theme_translucent">透明主题</string>
     <string name="bubble_want_change_font_size">怎么调节应用内的字体大小呢？</string>
