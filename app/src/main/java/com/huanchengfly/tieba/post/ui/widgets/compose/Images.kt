@@ -22,7 +22,6 @@ import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -329,28 +328,4 @@ fun NetworkImage(
             state = state,
         )
     }
-}
-
-@Composable
-fun NetworkImage(
-    imageUriProvider: () -> String,
-    contentDescription: String?,
-    modifier: Modifier = Modifier,
-    photoViewDataProvider: (() -> PhotoViewData)? = null,
-    contentScale: ContentScale = ContentScale.Fit,
-    skipNetworkCheck: Boolean = false,
-    enablePreview: Boolean = false,
-) {
-    val imageUri by rememberUpdatedState(newValue = imageUriProvider())
-    val photoViewData by rememberUpdatedState(newValue = photoViewDataProvider?.invoke())
-
-    NetworkImage(
-        imageUri = imageUri,
-        contentDescription = contentDescription,
-        modifier = modifier,
-        photoViewData = photoViewData,
-        contentScale = contentScale,
-        skipNetworkCheck = skipNetworkCheck,
-        enablePreview = enablePreview
-    )
 }

@@ -56,31 +56,6 @@ internal class GridScopeImpl : GridScope {
     }
 }
 
-@Stable
-class GridCounter(
-    private val initialValue: Int
-) {
-    var mutableValue: Int = initialValue
-
-    val value: Int
-        get() = mutableValue
-
-    override fun equals(other: Any?): Boolean {
-        if (this === other) return true
-        if (javaClass != other?.javaClass) return false
-
-        other as GridCounter
-
-        if (initialValue != other.initialValue) return false
-
-        return true
-    }
-
-    override fun hashCode(): Int {
-        return initialValue
-    }
-}
-
 private fun calcRows(column: Int, items: List<GridScopeImpl.Item>): List<List<GridScopeImpl.Item>> {
     val rows = mutableListOf<List<GridScopeImpl.Item>>()
     val allItems = items.toMutableList()

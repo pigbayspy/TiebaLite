@@ -24,16 +24,6 @@ abstract class BaseAdapter<Item>(
 
     val footers: MutableList<View> = mutableListOf()
 
-    open fun setOnItemClickListener(listener: ((viewHolder: MyViewHolder, item: Item, position: Int) -> Unit)?) {
-        onItemClickListener = object : OnItemClickListener<Item> {
-            override fun onClick(viewHolder: MyViewHolder, item: Item, position: Int) {
-                if (listener != null) {
-                    listener(viewHolder, item, position)
-                }
-            }
-        }
-    }
-
     override fun getItemCount(): Int = headers.size + getDataSize() + footers.size
 
     protected fun isHeaderPosition(position: Int): Boolean = position < headers.size
@@ -98,12 +88,6 @@ abstract class BaseAdapter<Item>(
 
     fun getDataSize() = itemList.size
 
-    fun setData(items: List<Item>?) {
-        itemList.clear()
-        itemList.addAll(items ?: emptyList())
-        notifyDataSetChanged()
-    }
-
     open fun remove(position: Int) {
         if (position < getDataSize() && position >= 0) {
             itemList.removeAt(position)
@@ -111,16 +95,6 @@ abstract class BaseAdapter<Item>(
             if (position != getDataSize()) {
                 notifyItemRangeChanged(getAdapterPosition(position), getDataSize() - position)
             }
-        }
-    }
-
-    open fun insert(items: List<Item>, position: Int) {
-        if (position <= getDataSize() && position >= 0) {
-            val oldDataSize = getDataSize()
-            itemList.addAll(position, items)
-            notifyItemRangeInserted(getAdapterPosition(position), items.size)
-            notifyItemRangeChanged(getAdapterPosition(position), getDataSize() - position)
-            notifyItemChanged(getAdapterPosition(oldDataSize - 1))
         }
     }
 

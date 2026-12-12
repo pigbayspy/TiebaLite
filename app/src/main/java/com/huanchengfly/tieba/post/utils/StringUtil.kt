@@ -141,11 +141,6 @@ object StringUtil {
         } else "http://tb.himg.baidu.com/sys/portraith/item/$portrait"
     }
 
-    fun String.getShortNumString(): String {
-        val long = toLongOrNull() ?: return ""
-        return long.getShortNumString()
-    }
-
     fun Int.getShortNumString(): String {
         return toLong().getShortNumString()
     }

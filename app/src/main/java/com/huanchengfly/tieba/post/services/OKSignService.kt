@@ -149,11 +149,6 @@ class OKSignService : IntentService(TAG), CoroutineScope, ProgressListener {
         notificationManager.notify(NOTIFICATION_ID, notification)
     }
 
-    private fun clearNotification() {
-        notificationManager.cancel(NOTIFICATION_ID)
-    }
-
-
     override fun onStart(total: Int) {
         updateNotification(getString(R.string.title_start_sign), null)
         if (total > 0) Toast.makeText(

@@ -55,13 +55,6 @@ data class Profile(
     )
 
     @Keep
-    data class UrlMap(
-        val id: String,
-        val name: String,
-        val url: String
-    )
-
-    @Keep
     data class User(
         @SerializedName("bg_pic")
         val bgPic: String,
@@ -154,22 +147,6 @@ data class Profile(
             @SerializedName("birthday_time")
             val birthdayTime: String,
             val constellation: String
-        )
-
-        @Keep
-        data class CreationData(
-            @SerializedName("agree_count")
-            val agreeCount: String,
-            @SerializedName("agree_count_trend")
-            val agreeCountTrend: String,
-            @SerializedName("comment_count")
-            val commentCount: String,
-            @SerializedName("comment_count_trend")
-            val commentCountTrend: String,
-            @SerializedName("view_count")
-            val viewCount: String,
-            @SerializedName("view_count_trend")
-            val viewCountTrend: String
         )
 
         @Keep

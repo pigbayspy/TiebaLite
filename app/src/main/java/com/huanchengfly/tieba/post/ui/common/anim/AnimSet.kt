@@ -50,20 +50,6 @@ class AnimSet : Anim() {
     private var hasReverse: Boolean = false
 
     /**
-     * it creates a single [ValueAnim]
-     * [with] and [before] is available to combine several [anim] to one complex animation set by chain-invocation style.
-     */
-    fun anim(animCreation: ValueAnim.() -> Unit): Anim =
-        ValueAnim().apply(animCreation).also { it.addListener() }.also { anims.add(it) }
-
-    /**
-     * build an [ObjectAnim] with a much shorter and readable code by DSL
-     */
-    fun objectAnim(action: ObjectAnim.() -> Unit): Anim =
-        ObjectAnim().apply(action).also { it.setPropertyValueHolder() }.also { it.addListener() }
-            .also { anims.add(it) }
-
-    /**
      * start the [AnimSet]
      */
     fun start() {
@@ -92,11 +78,6 @@ class AnimSet : Anim() {
     override fun toBeginning() {
         anims.forEach { it.toBeginning() }
     }
-
-    /**
-     * get the animation in the [AnimSet] by [index]
-     */
-    fun getAnim(index: Int) = anims.takeIf { index in 0 until anims.size }?.let { it[index] }
 
     /**
      * cancel the [AnimatorSet]
@@ -151,8 +132,3 @@ class AnimSet : Anim() {
         return anim
     }
 }
-
-/**
- * build a set of animation with a much shorter and readable code by DSL
- */
-fun animSet(creation: AnimSet.() -> Unit) = AnimSet().apply { creation() }.also { it.addListener() }

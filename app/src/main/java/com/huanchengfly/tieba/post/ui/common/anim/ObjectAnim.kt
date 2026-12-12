@@ -3,7 +3,6 @@ package com.huanchengfly.tieba.post.ui.common.anim
 import android.animation.Animator
 import android.animation.ObjectAnimator
 import android.animation.PropertyValuesHolder
-import android.animation.ValueAnimator
 import android.view.View
 
 /**
@@ -107,26 +106,6 @@ class ObjectAnim : Anim() {
         set(value) {
             field = value
             (animator as ObjectAnimator).target = value
-        }
-
-    /**
-     * the repeat times of [ObjectAnim]
-     * [ValueAnimator.INFINITE] means repeat forever
-     */
-    var repeatCount
-        get() = 0
-        set(value) {
-            objectAnimator.repeatCount = value
-        }
-
-    /**
-     * the repeat mode of [ObjectAnim]
-     * the available value is [ValueAnimator.RESTART] or [ValueAnimator.REVERSE]
-     */
-    var repeatMode
-        get() = ValueAnimator.RESTART
-        set(value) {
-            objectAnimator.repeatMode = value
         }
 
     /**
