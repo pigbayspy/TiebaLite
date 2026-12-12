@@ -109,9 +109,6 @@
 # Ignore JSR 305 annotations for embedding nullability information.
 -dontwarn javax.annotation.**
 
-# JSR 305 annotations are for embedding nullability information.
--dontwarn javax.annotation.**
-
 # A resource is loaded with a relative path so the package of this class must be preserved.
 -keepnames class okhttp3.internal.publicsuffix.PublicSuffixDatabase
 
@@ -179,8 +176,6 @@
 -keep class androidx.recyclerview.widget.RecyclerView$ViewHolder { *; }
 -keep class androidx.recyclerview.widget.ChildHelper { *; }
 -keep class androidx.recyclerview.widget.ChildHelper$Bucket { *; }
-
--keep class com.huanchengfly.tieba.post.plugins.** { *; }
 
 -keep class com.squareup.wire.** { *; }
 
@@ -258,9 +253,6 @@
 # Retain generic signatures of TypeToken and its subclasses with R8 version 3.0 and higher.
 -keep,allowobfuscation,allowshrinking class com.google.gson.reflect.TypeToken
 -keep,allowobfuscation,allowshrinking class * extends com.google.gson.reflect.TypeToken
-
--keep,allowobfuscation,allowshrinking class com.billy.android.preloader.** { *; }
--keep,allowobfuscation,allowshrinking class com.huanchengfly.tieba.post.utils.preload.** { *; }
 
 -if interface * { @retrofit2.http.* <methods>; }
 -keep,allowobfuscation interface <1>
