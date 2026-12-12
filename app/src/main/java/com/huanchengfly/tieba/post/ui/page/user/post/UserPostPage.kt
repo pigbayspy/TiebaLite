@@ -228,7 +228,7 @@ fun UserPostPage(
                             navigator.navigate("thread/$threadId")
                         } else {
                             if (isSubPost) {
-                                navigator.navigate("subposts/0")
+                                navigator.navigate("subposts/$threadId?subPostId=$postId")
                             } else {
                                 navigator.navigate("thread/$threadId?postId=$postId&scrollToReply=true")
                             }

@@ -660,11 +660,13 @@ class MainActivityV2 : BaseComposeActivity() {
                                 val forumId = backStackEntry.arguments?.getLong(Routes.Args.FORUM_ID) ?: 0L
                                 val postId = backStackEntry.arguments?.getLong(Routes.Args.POST_ID) ?: 0L
                                 val subPostId = backStackEntry.arguments?.getLong(Routes.Args.SUB_POST_ID) ?: 0L
+                                val loadFromSubPost = postId == 0L && subPostId != 0L
                                 SubPostsPage(
                                     threadId = threadId,
                                     forumId = forumId,
                                     postId = postId,
                                     subPostId = subPostId,
+                                    loadFromSubPost = loadFromSubPost,
                                     navigator = navController
                                 )
                             }
@@ -682,12 +684,14 @@ class MainActivityV2 : BaseComposeActivity() {
                                 val forumId = backStackEntry.arguments?.getLong(Routes.Args.FORUM_ID) ?: 0L
                                 val postId = backStackEntry.arguments?.getLong(Routes.Args.POST_ID) ?: 0L
                                 val subPostId = backStackEntry.arguments?.getLong(Routes.Args.SUB_POST_ID) ?: 0L
+                                val loadFromSubPost = postId == 0L && subPostId != 0L
                                 SubPostsSheetPage(
                                     navigator = navController,
                                     threadId = threadId,
                                     forumId = forumId,
                                     postId = postId,
-                                    subPostId = subPostId
+                                    subPostId = subPostId,
+                                    loadFromSubPost = loadFromSubPost
                                 )
                             }
 
