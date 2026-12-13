@@ -15,7 +15,6 @@ import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.SeekBar
 import android.widget.SeekBar.OnSeekBarChangeListener
-import androidx.annotation.ColorInt
 import androidx.coordinatorlayout.widget.CoordinatorLayout
 import androidx.core.content.ContextCompat
 import androidx.core.text.HtmlCompat
@@ -462,7 +461,6 @@ class TranslucentThemeActivity : BaseActivity(), View.OnClickListener, OnSeekBar
     }
 
     companion object {
-        val TAG = TranslucentThemeActivity::class.java.simpleName
-        const val REQUEST_CODE_CHOOSE = 2
+        val TAG: String = TranslucentThemeActivity::class.java.simpleName
     }
 }
