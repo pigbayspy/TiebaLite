@@ -15,6 +15,6 @@ class AutoSignAlarm : BroadcastReceiver() {
     }
 
     companion object {
-        val TAG: String = "AutoSignAlarm"
+        const val TAG: String = "AutoSignAlarm"
     }
 }
