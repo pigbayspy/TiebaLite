@@ -49,9 +49,69 @@ android {
             useSupportLibrary = true
         }
         manifestPlaceholders["is_self_build"] = "$isSelfBuild"
+
+        // GitHub Actions 注入的环境变量
+        val ciServer = providers.environmentVariable("GITHUB_SERVER_URL").orNull
+        val ciRepo   = providers.environmentVariable("GITHUB_REPOSITORY").orNull
+
+        // 读取本地 git remote.origin.url（Configuration Cache 友好）
+        val localRaw = providers.exec {
+            commandLine("git", "config", "--get", "remote.origin.url")
+            isIgnoreExitValue = true   // 没有 origin 时不中断构建
+        }.standardOutput.asText.get().trim()
+
+        // 把各种 git remote 形式统一规范化为 https 网页地址（去掉 .git）
+        fun normalize(raw: String?): String {
+            if (raw.isNullOrBlank()) return ""
+            val u = raw.trim()
+            val converted: String = when {
+                // 已是 http(s)：直接使用
+                u.startsWith("http://") || u.startsWith("https://") -> u
+                // ssh://[user@]host/path
+                u.startsWith("ssh://") -> Regex("^ssh://(?:[^@/]+@)?([^/]+)/(.+)$")
+                    .find(u)
+                    ?.let { "https://${it.groupValues[1]}/${it.groupValues[2]}" }
+                    ?: u
+                // git://host/path
+                u.startsWith("git://") -> Regex("^git://([^/]+)/(.+)$")
+                    .find(u)
+                    ?.let { "https://${it.groupValues[1]}/${it.groupValues[2]}" }
+                    ?: u
+                // SCP 风格：[user@]host:path，例如 git@github.com:pigbayspy/TiebaLite.git
+                else -> Regex("^(?:[^@/]+@)?([^:/]+):(.+)$")
+                    .find(u)
+                    ?.let { "https://${it.groupValues[1]}/${it.groupValues[2]}" }
+                    ?: u
+            }
+            return converted.removeSuffix(".git")
+        }
+
+        // 组装最终值：CI 优先，本地兜底
+        val gitRemoteUrl: String = if (!ciServer.isNullOrBlank() && !ciRepo.isNullOrBlank()) {
+            "$ciServer/$ciRepo"
+        } else {
+            normalize(localRaw).ifBlank { "unknown" } // 兜底，避免生成空字符串
+        }
+
+        val repoSlug: String = if (!ciRepo.isNullOrBlank()) {
+            ciRepo
+        } else {
+            Regex("""^https?://github\.com/([^/]+)/([^/]+?)(?:\.git)?/?$""")
+                .find(gitRemoteUrl)
+                ?.let { "${it.groupValues[1]}/${it.groupValues[2]}" }
+                ?: "unknown/unknown"   // 兜底
+        }
+
+        // 写入 BuildConfig
+        val escaped = gitRemoteUrl
+            .replace("\\", "\\\\")
+            .replace("\"", "\\\"")
+        buildConfigField("String", "GIT_REMOTE_URL", "\"$escaped\"")
+        buildConfigField("String", "GITHUB_REPO", "\"$repoSlug\"")
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
     composeCompiler {
         enableStrongSkippingMode = true
