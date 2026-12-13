@@ -118,21 +118,6 @@ class UserPostBean : BaseBean() {
             this.postContent = postContent
             return this
         }
-
-        companion object {
-            fun createContentBean(content: String?): ContentBean {
-                val list: MutableList<PostContentBean> = ArrayList()
-                list.add(
-                    PostContentBean()
-                        .setType("0")
-                        .setText(content)
-                )
-                return ContentBean()
-                    .setPostContent(list)
-                    .setCreateTime(null)
-                    .setPostId(null)
-            }
-        }
     }
 
     class PostContentBean {

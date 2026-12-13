@@ -27,20 +27,16 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.huanchengfly.tieba.post.R
-import com.huanchengfly.tieba.post.api.models.protos.PbContent
 import com.huanchengfly.tieba.post.api.models.protos.RecommendForumInfo
 import com.huanchengfly.tieba.post.api.models.protos.plainText
 import com.huanchengfly.tieba.post.arch.ImmutableHolder
 import com.huanchengfly.tieba.post.arch.collectPartialAsState
 import com.huanchengfly.tieba.post.arch.getOrNull
 import com.huanchengfly.tieba.post.arch.pageViewModel
-import com.huanchengfly.tieba.post.arch.wrapImmutable
 import com.huanchengfly.tieba.post.ui.common.theme.compose.ExtendedTheme
-import com.huanchengfly.tieba.post.ui.common.theme.compose.TiebaLiteTheme
 import com.huanchengfly.tieba.post.ui.widgets.compose.Avatar
 import com.huanchengfly.tieba.post.ui.widgets.compose.BackNavigationIcon
 import com.huanchengfly.tieba.post.ui.widgets.compose.Chip
@@ -204,28 +200,6 @@ private fun RowScope.StatCardItem(
             text = statText,
             fontSize = 12.sp,
             color = ExtendedTheme.colors.textSecondary
-        )
-    }
-}
-
-@Preview("ForumDetailPage", backgroundColor = 0xFFFFFFFF, showBackground = true)
-@Composable
-fun PreviewForumDetailPage() {
-    TiebaLiteTheme {
-        ForumDetailContent(
-            forumInfo = RecommendForumInfo(
-                forum_name = "minecraft",
-                slogan = "位于百度贴吧的像素点之家",
-                content = listOf(
-                    PbContent(
-                        type = 0,
-                        text = "minecraft……",
-                    )
-                ),
-                member_count = 2520287,
-                thread_count = 31531580
-            ).wrapImmutable(),
-            modifier = Modifier.fillMaxWidth()
         )
     }
 }
