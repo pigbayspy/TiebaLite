@@ -59,13 +59,13 @@ import com.huanchengfly.tieba.post.ui.widgets.compose.BackNavigationIcon
 import com.huanchengfly.tieba.post.ui.widgets.compose.MyScaffold
 import com.huanchengfly.tieba.post.ui.widgets.compose.TitleCentredToolbar
 import com.huanchengfly.tieba.post.utils.appPreferences
-import com.huanchengfly.tieba.post.utils.launchUrl
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.net.HttpURLConnection
 import java.net.URL
 import org.json.JSONObject
+import androidx.core.net.toUri
 
 data class GithubRelease(
     val tagName: String = "",
@@ -95,11 +95,11 @@ fun AboutPage(
 
     fun checkUpdate() {
         updateState = UpdateState.Checking
+        val checkUpdateUr = "https://api.github.com/repos/${BuildConfig.GITHUB_REPO}/releases/latest"
         scope.launch {
             updateState = try {
                 withContext(Dispatchers.IO) {
-                    val conn = URL("https://api.github.com/repos/min09577/TiebaLite/releases/latest")
-                        .openConnection() as HttpURLConnection
+                    val conn = URL(checkUpdateUr).openConnection() as HttpURLConnection
                     conn.setRequestProperty("Accept", "application/vnd.github+json")
                     conn.connectTimeout = 10000
                     conn.readTimeout = 10000
@@ -381,7 +381,8 @@ fun AboutPage(
                     TextButton(
                         onClick = {
                             try {
-                                val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/min09577/TiebaLite"))
+                                val intent = Intent(Intent.ACTION_VIEW,
+                                    BuildConfig.GIT_REMOTE_URL.toUri())
                                 context.startActivity(intent)
                             } catch (e: Exception) {
                                 context.toastShort("无法打开链接")
@@ -391,7 +392,7 @@ fun AboutPage(
                         shape = RoundedCornerShape(8.dp)
                     ) {
                         Text(
-                            "github.com/min09577/TiebaLite",
+                            BuildConfig.GIT_REMOTE_URL,
                             color = ExtendedTheme.colors.accent,
                             fontSize = 13.sp
                         )
