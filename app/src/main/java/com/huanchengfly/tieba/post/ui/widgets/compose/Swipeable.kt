@@ -274,23 +274,6 @@ open class SwipeableState<T>(
         get() = anchors.getOffset(currentValue)?.let { sign(offset.value - it) } ?: 0f
 
     /**
-     * Set the state without any animation and suspend until it's set
-     *
-     * @param targetValue The new target value to set [currentValue] to.
-     */
-    @ExperimentalMaterialApi
-    suspend fun snapTo(targetValue: T) {
-        latestNonEmptyAnchorsFlow.collect { anchors ->
-            val targetOffset = anchors.getOffset(targetValue)
-            requireNotNull(targetOffset) {
-                "The target value must have an associated anchor."
-            }
-            snapInternalToOffset(targetOffset)
-            currentValue = targetValue
-        }
-    }
-
-    /**
      * Set the state to the target value by starting an animation.
      *
      * @param targetValue The new value to animate to.

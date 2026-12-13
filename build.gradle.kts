@@ -12,5 +12,5 @@ plugins {
 
 tasks.register<Delete>("clean") {
     description = "clean package build"
-    delete(rootProject.buildDir)
+    delete(rootProject.layout.buildDirectory)
 }

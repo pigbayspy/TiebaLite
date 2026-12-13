@@ -56,11 +56,5 @@ class ProfileBean : BaseBean() {
 
         @SerializedName("is_fans")
         val isFans: String? = null
-
-        fun setHasConcerned(hasConcerned: String?): UserBean {
-            this.hasConcerned = hasConcerned
-            return this
-        }
-
     }
 }

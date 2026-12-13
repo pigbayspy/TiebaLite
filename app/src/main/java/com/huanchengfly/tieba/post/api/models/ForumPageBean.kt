@@ -21,16 +21,6 @@ class ForumPageBean : ErrorBean() {
     @SerializedName("user_list")
     var userList: List<UserBean>? = null
 
-    fun setForum(forum: ForumBean?): ForumPageBean {
-        this.forum = forum
-        return this
-    }
-
-    fun setAnti(anti: AntiBean?): ForumPageBean {
-        this.anti = anti
-        return this
-    }
-
     class ZyqDefineBean : BaseBean() {
         var name: String? = null
         var link: String? = null
@@ -236,106 +226,6 @@ class ForumPageBean : ErrorBean() {
         var abstractBeans: List<AbstractBean?>? = null
             private set
         private var abstractString: String? = null
-
-        fun setCreateTime(createTime: String?): ThreadBean {
-            this.createTime = createTime
-            return this
-        }
-
-        fun setMedia(media: List<MediaInfoBean>?): ThreadBean {
-            this.media = media
-            return this
-        }
-
-        fun setVideoInfo(videoInfo: VideoInfoBean?): ThreadBean {
-            this.videoInfo = videoInfo
-            return this
-        }
-
-        fun setId(id: String?): ThreadBean {
-            this.id = id
-            return this
-        }
-
-        fun setTid(tid: String?): ThreadBean {
-            this.tid = tid
-            return this
-        }
-
-        fun setTitle(title: String?): ThreadBean {
-            this.title = title
-            return this
-        }
-
-        fun setReplyNum(replyNum: String?): ThreadBean {
-            this.replyNum = replyNum
-            return this
-        }
-
-        fun setViewNum(viewNum: String?): ThreadBean {
-            this.viewNum = viewNum
-            return this
-        }
-
-        fun setLastTime(lastTime: String?): ThreadBean {
-            this.lastTime = lastTime
-            return this
-        }
-
-        fun setLastTimeInt(lastTimeInt: String?): ThreadBean {
-            this.lastTimeInt = lastTimeInt
-            return this
-        }
-
-        fun setAgreeNum(agreeNum: String?): ThreadBean {
-            this.agreeNum = agreeNum
-            return this
-        }
-
-        fun setIsTop(isTop: String?): ThreadBean {
-            this.isTop = isTop
-            return this
-        }
-
-        fun setIsGood(isGood: String?): ThreadBean {
-            this.isGood = isGood
-            return this
-        }
-
-        fun setIsNoTitle(isNoTitle: String?): ThreadBean {
-            this.isNoTitle = isNoTitle
-            return this
-        }
-
-        fun setAuthorId(authorId: String?): ThreadBean {
-            this.authorId = authorId
-            return this
-        }
-
-        fun getAbstractString(): String? {
-            if (abstractString != null) {
-                return abstractString
-            }
-            if (abstractBeans != null) {
-                val stringBuilder = StringBuilder()
-                for (abstractBean in abstractBeans ?: emptyList()) {
-                    if (abstractBean == null) continue
-                    stringBuilder.append(abstractBean.text)
-                }
-                return stringBuilder.toString()
-            }
-            return null
-        }
-
-        fun setAbstractString(abstractString: String?): ThreadBean {
-            this.abstractString = abstractString
-            return this
-        }
-
-        fun setAbstractBeans(abstractBeans: List<AbstractBean?>?): ThreadBean {
-            this.abstractBeans = abstractBeans
-            return this
-        }
     }
 
     class AbstractBean(val type: String, val text: String) : BaseBean()
@@ -427,11 +317,5 @@ class ForumPageBean : ErrorBean() {
 
         @SerializedName("origin_video_url")
         val originVideoUrl: String? = null
-
-        fun setVideoUrl(videoUrl: String?): VideoInfoBean {
-            this.videoUrl = videoUrl
-            return this
-        }
-
     }
 }

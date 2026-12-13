@@ -600,8 +600,3 @@ class MyWebChromeClient(
         return true
     }
 }
-
-@Composable
-fun MyWebView() {
-
-}

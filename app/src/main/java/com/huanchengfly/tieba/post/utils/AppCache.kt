@@ -2,9 +2,6 @@ package com.huanchengfly.tieba.post.utils
 
 import android.content.Context
 import android.util.LruCache
-import com.huanchengfly.tieba.post.dataStore
-import androidx.datastore.preferences.core.edit
-import androidx.datastore.preferences.core.stringPreferencesKey
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob

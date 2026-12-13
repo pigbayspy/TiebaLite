@@ -147,45 +147,4 @@ class RulerSeekBar : AppCompatSeekBar {
             }
         }
     }
-
-    /**
-     * 设置刻度线的个数
-     *
-     * @param mRulerCount
-     */
-    fun setRulerCount(mRulerCount: Int) {
-        this.mRulerCount = mRulerCount
-        requestLayout()
-    }
-
-    /**
-     * 设置刻度线的宽度，单位(px)
-     *
-     * @param mRulerWidth
-     */
-    fun setRulerWidth(mRulerWidth: Int) {
-        this.mRulerSize = mRulerWidth.toFloat()
-        requestLayout()
-    }
-
-    /**
-     * 设置刻度线的颜色
-     *
-     * @param mRulerColor
-     */
-    fun setRulerColor(mRulerColor: Int) {
-        this.mRulerColor = mRulerColor
-        mRulerPaint.color = mRulerColor
-        requestLayout()
-    }
-
-    /**
-     * 滑块上面是否需要显示刻度线
-     *
-     * @param isShowTopOfThumb
-     */
-    fun setShowTopOfThumb(isShowTopOfThumb: Boolean) {
-        this.isShowTopOfThumb = isShowTopOfThumb
-        requestLayout()
-    }
 }

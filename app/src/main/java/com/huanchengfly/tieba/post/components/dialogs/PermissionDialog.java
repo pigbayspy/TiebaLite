@@ -43,10 +43,6 @@ public class PermissionDialog extends AlertDialog implements View.OnClickListene
         initView();
     }
 
-    public PermissionBean getPermissionBean() {
-        return permissionBean;
-    }
-
     public PermissionDialog setPermissionBean(PermissionBean permissionBean) {
         this.permissionBean = permissionBean;
         return this;

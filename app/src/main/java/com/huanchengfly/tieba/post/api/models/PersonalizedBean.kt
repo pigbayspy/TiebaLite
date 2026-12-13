@@ -103,8 +103,4 @@ class PersonalizedBean {
         val hasConcerned: String? = null
 
     }
-
-    class MediaNumBean {
-        val pic: String? = null
-    }
 }

@@ -1,5 +1,7 @@
 package com.huanchengfly.tieba.post.utils;
 
+import android.util.Log;
+
 import androidx.annotation.NonNull;
 
 import java.io.File;
@@ -9,6 +11,7 @@ import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 
 public class MD5Util {
+    private static final String TAG = "MD5Util";
 
     private static final char[] yT = {48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 65, 66, 67, 68, 69, 70};
 
@@ -40,18 +43,7 @@ public class MD5Util {
             paramString = p(paramString.getBytes(StandardCharsets.UTF_8));
             return paramString;
         } catch (Exception e) {
-        }
-        return null;
-    }
-
-    public static String toMd5(byte[] bytes) {
-        if (bytes == null) {
-            return null;
-        }
-        try {
-            return p(bytes);
-        } catch (NoSuchAlgorithmException e) {
-            e.printStackTrace();
+            Log.e(TAG, "toMd5 error: " + e.getMessage());
         }
         return null;
     }
@@ -73,7 +65,7 @@ public class MD5Util {
             }
             in.close();
         } catch (Exception e) {
-            e.printStackTrace();
+            Log.e(TAG, "toMd5 error: " + e.getMessage());
             return "";
         }
         return toHexString(digest.digest());

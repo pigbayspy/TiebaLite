@@ -56,7 +56,6 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.util.fastForEach
@@ -1016,21 +1015,4 @@ fun VideoPlayer(
             modifier
         )
     }
-}
-
-@Preview("FeedCardPreview")
-@Composable
-fun FeedCardPreview() {
-    FeedCard(
-        item = wrapImmutable(
-            ThreadInfo(
-                title = "预览",
-                author = User(),
-                lastTimeInt = (System.currentTimeMillis() / 1000).toInt()
-            )
-        ),
-        onClick = {},
-        onAgree = {},
-        modifier = Modifier.background(ExtendedTheme.colors.card)
-    )
 }
