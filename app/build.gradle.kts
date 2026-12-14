@@ -13,8 +13,6 @@ plugins {
 
 apply(from = rootProject.file("gradle/versioning.gradle.kts"))
 
-val isCI: String? = System.getenv("CI")
-val isSelfBuild = isCI.isNullOrEmpty() || !isCI.equals("true", ignoreCase = true)
 val applicationVersionCode = extensions.extraProperties["applicationVersionCode"] as Int
 val applicationVersionName = extensions.extraProperties["applicationVersionName"] as String
 
@@ -48,7 +46,6 @@ android {
         vectorDrawables {
             useSupportLibrary = true
         }
-        manifestPlaceholders["is_self_build"] = "$isSelfBuild"
 
         // GitHub Actions 注入的环境变量
         val ciServer = providers.environmentVariable("GITHUB_SERVER_URL").orNull
