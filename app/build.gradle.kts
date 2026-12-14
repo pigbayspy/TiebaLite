@@ -116,6 +116,9 @@ android {
     composeCompiler {
         enableStrongSkippingMode = true
         includeSourceInformation = false
+        stabilityConfigurationFile.set(rootProject.file("compose_stability_configuration.txt"))
+        metricsDestination.set(layout.buildDirectory.dir("compose_metrics"))
+        reportsDestination.set(layout.buildDirectory.dir("compose_metrics"))
     }
     signingConfigs {
         getByName("debug") {
@@ -167,26 +170,11 @@ android {
         }
     }
     namespace = "com.huanchengfly.tieba.post"
-    applicationVariants.configureEach {
-        kotlin.sourceSets {
-            getByName(name) {
-                kotlin.srcDir("build/generated/ksp/$name/kotlin")
-            }
-        }
-    }
 }
 
 kotlin {
     compilerOptions {
         jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_11)
-        freeCompilerArgs.addAll(
-            "-P", "plugin:androidx.compose.compiler.plugins.kotlin:reportsDestination=" +
-                    layout.buildDirectory.get().asFile.absolutePath + "/compose_metrics",
-            "-P", "plugin:androidx.compose.compiler.plugins.kotlin:metricsDestination=" +
-                    layout.buildDirectory.get().asFile.absolutePath + "/compose_metrics",
-            "-P", "plugin:androidx.compose.compiler.plugins.kotlin:stabilityConfigurationPath=" +
-                    rootDir.absolutePath + "/compose_stability_configuration.txt",
-        )
     }
 }
 
