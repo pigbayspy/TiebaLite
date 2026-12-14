@@ -458,7 +458,9 @@ fun HomePage(
                         listSingle = !listSingle
                     }
                 }
-            )
+            ) {
+                SearchBox(onClick = { navigator.navigate("search") })
+            }
         },
         modifier = Modifier.fillMaxSize(),
     ) { contentPaddings ->
@@ -472,9 +474,6 @@ fun HomePage(
                 .padding(contentPaddings)
         ) {
             Column {
-                SearchBox(modifier = Modifier.padding(bottom = 4.dp)) {
-                    navigator.navigate("search")
-                }
                 StateScreen(
                     isEmpty = isEmpty,
                     isError = isError,

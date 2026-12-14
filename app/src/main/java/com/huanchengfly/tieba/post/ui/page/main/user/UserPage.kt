@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -50,6 +49,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.google.accompanist.placeholder.placeholder
@@ -67,12 +67,13 @@ import com.huanchengfly.tieba.post.ui.widgets.compose.HorizontalDivider
 import com.huanchengfly.tieba.post.ui.widgets.compose.ListMenuItem
 import com.huanchengfly.tieba.post.ui.widgets.compose.Sizes
 import com.huanchengfly.tieba.post.ui.widgets.compose.Switch
+import com.huanchengfly.tieba.post.ui.widgets.compose.Toolbar
 import com.huanchengfly.tieba.post.ui.widgets.compose.VerticalDivider
+import com.huanchengfly.tieba.post.ui.widgets.compose.accountNavIconIfCompact
 import com.huanchengfly.tieba.post.ui.widgets.compose.rememberDialogState
 import com.huanchengfly.tieba.post.utils.CuidUtils
 import com.huanchengfly.tieba.post.utils.AccountUtil
 import com.huanchengfly.tieba.post.utils.AccountUtil.AllAccounts
-import com.huanchengfly.tieba.post.utils.StringUtil
 import com.huanchengfly.tieba.post.utils.ThemeUtil
 import com.huanchengfly.tieba.post.utils.appPreferences
 
@@ -178,6 +179,70 @@ private fun InfoCard(
 }
 
 @Composable
+private fun AccountHeaderBar(
+    account: Account?,
+    onClickUser: (Long) -> Unit,
+    onSwitchAccount: (Int) -> Unit,
+    onClickLogin: () -> Unit,
+) {
+    val allAccounts = AllAccounts.current
+    var showMenu by remember { mutableStateOf(false) }
+    Box {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(48.dp)
+                .clickable(enabled = account != null) {
+                    if (allAccounts.size > 1) showMenu = true
+                    else account?.let { onClickUser(it.uid.toLong()) }
+                }
+                .padding(horizontal = 16.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            if (account != null) {
+                Text(
+                    text = account.nameShow ?: account.name,
+                    color = ExtendedTheme.colors.onTopBar,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 15.sp,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f),
+                )
+            } else {
+                Text(
+                    text = "未登录",
+                    color = ExtendedTheme.colors.onTopBar,
+                    fontSize = 15.sp,
+                )
+            }
+        }
+        DropdownMenu(expanded = showMenu, onDismissRequest = { showMenu = false }) {
+            DropdownMenuItem(onClick = {
+                showMenu = false
+                account?.let { onClickUser(it.uid.toLong()) }
+            }) {
+                Text("查看个人主页")
+            }
+            allAccounts.filter { it.id != account?.id }.forEach { other ->
+                DropdownMenuItem(onClick = {
+                    showMenu = false
+                    onSwitchAccount(other.id)
+                }) {
+                    Text("切换到: ${other.nameShow ?: other.name}")
+                }
+            }
+            DropdownMenuItem(onClick = {
+                showMenu = false
+                onClickLogin()
+            }) {
+                Text(stringResource(id = R.string.title_new_account))
+            }
+        }
+    }
+}
+
+@Composable
 private fun RowScope.StatCardItem(
     statNum: Int,
     statText: String
@@ -274,9 +339,20 @@ fun UserPage(
 
     Scaffold(
         backgroundColor = Color.Transparent,
-        modifier = Modifier
-            .statusBarsPadding()
-            .fillMaxSize()
+        topBar = {
+            Toolbar(
+                title = stringResource(id = R.string.title_me),
+                navigationIcon = accountNavIconIfCompact(),
+            ) {
+                AccountHeaderBar(
+                    account = account,
+                    onClickUser = { navigator.navigate("user/$it") },
+                    onSwitchAccount = { AccountUtil.switchAccount(context, it) },
+                    onClickLogin = { navigator.navigate("login") },
+                )
+            }
+        },
+        modifier = Modifier.fillMaxSize()
     ) { contentPaddings ->
         val pullRefreshState = rememberPullRefreshState(
             refreshing = isLoading,
@@ -293,52 +369,6 @@ fun UserPage(
                     .fillMaxSize()
             ) {
                 if (account != null) {
-                    val allAccounts = AllAccounts.current
-                    var showAccountMenu by remember { mutableStateOf(false) }
-                    Box {
-                        InfoCard(
-                            modifier = Modifier
-                                .padding(top = 8.dp)
-                                .clickable {
-                                    if (allAccounts.size > 1) {
-                                        showAccountMenu = true
-                                    } else {
-                                        navigator.navigate("user/${account!!.uid.toLong()}")
-                                    }
-                                }
-                                .padding(horizontal = 16.dp, vertical = 16.dp),
-                            userName = account!!.nameShow ?: account!!.name,
-                            userIntro = account!!.intro ?: stringResource(id = R.string.tip_no_intro),
-                            avatar = StringUtil.getAvatarUrl(account!!.portrait),
-                        )
-                        DropdownMenu(
-                            expanded = showAccountMenu,
-                            onDismissRequest = { showAccountMenu = false },
-                        ) {
-                            DropdownMenuItem(onClick = {
-                                showAccountMenu = false
-                                navigator.navigate("user/${account!!.uid.toLong()}")
-                            }) {
-                                Text("查看个人主页")
-                            }
-                            allAccounts.filter { it.id != account!!.id }.forEach { other ->
-                                DropdownMenuItem(onClick = {
-                                    showAccountMenu = false
-                                    AccountUtil.switchAccount(context, other.id)
-                                }) {
-                                    Text(
-                                        "切换到: ${other.nameShow ?: other.name}"
-                                    )
-                                }
-                            }
-                            DropdownMenuItem(onClick = {
-                                showAccountMenu = false
-                                navigator.navigate("login")
-                            }) {
-                                Text(stringResource(id = R.string.title_new_account))
-                            }
-                        }
-                    }
                     StatCard(
                         account = account!!,
                         modifier = Modifier

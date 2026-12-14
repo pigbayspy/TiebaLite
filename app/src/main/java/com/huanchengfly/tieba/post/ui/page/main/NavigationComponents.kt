@@ -285,13 +285,8 @@ fun NavigationRail(
     NavigationRail(
         backgroundColor = ExtendedTheme.colors.bottomBar,
         contentColor = ExtendedTheme.colors.unselected,
-        modifier = Modifier
-            .fillMaxHeight()
-            .statusBarsPadding(),
+        modifier = Modifier.fillMaxHeight(),
         elevation = 0.dp,
-        header = {
-            AccountNavIcon(spacer = false)
-        }
     ) {
         Column(
             modifier = Modifier.fillMaxHeight(),
@@ -338,6 +333,20 @@ fun NavigationRail(
                 )
             }
         }
+    }
+}
+
+@Composable
+fun NavigationRailDivider(
+    themeColors: ExtendedColors = ExtendedTheme.colors
+) {
+    if (!themeColors.isNightMode) {
+        Spacer(
+            modifier = Modifier
+                .fillMaxHeight()
+                .width(1.5.dp)
+                .background(MaterialTheme.colors.onSurface.copy(alpha = 0.18f))
+        )
     }
 }
 
