@@ -6,10 +6,18 @@ import androidx.compose.animation.graphics.ExperimentalAnimationGraphicsApi
 import androidx.compose.animation.graphics.res.animatedVectorResource
 import androidx.compose.animation.graphics.vector.AnimatedImageVector
 import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.windowInsetsTopHeight
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -22,6 +30,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.res.stringResource
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import com.huanchengfly.tieba.post.LocalDevicePosture
@@ -73,13 +82,30 @@ private fun NavigationWrapper(
             )
         }
         AnimatedVisibility(visible = navigationType == MainNavigationType.NAVIGATION_RAIL) {
-            NavigationRail(
-                currentPosition = currentPosition,
-                onChangePosition = onChangePosition,
-                onReselected = onReselected,
-                navigationItems = navigationItems,
-                navigationContentPosition = navigationContentPosition
-            )
+            Column(modifier = Modifier.width(60.dp).fillMaxHeight()) {
+                Spacer(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .windowInsetsTopHeight(WindowInsets.statusBars)
+                        .background(ExtendedTheme.colors.topBar)
+                )
+                Spacer(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(120.dp)
+                        .background(ExtendedTheme.colors.topBar)
+                )
+                Row(modifier = Modifier.weight(1f)) {
+                    NavigationRail(
+                        currentPosition = currentPosition,
+                        onChangePosition = onChangePosition,
+                        onReselected = onReselected,
+                        navigationItems = navigationItems,
+                        navigationContentPosition = navigationContentPosition
+                    )
+                    NavigationRailDivider()
+                }
+            }
         }
         Column(modifier = Modifier
             .weight(1f)
