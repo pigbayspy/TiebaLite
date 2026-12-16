@@ -51,11 +51,9 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import com.google.accompanist.drawablepainter.rememberDrawablePainter
 import io.baidu.tieba.post.R
-import io.baidu.tieba.post.arch.BaseComposeActivity.Companion.LocalWindowSizeClass
 import io.baidu.tieba.post.arch.GlobalEvent
 import io.baidu.tieba.post.arch.emitGlobalEvent
 import io.baidu.tieba.post.ui.common.theme.compose.ExtendedTheme
-import io.baidu.tieba.post.ui.common.windowsizeclass.WindowWidthSizeClass.Companion.Compact
 import io.baidu.tieba.post.ui.page.LocalNavigator
 import io.baidu.tieba.post.utils.AccountUtil
 import io.baidu.tieba.post.utils.AccountUtil.LocalAccount

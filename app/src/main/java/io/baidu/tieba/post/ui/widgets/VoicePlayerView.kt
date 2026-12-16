@@ -160,7 +160,9 @@ class VoicePlayerView @JvmOverloads constructor(
     }
 
     override fun onLongClick(v: View): Boolean {
-        if (url == null) return false
+        if (url == null) {
+            return false
+        }
         val popupMenu = PopupUtil.create(this)
         popupMenu.inflate(R.menu.menu_audio_long_click)
         popupMenu.setOnMenuItemClickListener(this)

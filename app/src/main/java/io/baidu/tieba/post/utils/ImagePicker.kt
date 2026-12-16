@@ -90,9 +90,6 @@ data class PickMediasResult(
 object PickMediasContract : ActivityResultContract<PickMediasRequest, PickMediasResult>() {
     private var curRequestId: String? = null
 
-    val hasCurrentRequest: Boolean
-        get() = curRequestId != null
-
     override fun createIntent(context: Context, input: PickMediasRequest): Intent {
         curRequestId = input.id
         val mimeType = PickMediasRequest.getMimeType(input.mediaType)

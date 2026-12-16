@@ -28,13 +28,3 @@ suspend fun <Data> Deferred<ApiResult<Data>>.doIfSuccess(action: suspend (Data) 
     }
     return apiResult
 }
-
-suspend fun <Data> Deferred<ApiResult<Data>>.doIfFailure(action: (Throwable) -> Unit): ApiResult<Data> {
-    val apiResult = await()
-    if (apiResult is ApiResult.Failure) {
-        withContext(Dispatchers.Main) {
-            action(apiResult.error)
-        }
-    }
-    return apiResult
-}

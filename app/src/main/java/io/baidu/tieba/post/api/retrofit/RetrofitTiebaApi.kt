@@ -353,7 +353,6 @@ object RetrofitTiebaApi {
             .addConverterFactory(json.asConverterFactory())
             .addConverterFactory(gsonConverterFactory)
             .client(OkHttpClient.Builder().apply {
-//                addInterceptor()
                 connectionPool(connectionPool)
             }.build())
             .build()

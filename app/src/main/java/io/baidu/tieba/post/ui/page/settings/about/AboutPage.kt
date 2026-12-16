@@ -3,6 +3,7 @@ package io.baidu.tieba.post.ui.page.settings.about
 import io.baidu.tieba.post.ui.page.Routes
 import android.content.Intent
 import android.net.Uri
+import androidx.appcompat.content.res.AppCompatResources
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -168,7 +169,7 @@ fun AboutPage(
             // App Icon
             Image(
                 painter = rememberDrawablePainter(
-                    drawable = context.getDrawable(R.mipmap.ic_launcher_new)
+                    drawable = AppCompatResources.getDrawable(context, R.mipmap.ic_launcher_new)
                 ),
                 contentDescription = null,
                 modifier = Modifier.size(88.dp)

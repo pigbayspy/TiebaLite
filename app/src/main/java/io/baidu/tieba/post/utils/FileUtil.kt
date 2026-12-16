@@ -75,7 +75,7 @@ object FileUtil {
         askPermission(
             context,
             PermissionData(
-                Arrays.asList(
+                listOf(
                     PermissionUtils.READ_EXTERNAL_STORAGE,
                     PermissionUtils.WRITE_EXTERNAL_STORAGE
                 ),
@@ -83,12 +83,11 @@ object FileUtil {
             )
         ) {
             downloadBySystemWithPermission(context, fileType, url, fileName)
-            null
         }
     }
 
     @JvmStatic
-    fun writeFile(file: File?, content: String, append: Boolean): Boolean {
+    fun writeFile(file: File?, content: String): Boolean {
         if (file == null || !file.exists() || !file.canWrite()) {
             return false
         }

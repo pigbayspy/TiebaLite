@@ -149,19 +149,4 @@ public class TintToolbar extends Toolbar implements Tintable {
         this.mBackgroundTintResId = mBackgroundTintResId;
         tint();
     }
-
-    public void setItemTintResId(int mItemTintResId) {
-        this.mItemTintResId = mItemTintResId;
-        tint();
-    }
-
-    public void setSecondaryItemTintResId(int mSecondaryItemTintResId) {
-        this.mSecondaryItemTintResId = mSecondaryItemTintResId;
-        tint();
-    }
-
-    public void setActiveItemTintResId(int mActiveItemTintResId) {
-        this.mActiveItemTintResId = mActiveItemTintResId;
-        tint();
-    }
 }

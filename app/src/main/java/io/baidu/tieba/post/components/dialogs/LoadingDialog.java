@@ -30,8 +30,4 @@ public class LoadingDialog extends AlertDialog {
     public void setTipText(@StringRes int resId) {
         loadingTipView.setText(resId);
     }
-
-    public void setTipText(String text) {
-        loadingTipView.setText(text);
-    }
 }
