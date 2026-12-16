@@ -50,46 +50,14 @@ jobs:
           echo "name=$VERSION_NAME" >> "$GITHUB_OUTPUT"
           echo "code=$VERSION_CODE" >> "$GITHUB_OUTPUT"
 
-      - name: Validate release signing configuration
-        shell: bash
-        env:
-          KEYSTORE: ${{ secrets.KEYSTORE }}
-          RELEASESTOREPASSWORD: ${{ secrets.RELEASESTOREPASSWORD }}
-          RELEASEKEYPASSWORD: ${{ secrets.RELEASEKEYPASSWORD }}
-          RELEASE_KEYSTORE: ${{ vars.RELEASE_KEYSTORE }}
-          RELEASE_KEY_ALIAS: ${{ vars.RELEASE_KEY_ALIAS }}
-        run: |
-          for name in KEYSTORE RELEASESTOREPASSWORD RELEASEKEYPASSWORD RELEASE_KEYSTORE RELEASE_KEY_ALIAS; do
-            if [ -z "${!name}" ]; then
-              echo "Missing required signing configuration: $name" >&2
-              exit 1
-            fi
-          done
-
-      - name: Decode release keystore
-        shell: bash
-        env:
-          KEYSTORE: ${{ secrets.KEYSTORE }}
-          RELEASE_KEYSTORE: ${{ vars.RELEASE_KEYSTORE }}
-        run: |
-          printf '%s' "$KEYSTORE" | base64 --decode > "$RELEASE_KEYSTORE"
-          chmod 600 "$RELEASE_KEYSTORE"
-
-      - name: Generate release keystore properties
-        shell: bash
-        env:
-          RELEASE_KEYSTORE: ${{ vars.RELEASE_KEYSTORE }}
-          RELEASESTOREPASSWORD: ${{ secrets.RELEASESTOREPASSWORD }}
-          RELEASE_KEY_ALIAS: ${{ vars.RELEASE_KEY_ALIAS }}
-          RELEASEKEYPASSWORD: ${{ secrets.RELEASEKEYPASSWORD }}
-        run: |
-          {
-            printf 'keystore.file=%s\n' "$RELEASE_KEYSTORE"
-            printf 'keystore.password=%s\n' "$RELEASESTOREPASSWORD"
-            printf 'keystore.key.alias=%s\n' "$RELEASE_KEY_ALIAS"
-            printf 'keystore.key.password=%s\n' "$RELEASEKEYPASSWORD"
-          } > keystore.properties
-          chmod 600 keystore.properties
+      - name: Setup release keystore
+        uses: ./.github/actions/setup-keystore
+        with:
+          keystore: ${{ secrets.KEYSTORE }}
+          release-store-password: ${{ secrets.RELEASESTOREPASSWORD }}
+          release-key-password: ${{ secrets.RELEASEKEYPASSWORD }}
+          release-keystore: ${{ vars.RELEASE_KEYSTORE }}
+          release-key-alias: ${{ vars.RELEASE_KEY_ALIAS }}
 
       - name: Build Release APK
         run: ./gradlew :app:assembleRelease

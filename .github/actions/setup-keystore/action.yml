@@ -1,0 +1,61 @@
+name: 'Setup release keystore'
+description: 'Validate release signing config, decode keystore, and generate keystore.properties'
+inputs:
+  keystore:
+    description: 'Base64-encoded release keystore (secret)'
+    required: true
+  release-store-password:
+    description: 'Keystore store password (secret)'
+    required: true
+  release-key-password:
+    description: 'Keystore key password (secret)'
+    required: true
+  release-keystore:
+    description: 'Path to write the decoded keystore file (var)'
+    required: true
+  release-key-alias:
+    description: 'Release key alias (var)'
+    required: true
+runs:
+  using: 'composite'
+  steps:
+    - name: Validate release signing configuration
+      shell: bash
+      env:
+        KEYSTORE: ${{ inputs.keystore }}
+        RELEASESTOREPASSWORD: ${{ inputs.release-store-password }}
+        RELEASEKEYPASSWORD: ${{ inputs.release-key-password }}
+        RELEASE_KEYSTORE: ${{ inputs.release-keystore }}
+        RELEASE_KEY_ALIAS: ${{ inputs.release-key-alias }}
+      run: |
+        for name in KEYSTORE RELEASESTOREPASSWORD RELEASEKEYPASSWORD RELEASE_KEYSTORE RELEASE_KEY_ALIAS; do
+          if [ -z "${!name}" ]; then
+            echo "Missing required signing configuration: $name" >&2
+            exit 1
+          fi
+        done
+
+    - name: Decode release keystore
+      shell: bash
+      env:
+        KEYSTORE: ${{ inputs.keystore }}
+        RELEASE_KEYSTORE: ${{ inputs.release-keystore }}
+      run: |
+        printf '%s' "$KEYSTORE" | base64 --decode > "$RELEASE_KEYSTORE"
+        chmod 600 "$RELEASE_KEYSTORE"
+
+    - name: Generate release keystore properties
+      shell: bash
+      env:
+        RELEASE_KEYSTORE: ${{ inputs.release-keystore }}
+        RELEASESTOREPASSWORD: ${{ inputs.release-store-password }}
+        RELEASE_KEY_ALIAS: ${{ inputs.release-key-alias }}
+        RELEASEKEYPASSWORD: ${{ inputs.release-key-password }}
+      run: |
+        {
+          printf 'keystore.file=%s\n' "$RELEASE_KEYSTORE"
+          printf 'keystore.password=%s\n' "$RELEASESTOREPASSWORD"
+          printf 'keystore.key.alias=%s\n' "$RELEASE_KEY_ALIAS"
+          printf 'keystore.key.password=%s\n' "$RELEASEKEYPASSWORD"
+        } > keystore.properties
+        chmod 600 keystore.properties

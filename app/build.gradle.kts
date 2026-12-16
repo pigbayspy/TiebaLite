@@ -39,7 +39,8 @@ android {
         //noinspection OldTargetApi
         targetSdk = 36
         ndk {
-            abiFilters += listOf("arm64-v8a", "armeabi-v7a")
+            // 目标设备为 Android 15+（全 64 位），无需打包 32 位 ABI
+            abiFilters += listOf("arm64-v8a")
         }
         versionCode = applicationVersionCode
         versionName = applicationVersionName
@@ -50,12 +51,6 @@ android {
         // GitHub Actions 注入的环境变量
         val ciServer = providers.environmentVariable("GITHUB_SERVER_URL").orNull
         val ciRepo   = providers.environmentVariable("GITHUB_REPOSITORY").orNull
-
-        // 读取本地 git remote.origin.url（Configuration Cache 友好）
-        val localRaw = providers.exec {
-            commandLine("git", "config", "--get", "remote.origin.url")
-            isIgnoreExitValue = true   // 没有 origin 时不中断构建
-        }.standardOutput.asText.get().trim()
 
         // 把各种 git remote 形式统一规范化为 https 网页地址（去掉 .git）
         fun normalize(raw: String?): String {
@@ -87,6 +82,11 @@ android {
         val gitRemoteUrl: String = if (!ciServer.isNullOrBlank() && !ciRepo.isNullOrBlank()) {
             "$ciServer/$ciRepo"
         } else {
+            // 本地开发：从 git remote.origin.url 推断（CI 时已走环境变量，不再执行 git）
+            val localRaw = providers.exec {
+                commandLine("git", "config", "--get", "remote.origin.url")
+                isIgnoreExitValue = true   // 没有 origin 时不中断构建
+            }.standardOutput.asText.get().trim()
             normalize(localRaw).ifBlank { "unknown" } // 兜底，避免生成空字符串
         }
 
@@ -114,8 +114,11 @@ android {
         enableStrongSkippingMode = true
         includeSourceInformation = false
         stabilityConfigurationFile.set(rootProject.file("compose_stability_configuration.txt"))
-        metricsDestination.set(layout.buildDirectory.dir("compose_metrics"))
-        reportsDestination.set(layout.buildDirectory.dir("compose_metrics"))
+        // 需要分析 Compose 编译指标时用 -PcomposeMetrics 开启
+        if (providers.gradleProperty("composeMetrics").isPresent) {
+            metricsDestination.set(layout.buildDirectory.dir("compose_metrics"))
+            reportsDestination.set(layout.buildDirectory.dir("compose_metrics"))
+        }
     }
     signingConfigs {
         getByName("debug") {
