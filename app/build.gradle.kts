@@ -34,7 +34,7 @@ wire {
 android {
     compileSdk = 36
     defaultConfig {
-        applicationId = "com.huanchengfly.tieba.post"
+        applicationId = "io.baidu.tieba.post"
         minSdk = 21
         //noinspection OldTargetApi
         targetSdk = 36
@@ -169,7 +169,7 @@ android {
             excludes += "DebugProbesKt.bin"
         }
     }
-    namespace = "com.huanchengfly.tieba.post"
+    namespace = "io.baidu.tieba.post"
 }
 
 kotlin {

@@ -118,10 +118,10 @@
 # OkHttp platform used only on JVM and when Conscrypt dependency is available.
 -dontwarn okhttp3.internal.platform.ConscryptPlatform
 
--keep class com.huanchengfly.tieba.post.models.** { *; }
--keep class com.huanchengfly.tieba.post.api.models.** { *; }
+-keep class io.baidu.tieba.post.models.** { *; }
+-keep class io.baidu.tieba.post.api.models.** { *; }
 
--keep public class com.huanchengfly.tieba.post.utils.TiebaLiteJavaScript { *; }
+-keep public class io.baidu.tieba.post.utils.TiebaLiteJavaScript { *; }
 
 -keep public class * implements com.bumptech.glide.module.GlideModule
 -keep public class * extends com.bumptech.glide.module.AppGlideModule
@@ -243,8 +243,8 @@
 -keep,allowobfuscation,allowshrinking class kotlinx.coroutines.Deferred
 -keep,allowobfuscation,allowshrinking class * extends kotlinx.coroutines.Deferred
 
--keep,allowobfuscation,allowshrinking class com.huanchengfly.tieba.post.api.retrofit.ApiResult
--keep,allowobfuscation,allowshrinking class * extends com.huanchengfly.tieba.post.api.retrofit.ApiResult
+-keep,allowobfuscation,allowshrinking class io.baidu.tieba.post.api.retrofit.ApiResult
+-keep,allowobfuscation,allowshrinking class * extends io.baidu.tieba.post.api.retrofit.ApiResult
 
 -keep,allowobfuscation,allowshrinking interface retrofit2.Call
 -keep,allowobfuscation,allowshrinking class retrofit2.Response

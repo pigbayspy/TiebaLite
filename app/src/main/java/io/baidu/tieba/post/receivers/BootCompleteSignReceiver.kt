@@ -1,0 +1,59 @@
+package io.baidu.tieba.post.receivers
+
+import android.app.AlarmManager
+import android.app.PendingIntent
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+import android.os.Build
+import io.baidu.tieba.post.pendingIntentFlagMutable
+import io.baidu.tieba.post.utils.TiebaUtil
+import io.baidu.tieba.post.utils.Util
+import io.baidu.tieba.post.utils.appPreferences
+import java.util.Calendar
+
+class BootCompleteSignReceiver : BroadcastReceiver() {
+    override fun onReceive(context: Context, intent: Intent) {
+        if (Intent.ACTION_BOOT_COMPLETED == intent.action) {
+            val autoSign = context.appPreferences.autoSign
+            if (autoSign) {
+                val autoSignTimeStr = context.appPreferences.autoSignTime
+                if (Util.getTimeInMillis(autoSignTimeStr) > System.currentTimeMillis()) {
+                    TiebaUtil.initAutoSign(context)
+                } else {
+                    val signDay = context.appPreferences.signDay
+                    if (signDay != Calendar.getInstance()[Calendar.DAY_OF_MONTH]) {
+                        TiebaUtil.startSign(context)
+                    }
+                    val alarmManager =
+                        context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
+                    val time = Util.time2Calendar(autoSignTimeStr).apply {
+                        add(Calendar.DAY_OF_MONTH, 1)
+                    }.timeInMillis
+                    val pendingIntent = PendingIntent.getBroadcast(
+                        context,
+                        0,
+                        Intent(context, AutoSignAlarm::class.java),
+                        pendingIntentFlagMutable()
+                    )
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                        if (alarmManager.canScheduleExactAlarms()) {
+                            alarmManager.setExactAndAllowWhileIdle(
+                                AlarmManager.RTC_WAKEUP, time, pendingIntent
+                            )
+                        } else {
+                            alarmManager.setAndAllowWhileIdle(
+                                AlarmManager.RTC_WAKEUP, time, pendingIntent
+                            )
+                        }
+                    } else {
+                        alarmManager.setInexactRepeating(
+                            AlarmManager.RTC_WAKEUP, time,
+                            AlarmManager.INTERVAL_DAY, pendingIntent
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
