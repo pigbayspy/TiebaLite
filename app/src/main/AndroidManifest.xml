@@ -229,7 +229,7 @@
             android:excludeFromRecents="true"
             android:exported="true">
             <intent-filter>
-                <action android:name="com.huanchengfly.tieba.post.action.OKSIGN" />
+                <action android:name="io.baidu.tieba.post.action.OKSIGN" />
             </intent-filter>
         </activity>
 
@@ -269,7 +269,7 @@
 
         <provider
             android:name="androidx.core.content.FileProvider"
-            android:authorities="com.huanchengfly.tieba.post.share.FileProvider"
+            android:authorities="io.baidu.tieba.post.share.FileProvider"
             android:exported="false"
             android:grantUriPermissions="true">
             <meta-data
@@ -279,11 +279,11 @@
 
         <provider
             android:name="androidx.startup.InitializationProvider"
-            android:authorities="com.huanchengfly.tieba.post.androidx-startup"
+            android:authorities="io.baidu.tieba.post.androidx-startup"
             android:exported="false"
             tools:node="merge">
             <meta-data
-                android:name="com.huanchengfly.tieba.post.components.WindowInitializer"
+                android:name="io.baidu.tieba.post.components.WindowInitializer"
                 android:value="androidx.startup" />
         </provider>
     </application>
