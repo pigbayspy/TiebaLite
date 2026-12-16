@@ -60,8 +60,8 @@ public class Util {
     }
 
     public static boolean canLoadGlide(Context context) {
-        if (context instanceof Activity) {
-            return !((Activity) context).isDestroyed();
+        if (context instanceof Activity activity) {
+            return !activity.isDestroyed();
         }
         return context != null;
     }

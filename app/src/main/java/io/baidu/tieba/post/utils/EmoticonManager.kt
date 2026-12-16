@@ -183,8 +183,7 @@ object EmoticonManager {
             if (emoticonDataCacheFile.exists() || emoticonDataCacheFile.createNewFile()) {
                 FileUtil.writeFile(
                     emoticonDataCacheFile,
-                    EmoticonCache(emoticonIds, emoticonMapping).toJson(),
-                    false
+                    EmoticonCache(emoticonIds, emoticonMapping).toJson()
                 )
             }
         }

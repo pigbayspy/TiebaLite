@@ -6,6 +6,7 @@ import android.content.res.TypedArray;
 import android.content.res.XmlResourceParser;
 import android.graphics.Color;
 import android.util.AttributeSet;
+import android.util.Log;
 import android.util.StateSet;
 import android.util.TypedValue;
 import android.util.Xml;
@@ -18,7 +19,12 @@ import org.xmlpull.v1.XmlPullParserException;
 import java.io.IOException;
 import java.util.LinkedList;
 
+/**
+ * ColorState Util
+ */
 public class ColorStateListUtils {
+    private static final String TAG = "ColorStateListUtils";
+
     public static ColorStateList createColorStateList(Context context, int resId) {
         if (resId <= 0) return null;
 
@@ -33,15 +39,14 @@ public class ColorStateListUtils {
             cl = ColorStateList.valueOf(ThemeUtils.getColorById(context, value.resourceId));
         } else {
             final String file = value.string.toString();
-            try {
-                if (file.endsWith("xml")) {
-                    final XmlResourceParser rp = context.getResources().getAssets().openXmlResourceParser(
-                            value.assetCookie, file);
+            if (file.endsWith("xml")) {
+                try (XmlResourceParser rp = context.getResources().getAssets().openXmlResourceParser(
+                    value.assetCookie, file);) {
                     final AttributeSet attrs = Xml.asAttributeSet(rp);
                     int type;
 
                     while ((type = rp.next()) != XmlPullParser.START_TAG
-                            && type != XmlPullParser.END_DOCUMENT) {
+                        && type != XmlPullParser.END_DOCUMENT) {
                         // Seek parser to start tag.
                     }
 
@@ -50,12 +55,9 @@ public class ColorStateListUtils {
                     }
 
                     cl = createFromXmlInner(context, rp, attrs);
-                    rp.close();
+                } catch (Exception e) {
+                    Log.i(TAG, "createColorStateList error: " + e.getMessage());
                 }
-            } catch (IOException e) {
-                e.printStackTrace();
-            } catch (XmlPullParserException e) {
-                e.printStackTrace();
             }
         }
         return cl;

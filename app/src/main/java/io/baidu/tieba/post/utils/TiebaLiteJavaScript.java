@@ -21,9 +21,8 @@ public class TiebaLiteJavaScript {
 
     @JavascriptInterface
     public void toast(final String text) {
-        handler.post(() -> {
-            Toast.makeText(context, text, Toast.LENGTH_SHORT).show();
-        });
+        handler.post(() ->
+            Toast.makeText(context, text, Toast.LENGTH_SHORT).show());
     }
 
     @JavascriptInterface

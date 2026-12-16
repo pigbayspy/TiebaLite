@@ -38,7 +38,7 @@ class NotifyJobService : JobService() {
 
     override fun onStartJob(params: JobParameters): Boolean {
         Log.i(TAG, "onStartJob")
-        notificationManager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+        notificationManager = getSystemService(NOTIFICATION_SERVICE) as NotificationManager
         if (notificationManager != null) {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
                 val channelGroup = NotificationChannelGroup(CHANNEL_GROUP, CHANNEL_GROUP_NAME)
@@ -149,7 +149,7 @@ class NotifyJobService : JobService() {
     }
 
     companion object {
-        val TAG = NotifyJobService::class.java.simpleName
+        val TAG: String = NotifyJobService::class.java.simpleName
         const val ACTION_NEW_MESSAGE = "io.baidu.tieba.post.action.NEW_MESSAGE"
         const val CHANNEL_GROUP = "20"
         const val CHANNEL_AT = "3"

@@ -51,5 +51,4 @@ public class HandleBackUtil {
                 && fragment instanceof BackHandledInterface
                 && ((BackHandledInterface) fragment).onBackPressed();
     }
-
 }

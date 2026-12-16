@@ -20,11 +20,6 @@ public final class ColorUtils {
         return Color.HSVToColor(hsv);
     }
 
-    @ColorInt
-    public static int alpha(@ColorInt int color, @IntRange(from = 0, to = 255) int alpha) {
-        return Color.argb(alpha, Color.red(color), Color.green(color), Color.blue(color));
-    }
-
     public static int greifyColor(@ColorInt int color, @FloatRange(from = 0f, to = 1f) float sat) {
         float[] hsv = new float[3];
         Color.colorToHSV(color, hsv);

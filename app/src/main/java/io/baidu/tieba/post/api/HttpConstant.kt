@@ -53,7 +53,6 @@ object Header {
     const val CUID_GID = "cuid_gid"
     const val CLIENT_TYPE = "client_type"
     const val CLIENT_USER_TOKEN = "client_user_token"
-    const val CLIENT_LOG_ID = "client_logid"
     const val X_BD_DATA_TYPE = "x_bd_data_type"
 }
 

@@ -232,7 +232,5 @@ abstract class BaseActivity : AppCompatActivity(), ExtraRefreshable, CoroutineSc
         return false
     }
 
-    override fun refreshSpecificView(view: View) {}
-
     open fun getLayoutId(): Int = -1
 }

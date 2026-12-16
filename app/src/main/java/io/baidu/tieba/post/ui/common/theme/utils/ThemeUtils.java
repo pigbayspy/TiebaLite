@@ -24,11 +24,18 @@ import io.baidu.tieba.post.ui.common.theme.interfaces.ExtraRefreshable;
 import io.baidu.tieba.post.ui.common.theme.interfaces.ThemeSwitcher;
 import io.baidu.tieba.post.ui.common.theme.interfaces.Tintable;
 
+/**
+ * 主题工具类
+ *
+ * @since 2026-12-16
+ */
 public class ThemeUtils {
     private static ThemeSwitcher mThemeSwitcher;
 
     public static Drawable tintDrawable(Drawable drawable, ColorStateList colorStateList) {
-        if (drawable == null) return null;
+        if (drawable == null) {
+            return null;
+        }
         Drawable wrapper = DrawableCompat.wrap(drawable.mutate());
         DrawableCompat.setTintList(wrapper, colorStateList);
         DrawableCompat.setTintMode(drawable, PorterDuff.Mode.SRC_IN);
@@ -36,7 +43,9 @@ public class ThemeUtils {
     }
 
     public static Drawable tintDrawable(Drawable drawable, @ColorInt int color) {
-        if (drawable == null) return null;
+        if (drawable == null) {
+            return null;
+        }
         Drawable wrapper = DrawableCompat.wrap(drawable.mutate());
         DrawableCompat.setTint(wrapper, color);
         DrawableCompat.setTintMode(drawable, PorterDuff.Mode.SRC_IN);
@@ -69,10 +78,10 @@ public class ThemeUtils {
 
     @Nullable
     public static Activity getWrapperActivity(Context context) {
-        if (context instanceof Activity) {
-            return (Activity) context;
-        } else if (context instanceof ContextWrapper) {
-            return getWrapperActivity(((ContextWrapper) context).getBaseContext());
+        if (context instanceof Activity activity) {
+            return activity;
+        } else if (context instanceof ContextWrapper contextWrapper) {
+            return getWrapperActivity(contextWrapper.getBaseContext());
         }
         return null;
     }
@@ -84,47 +93,45 @@ public class ThemeUtils {
                 extraRefreshable.refreshGlobal(activity);
             }
             View rootView = activity.getWindow().getDecorView().findViewById(android.R.id.content);
-            refreshView(rootView, extraRefreshable);
+            refreshView(rootView);
         }
     }
 
-    private static void refreshView(View view, ExtraRefreshable extraRefreshable) {
-        if (view == null) return;
+    private static void refreshView(View view) {
+        if (view == null) {
+            return;
+        }
         view.destroyDrawingCache();
-        if (view instanceof Tintable) {
-            ((Tintable) view).tint();
-            if (view instanceof ViewGroup) {
-                for (int i = 0; i < ((ViewGroup) view).getChildCount(); i++) {
-                    refreshView(((ViewGroup) view).getChildAt(i), extraRefreshable);
+        if (view instanceof Tintable tintable) {
+            tintable.tint();
+            if (view instanceof ViewGroup viewGroup) {
+                for (int i = 0; i < viewGroup.getChildCount(); i++) {
+                    refreshView(viewGroup.getChildAt(i));
                 }
             }
         } else {
-            if (extraRefreshable != null) {
-                extraRefreshable.refreshSpecificView(view);
-            }
-            if (view instanceof AbsListView) {
-                ListAdapter adapter = ((AbsListView) view).getAdapter();
-                while (adapter instanceof WrapperListAdapter) {
-                    adapter = ((WrapperListAdapter) adapter).getWrappedAdapter();
+            if (view instanceof AbsListView absListView) {
+                ListAdapter adapter = absListView.getAdapter();
+                while (adapter instanceof WrapperListAdapter wrapperListAdapter) {
+                    adapter = wrapperListAdapter.getWrappedAdapter();
                 }
-                if (adapter instanceof BaseAdapter) {
-                    ((BaseAdapter) adapter).notifyDataSetChanged();
+                if (adapter instanceof BaseAdapter baseAdapter) {
+                    baseAdapter.notifyDataSetChanged();
                 }
             }
-            if (view instanceof RecyclerView) {
-                RecyclerView recyclerView = (RecyclerView) view;
+            if (view instanceof RecyclerView recyclerView) {
                 recyclerView.getRecycledViewPool().clear();
                 for (int i = 0; i < recyclerView.getItemDecorationCount(); i++) {
                     RecyclerView.ItemDecoration itemDecoration = recyclerView.getItemDecorationAt(i);
-                    if (itemDecoration instanceof Tintable) {
-                        ((Tintable) itemDecoration).tint();
+                    if (itemDecoration instanceof Tintable tintable) {
+                        tintable.tint();
                     }
                 }
                 recyclerView.invalidateItemDecorations();
             }
-            if (view instanceof ViewGroup) {
-                for (int i = 0; i < ((ViewGroup) view).getChildCount(); i++) {
-                    refreshView(((ViewGroup) view).getChildAt(i), extraRefreshable);
+            if (view instanceof ViewGroup viewGroup) {
+                for (int i = 0; i < viewGroup.getChildCount(); i++) {
+                    refreshView(viewGroup.getChildAt(i));
                 }
             }
         }
