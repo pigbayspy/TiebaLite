@@ -487,7 +487,7 @@ object MixedTiebaApiImpl : ITiebaApi {
         RetrofitTiebaApi.OFFICIAL_TIEBA_API.removeStoreFlow(
             threadId.toString(),
             forumId.toString(),
-            tbs ?: AccountUtil.getLoginInfo()!!.tbs
+            tbs ?: AccountUtil.getLoginInfo()?.tbs ?: ""
         )
 
     override fun removeStoreFlow(threadId: String): Flow<CommonResponse> =

@@ -272,6 +272,7 @@ fun ThreadContent(
     maxLines: Int = 5,
     highlightKeywords: ImmutableList<String> = persistentListOf(),
 ) {
+    val abstractEmoticonString = remember(abstractText) { abstractText.emoticonString }
     val content = buildAnnotatedString {
         if (showTitle) {
             withStyle(style = SpanStyle(fontWeight = FontWeight.Bold)) {
@@ -294,7 +295,7 @@ fun ThreadContent(
             append('\n')
         }
         if (showAbstract) {
-            append(abstractText.emoticonString)
+            append(abstractEmoticonString)
         }
     }
 

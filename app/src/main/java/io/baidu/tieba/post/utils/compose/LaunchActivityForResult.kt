@@ -3,9 +3,9 @@ package io.baidu.tieba.post.utils.compose
 import android.content.Context
 import android.content.Intent
 import androidx.activity.result.contract.ActivityResultContract
+import io.baidu.tieba.post.App
 import io.baidu.tieba.post.arch.GlobalEvent
 import io.baidu.tieba.post.arch.emitGlobalEvent
-import kotlinx.coroutines.GlobalScope
 
 data class LaunchActivityRequest(
     val requesterId: String,
@@ -22,7 +22,7 @@ fun launchActivityForResult(
     requesterId: String,
     intent: Intent,
 ) {
-    GlobalScope.emitGlobalEvent(GlobalEvent.StartActivityForResult(requesterId, intent))
+    App.appScope.emitGlobalEvent(GlobalEvent.StartActivityForResult(requesterId, intent))
 }
 
 class LaunchActivityForResult : ActivityResultContract<LaunchActivityRequest, ActivityResult>() {

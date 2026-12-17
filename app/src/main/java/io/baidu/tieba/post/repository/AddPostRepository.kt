@@ -1,10 +1,10 @@
 package io.baidu.tieba.post.repository
 
+import io.baidu.tieba.post.App
 import io.baidu.tieba.post.api.TiebaApi
 import io.baidu.tieba.post.api.models.protos.addPost.AddPostResponse
 import io.baidu.tieba.post.arch.GlobalEvent
 import io.baidu.tieba.post.arch.emitGlobalEvent
-import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
@@ -35,7 +35,7 @@ object AddPostRepository {
             )
             .onEach {
                 val newPostId = checkNotNull(it.data_?.pid?.toLongOrNull())
-                GlobalScope.launch {
+                App.appScope.launch {
                     if (postId != null) {
                         emitGlobalEvent(
                             GlobalEvent.ReplySuccess(

@@ -154,7 +154,7 @@ fun EmoticonText(
     val emoticonInlineContent =
         remember(sizePx) { EmoticonManager.getEmoticonInlineContent(sizePx * emoticonSize) }
     IconText(
-        text.emoticonString,
+        remember(text) { text.emoticonString },
         modifier,
         color,
         fontSize,

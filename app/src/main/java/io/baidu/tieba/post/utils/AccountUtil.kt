@@ -11,6 +11,7 @@ import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.staticCompositionLocalOf
+import io.baidu.tieba.post.App
 import io.baidu.tieba.post.R
 import io.baidu.tieba.post.api.TiebaApi
 import io.baidu.tieba.post.api.models.LoginBean
@@ -19,9 +20,9 @@ import io.baidu.tieba.post.arch.emitGlobalEvent
 import io.baidu.tieba.post.models.database.Account
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.flatMapConcat
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
@@ -114,7 +115,7 @@ object AccountUtil {
         context.sendBroadcast(Intent().setAction(ACTION_SWITCH_ACCOUNT))
         val account = runCatching { getAccountInfo(id) }.getOrNull() ?: return false
         mutableCurrentAccountState.value = account
-        GlobalScope.launch {
+        App.appScope.launch {
             emitGlobalEvent(GlobalEvent.AccountSwitched)
         }
         return context.getSharedPreferences("accountData", Context.MODE_PRIVATE).edit()
@@ -134,8 +135,9 @@ object AccountUtil {
         }
     }
 
-    fun fetchAccountFlow(account: Account = getLoginInfo()!!): Flow<Account> {
-        return fetchAccountFlow(account.bduss, account.sToken, account.cookie)
+    fun fetchAccountFlow(account: Account? = getLoginInfo()): Flow<Account> {
+        val acc = account ?: return emptyFlow()
+        return fetchAccountFlow(acc.bduss, acc.sToken, acc.cookie)
     }
 
     @OptIn(ExperimentalCoroutinesApi::class)

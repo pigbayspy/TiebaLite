@@ -41,6 +41,9 @@ import io.baidu.tieba.post.utils.Util
 import io.baidu.tieba.post.utils.appPreferences
 import io.baidu.tieba.post.utils.packageInfo
 import dagger.hilt.android.HiltAndroidApp
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.litepal.LitePal
@@ -198,6 +201,11 @@ class App : Application(), SketchFactory {
 
         @JvmStatic
         var translucentBackground: Drawable? = null
+
+        /** 进程级协程作用域：用于跨页面广播的全局事件，随进程销毁，避免 GlobalScope 无主残留 */
+        val appScope: CoroutineScope by lazy {
+            CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+        }
 
         private val packageName: String
             get() = INSTANCE.packageName
