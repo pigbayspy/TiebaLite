@@ -90,7 +90,6 @@ glide-ksp = { group = "com.github.bumptech.glide", name = "ksp", version.ref = "
 # Misc
 godaddy-colorpicker = { group = "com.godaddy.android.colorpicker", name = "compose-color-picker", version = "0.7.0" }
 litepal = { group = "org.litepal.android", name = "kotlin", version = "3.0.0" }
-xxpermissions = { group = "com.github.getActivity", name = "XXPermissions", version = "18.6" }
 ucrop = { group = "com.github.yalantis", name = "ucrop", version = "2.2.8" }
 oaid = { group = "com.github.gzu-liyujiang", name = "Android_CN_OAID", version = "4.2.4" }
 

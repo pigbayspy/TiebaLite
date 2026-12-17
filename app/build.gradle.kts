@@ -265,7 +265,5 @@ dependencies {
     implementation(libs.google.gson)
     implementation(libs.litepal)
 
-    implementation(libs.xxpermissions)
-
     implementation(libs.ucrop)
 }

@@ -48,7 +48,6 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.getSystemService
 import androidx.core.location.LocationManagerCompat
 import androidx.core.net.toUri
-import com.hjq.permissions.Permission
 import io.baidu.tieba.post.App
 import io.baidu.tieba.post.R
 import io.baidu.tieba.post.arch.GlobalEvent
@@ -502,8 +501,8 @@ class MyWebChromeClient(
                     context,
                     PermissionData(
                         listOf(
-                            Permission.ACCESS_COARSE_LOCATION,
-                            Permission.ACCESS_FINE_LOCATION
+                            PermissionUtils.ACCESS_COARSE_LOCATION,
+                            PermissionUtils.ACCESS_FINE_LOCATION
                         ),
                         context.getString(R.string.usage_webview_location_permission)
                     ),
