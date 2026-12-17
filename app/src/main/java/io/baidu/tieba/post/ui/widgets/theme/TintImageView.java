@@ -45,11 +45,6 @@ public class TintImageView extends AppCompatImageView implements Tintable, Backg
         applyTintColor();
     }
 
-    public void setTintListResId(int tintListResId) {
-        mTintListResId = tintListResId;
-        applyTintColor();
-    }
-
     private void applyTintColor() {
         if (mBackgroundTintResId != 0) {
             if (getBackground() == null) {
