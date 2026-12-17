@@ -22,6 +22,9 @@ object EmoticonUtil {
 
     @RegExp
     private val REGEX = "#\\((([一-龥\\w~])+)\\)"
+
+    // 正则编译较昂贵，缓存避免每次 emoticonString 都重新 compile
+    private val ALL_REGEX_PATTERN: Pattern by lazy { Pattern.compile(REGEX) }
     private val EMOTICON_ALL_WEB_MAP: MutableMap<String, Int> = mutableMapOf()
     private val EMOTICON_CLASSIC_WEB_MAP: MutableMap<String, Int> = mutableMapOf()
     private val EMOTICON_EMOJI_WEB_MAP: MutableMap<String, Int> = mutableMapOf()
@@ -94,7 +97,7 @@ object EmoticonUtil {
     @OptIn(ExperimentalTextApi::class)
     val String.emoticonString: AnnotatedString
         get() {
-            val regexPattern = Pattern.compile(getRegex(EMOTICON_ALL_TYPE))
+            val regexPattern = ALL_REGEX_PATTERN
             val matcher = regexPattern.matcher(this)
             return buildAnnotatedString {
                 withAnnotation("Emoticon", "true") {
@@ -122,7 +125,7 @@ object EmoticonUtil {
             if (hasStringAnnotations("Emoticon", 0, length)) {
                 return this
             }
-            val regexPattern = Pattern.compile(getRegex(EMOTICON_ALL_TYPE))
+            val regexPattern = ALL_REGEX_PATTERN
             val matcher = regexPattern.matcher(this.text)
             return buildAnnotatedString {
                 withAnnotation("Emoticon", "true") {

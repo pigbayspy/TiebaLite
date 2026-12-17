@@ -246,7 +246,7 @@ fun PbContentText(
     style: TextStyle = LocalTextStyle.current,
 ) {
     PbContentText(
-        text = text.emoticonString,
+        text = remember(text) { text.emoticonString },
         modifier = modifier,
         color = color,
         fontSize = fontSize,
