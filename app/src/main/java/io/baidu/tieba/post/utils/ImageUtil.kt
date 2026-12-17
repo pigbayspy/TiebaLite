@@ -45,7 +45,6 @@ import kotlinx.coroutines.withContext
 import java.io.ByteArrayOutputStream
 import java.io.File
 import java.io.FileInputStream
-import java.io.FileNotFoundException
 import java.io.FileOutputStream
 import java.io.IOException
 import java.io.InputStream
@@ -193,15 +192,12 @@ object ImageUtil {
                             }
                         }
                     }
-                    val shareUri = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+                    val shareUri =
                         FileProvider.getUriForFile(
                             context,
                             context.packageName + ".share.FileProvider",
                             destFile
                         )
-                    } else {
-                        Uri.fromFile(destFile)
-                    }
                     withContext(Dispatchers.Main) {
                         taskCallback.onGetUri(shareUri)
                     }

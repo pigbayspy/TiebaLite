@@ -13,7 +13,6 @@ import io.baidu.tieba.post.utils.PermissionUtils.askPermission
 import java.io.File
 import java.io.FileOutputStream
 import java.io.IOException
-import java.util.Arrays
 
 object FileUtil {
     const val FILE_TYPE_DOWNLOAD = 0

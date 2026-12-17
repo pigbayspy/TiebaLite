@@ -5,7 +5,6 @@ import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
-import android.os.Build
 import android.os.PowerManager
 import android.provider.Settings
 import androidx.browser.customtabs.CustomTabColorSchemeParams
@@ -13,20 +12,23 @@ import androidx.browser.customtabs.CustomTabsIntent
 import androidx.core.content.pm.ShortcutInfoCompat
 import androidx.core.content.pm.ShortcutManagerCompat
 import androidx.core.graphics.drawable.IconCompat
+import androidx.core.net.toUri
+import androidx.navigation.NavHostController
+
 import com.github.panpf.sketch.request.LoadRequest
 import com.github.panpf.sketch.request.LoadResult
 import com.github.panpf.sketch.request.execute
+
 import io.baidu.tieba.post.R
 import io.baidu.tieba.post.toastShort
 import io.baidu.tieba.post.ui.common.theme.utils.ThemeUtils
-import androidx.navigation.NavHostController
 
 fun launchUrl(
     context: Context,
     navigator: NavHostController,
     url: String,
 ) {
-    val uri = Uri.parse(url)
+    val uri = url.toUri()
     val host = uri.host
     val path = uri.path
     val scheme = uri.scheme
@@ -102,21 +104,15 @@ val Context.powerManager: PowerManager
 
 @SuppressLint("BatteryLife")
 fun Context.requestIgnoreBatteryOptimizations() {
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-        if (!powerManager.isIgnoringBatteryOptimizations(packageName)) {
-            val intent = Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS)
-            intent.data = Uri.parse("package:${packageName}")
-            startActivity(intent)
-        }
+    if (!powerManager.isIgnoringBatteryOptimizations(packageName)) {
+        val intent = Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS)
+        intent.data = "package:${packageName}".toUri()
+        startActivity(intent)
     }
 }
 
 fun Context.isIgnoringBatteryOptimizations(): Boolean =
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-        powerManager.isIgnoringBatteryOptimizations(packageName)
-    } else {
-        true
-    }
+    powerManager.isIgnoringBatteryOptimizations(packageName)
 
 suspend fun requestPinShortcut(
     context: Context,

@@ -2,7 +2,6 @@ package io.baidu.tieba.post.ui.page.photoview
 
 import android.content.Intent
 import android.net.Uri
-import android.os.Build
 import android.view.MotionEvent
 import androidx.activity.viewModels
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -45,9 +44,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+
 import com.github.panpf.sketch.compose.rememberAsyncImageState
 import com.github.panpf.sketch.request.LoadState
 import com.github.panpf.zoomimage.SketchZoomAsyncImage
+
 import io.baidu.tieba.post.R
 import io.baidu.tieba.post.utils.setSystemBarsHidden
 import io.baidu.tieba.post.arch.BaseComposeActivityWithParcelable
@@ -58,6 +59,7 @@ import io.baidu.tieba.post.ui.widgets.compose.LazyLoad
 import io.baidu.tieba.post.ui.widgets.compose.ProvideContentColor
 import io.baidu.tieba.post.utils.ImageUtil
 import io.baidu.tieba.post.utils.download
+
 import kotlin.math.roundToInt
 
 @Composable
@@ -281,12 +283,8 @@ class PhotoViewActivity : BaseComposeActivityWithParcelable<PhotoViewData>() {
                                     ) { uri: Uri ->
                                         val chooser = Intent(Intent.ACTION_SEND).apply {
                                             type = Intent.normalizeMimeType("image/jpeg")
-                                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-                                                putExtra(Intent.EXTRA_STREAM, uri)
-                                                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                                            } else {
-                                                putExtra(Intent.EXTRA_STREAM, uri)
-                                            }
+                                            putExtra(Intent.EXTRA_STREAM, uri)
+                                            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                                         }.let {
                                             Intent.createChooser(
                                                 it,

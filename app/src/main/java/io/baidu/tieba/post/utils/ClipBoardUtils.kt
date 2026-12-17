@@ -15,18 +15,11 @@ fun Context.getClipBoardText(): String? {
 
 fun Context.getClipBoardTimestamp(): Long {
     val clipDescription = clipBoardManager.primaryClipDescription ?: return 0
-    var timestamp = 0L
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-        timestamp = clipDescription.timestamp
+    // ClipDescription.timestamp 是 API 29 才引入，minSdk 26 下低版本需兜底
+    val timestamp = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+        clipDescription.timestamp
     } else {
-        try {
-            val clazz = clipDescription.javaClass
-            val timestampField = clazz.getDeclaredField("mTimestamp")
-            timestampField.isAccessible = true
-            timestamp = timestampField.getLong(clipDescription)
-        } catch (e: NoSuchFieldException) {
-        } catch (e: IllegalAccessException) {
-        }
+        0L
     }
     return timestamp
 }

@@ -188,7 +188,6 @@ fun CustomSettingsPage(
                     val supportThemedIcons = remember {
                         persistentListOf(
                             LauncherIcons.NEW_ICON,
-//                            LauncherIcons.NEW_ICON_INVERT,
                         )
                     }
                     val currentLauncherIcon by rememberPreferenceAsState(
