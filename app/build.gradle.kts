@@ -213,7 +213,6 @@ dependencies {
 
     implementation(platform(libs.compose.bom))
 
-    runtimeOnly(libs.compose.runtime.tracing)
     implementation(libs.compose.animation.base)
     implementation(libs.compose.animation.graphics)
     implementation(libs.compose.material.base)
@@ -265,7 +264,6 @@ dependencies {
 
     implementation(libs.google.gson)
     implementation(libs.litepal)
-    implementation(libs.jaredrummler.colorpicker)
 
     implementation(libs.xxpermissions)
 

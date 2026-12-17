@@ -41,14 +41,32 @@ import io.baidu.tieba.post.utils.*
 import io.baidu.tieba.post.utils.ThemeUtil.TRANSLUCENT_THEME_DARK
 import io.baidu.tieba.post.utils.ThemeUtil.TRANSLUCENT_THEME_LIGHT
 import io.baidu.tieba.post.utils.extension.toArgbHexString
-import com.jaredrummler.android.colorpicker.ColorPickerDialog
-import com.jaredrummler.android.colorpicker.ColorPickerDialogListener
 import com.yalantis.ucrop.UCrop
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.sizeIn
+import androidx.compose.material.MaterialTheme
+import androidx.compose.material.Surface
+import androidx.compose.material.Text
+import androidx.compose.material.TextButton
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color as ComposeColor
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.platform.ComposeView
+import androidx.compose.ui.unit.dp
+import com.godaddy.android.colorpicker.HsvColor
+import com.godaddy.android.colorpicker.harmony.ColorHarmonyMode
+import com.godaddy.android.colorpicker.harmony.HarmonyColorPicker
+import android.app.Dialog
 import kotlinx.coroutines.launch
 import java.io.File
 
-class TranslucentThemeActivity : BaseActivity(), View.OnClickListener, OnSeekBarChangeListener,
-    ColorPickerDialogListener {
+class TranslucentThemeActivity : BaseActivity(), View.OnClickListener, OnSeekBarChangeListener {
     private var mUri: Uri? = null
     private var alpha = 0
     private var blur = 0
@@ -273,12 +291,51 @@ class TranslucentThemeActivity : BaseActivity(), View.OnClickListener, OnSeekBar
         refreshTheme()
     }
 
-    override fun onColorSelected(dialogId: Int, color: Int) {
-        appPreferences.translucentPrimaryColor = color.toArgbHexString()
-        ThemeUtils.refreshUI(this, this)
+    private fun showColorPickerDialog() {
+        val dialog = Dialog(this)
+        val initialColor = ThemeUtils.getColorById(this, R.color.default_color_primary)
+        dialog.setContentView(
+            ComposeView(this).apply {
+                setContent {
+                    MaterialTheme {
+                        var currentColor by remember { mutableStateOf(ComposeColor(initialColor)) }
+                        Surface {
+                            Column(
+                                modifier = Modifier.padding(16.dp),
+                                horizontalAlignment = Alignment.CenterHorizontally
+                            ) {
+                                Text(
+                                    text = getString(R.string.title_color_picker_primary),
+                                    style = MaterialTheme.typography.subtitle1,
+                                    modifier = Modifier.padding(bottom = 8.dp)
+                                )
+                                HarmonyColorPicker(
+                                    harmonyMode = ColorHarmonyMode.ANALOGOUS,
+                                    color = HsvColor.from(ComposeColor(initialColor)),
+                                    onColorChanged = { currentColor = it.toColor() },
+                                    modifier = Modifier.sizeIn(maxWidth = 320.dp, maxHeight = 320.dp)
+                                )
+                                TextButton(
+                                    onClick = {
+                                        appPreferences.translucentPrimaryColor =
+                                            currentColor.toArgb().toArgbHexString()
+                                        ThemeUtils.refreshUI(
+                                            this@TranslucentThemeActivity,
+                                            this@TranslucentThemeActivity
+                                        )
+                                        dialog.dismiss()
+                                    }
+                                ) {
+                                    Text(text = getString(R.string.button_sure_default))
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        )
+        dialog.show()
     }
-
-    override fun onDialogDismissed(dialogId: Int) {}
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         when (item.itemId) {
@@ -406,19 +463,7 @@ class TranslucentThemeActivity : BaseActivity(), View.OnClickListener, OnSeekBar
                 selectImageLauncher.launch(PickMediasRequest(mediaType = PickMediasRequest.ImageOnly))
             }
             R.id.custom_color -> {
-                val primaryColorPicker = ColorPickerDialog.newBuilder()
-                    .setDialogTitle(R.string.title_color_picker_primary)
-                    .setDialogType(ColorPickerDialog.TYPE_CUSTOM)
-                    .setShowAlphaSlider(true)
-                    .setDialogId(0)
-                    .setAllowPresets(false)
-                    .setColor(ThemeUtils.getColorById(this, R.color.default_color_primary))
-                    .create()
-                primaryColorPicker.setColorPickerDialogListener(this)
-                primaryColorPicker.show(
-                    supportFragmentManager,
-                    "ColorPicker_TranslucentThemePrimaryColor"
-                )
+                showColorPickerDialog()
             }
             R.id.dark_color -> {
                 appPreferences.translucentBackgroundTheme = TRANSLUCENT_THEME_DARK
