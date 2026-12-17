@@ -19,7 +19,6 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.unit.toSize
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
-import io.baidu.tieba.post.getString
 import io.baidu.tieba.post.ui.common.prefs.LocalPrefsDataStore
 import io.baidu.tieba.post.ui.widgets.compose.TimePickerDialog
 import io.baidu.tieba.post.ui.widgets.compose.rememberDialogState
@@ -65,7 +64,8 @@ fun TimePickerPerf(
     val datastore = LocalPrefsDataStore.current
 
     //value should only change when save button is clicked
-    var value by remember { mutableStateOf(datastore.getString(key, defaultValue)) }
+    //先以默认值占位，由下方 LaunchedEffect 异步从 DataStore 读取真实值，避免组合期同步阻塞主线程
+    var value by remember { mutableStateOf(defaultValue) }
     //value of the TextField which changes every time the text is modified
     var timeVal by remember { mutableStateOf(value) }
 

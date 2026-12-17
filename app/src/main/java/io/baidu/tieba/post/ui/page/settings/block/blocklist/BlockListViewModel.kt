@@ -5,6 +5,9 @@ import io.baidu.tieba.post.arch.*
 import io.baidu.tieba.post.models.database.Block
 import io.baidu.tieba.post.toJson
 import io.baidu.tieba.post.utils.BlockManager
+import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.persistentListOf
+import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.*
 
@@ -85,8 +88,8 @@ sealed interface BlockListPartialChange : PartialChange<BlockListUiState> {
                 Start -> oldState.copy(isLoading = true)
                 is Success -> oldState.copy(
                     isLoading = false,
-                    blackList = blackList,
-                    whiteList = whiteList
+                    blackList = blackList.toImmutableList(),
+                    whiteList = whiteList.toImmutableList()
                 )
 
                 is Failure -> oldState.copy(isLoading = false)
@@ -105,13 +108,13 @@ sealed interface BlockListPartialChange : PartialChange<BlockListUiState> {
                 is Success -> {
                     val newBlackList =
                         if (item.category == Block.CATEGORY_BLACK_LIST) {
-                            oldState.blackList + item
+                            (oldState.blackList + item).toImmutableList()
                         } else {
                             oldState.blackList
                         }
                     val newWhiteList =
                         if (item.category == Block.CATEGORY_WHITE_LIST) {
-                            oldState.whiteList + item
+                            (oldState.whiteList + item).toImmutableList()
                         } else {
                             oldState.whiteList
                         }
@@ -130,8 +133,10 @@ sealed interface BlockListPartialChange : PartialChange<BlockListUiState> {
         override fun reduce(oldState: BlockListUiState): BlockListUiState =
             when (this) {
                 is Success -> {
-                    val newBlackList = oldState.blackList.filterNot { it.id == deletedId }
-                    val newWhiteList = oldState.whiteList.filterNot { it.id == deletedId }
+                    val newBlackList =
+                        oldState.blackList.filterNot { it.id == deletedId }.toImmutableList()
+                    val newWhiteList =
+                        oldState.whiteList.filterNot { it.id == deletedId }.toImmutableList()
                     oldState.copy(blackList = newBlackList, whiteList = newWhiteList)
                 }
 
@@ -146,8 +151,8 @@ sealed interface BlockListPartialChange : PartialChange<BlockListUiState> {
 
 data class BlockListUiState(
     val isLoading: Boolean = true,
-    val blackList: List<Block> = emptyList(),
-    val whiteList: List<Block> = emptyList(),
+    val blackList: ImmutableList<Block> = persistentListOf(),
+    val whiteList: ImmutableList<Block> = persistentListOf(),
 ) : UiState
 
 sealed interface BlockListUiEvent : UiEvent {

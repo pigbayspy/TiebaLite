@@ -115,15 +115,11 @@ object ImageUtil {
             bitmap.compress(CompressFormat.JPEG, quality, baos) //这里压缩options%，把压缩后的数据存放到baos中
         }
         try {
-            val fos = FileOutputStream(output)
-            try {
+            FileOutputStream(output).use { fos ->
                 fos.write(baos.toByteArray())
                 fos.flush()
-                fos.close()
-            } catch (e: IOException) {
-                e.printStackTrace()
             }
-        } catch (e: FileNotFoundException) {
+        } catch (e: IOException) {
             e.printStackTrace()
         }
         return output
@@ -138,15 +134,11 @@ object ImageUtil {
         val baos = ByteArrayOutputStream()
         bitmap.compress(format, 100, baos)
         try {
-            val fos = FileOutputStream(output)
-            try {
+            FileOutputStream(output).use { fos ->
                 fos.write(baos.toByteArray())
                 fos.flush()
-                fos.close()
-            } catch (e: IOException) {
-                e.printStackTrace()
             }
-        } catch (e: FileNotFoundException) {
+        } catch (e: IOException) {
             e.printStackTrace()
         }
         return output

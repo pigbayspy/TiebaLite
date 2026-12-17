@@ -11,6 +11,9 @@ import io.baidu.tieba.post.arch.UiEvent
 import io.baidu.tieba.post.arch.UiIntent
 import io.baidu.tieba.post.arch.UiState
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.persistentListOf
+import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
@@ -57,7 +60,7 @@ sealed interface HotTopicListPartialChange : PartialChange<HotTopicListUiState> 
     sealed class Load : HotTopicListPartialChange {
         override fun reduce(oldState: HotTopicListUiState): HotTopicListUiState = when (this) {
             Start -> oldState.copy(isRefreshing = true)
-            is Success -> oldState.copy(isRefreshing = false, topicList = topicList)
+            is Success -> oldState.copy(isRefreshing = false, topicList = topicList.toImmutableList())
             is Failure -> oldState.copy(isRefreshing = false)
         }
 
@@ -75,5 +78,5 @@ sealed interface HotTopicListPartialChange : PartialChange<HotTopicListUiState> 
 
 data class HotTopicListUiState(
     val isRefreshing: Boolean = true,
-    val topicList: List<NewTopicList> = emptyList()
+    val topicList: ImmutableList<NewTopicList> = persistentListOf()
 ) : UiState
