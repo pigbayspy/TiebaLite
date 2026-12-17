@@ -11,6 +11,7 @@ import android.view.Menu
 import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.annotation.CallSuper
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
@@ -25,6 +26,7 @@ import io.baidu.tieba.post.ui.common.theme.utils.ThemeUtils
 import io.baidu.tieba.post.ui.widgets.VoicePlayerView
 import io.baidu.tieba.post.ui.widgets.theme.TintToolbar
 import io.baidu.tieba.post.utils.AppPreferencesUtils
+import io.baidu.tieba.post.utils.PermissionUtils
 import io.baidu.tieba.post.utils.DialogUtil
 import io.baidu.tieba.post.utils.HandleBackUtil
 import io.baidu.tieba.post.utils.ThemeUtil
@@ -46,6 +48,18 @@ abstract class BaseActivity : AppCompatActivity(), ExtraRefreshable, CoroutineSc
     private var statusBarTinted = false
 
     val appPreferences: AppPreferencesUtils by lazy { AppPreferencesUtils.getInstance(this) }
+
+    // 统一权限请求桥接：PermissionUtils.askPermission 通过它发起系统权限对话框
+    private val permissionLauncher = registerForActivityResult(
+        ActivityResultContracts.RequestMultiplePermissions()
+    ) { result ->
+        PermissionUtils.onPermissionResult(this, result)
+    }
+
+    internal fun launchPermissions(permissions: Array<String>, request: PermissionUtils.PermissionRequest) {
+        PermissionUtils.registerPending(this, request)
+        permissionLauncher.launch(permissions)
+    }
 
     override fun onPause() {
         super.onPause()
