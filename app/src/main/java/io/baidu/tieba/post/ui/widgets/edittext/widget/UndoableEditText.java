@@ -35,26 +35,6 @@ public class UndoableEditText extends AppCompatEditText {
         init();
     }
 
-    public OperationManager getMgr() {
-        return mgr;
-    }
-
-    public boolean canUndo() {
-        return mgr.canUndo();
-    }
-
-    public boolean canRedo() {
-        return mgr.canRedo();
-    }
-
-    public boolean undo() {
-        return mgr.undo();
-    }
-
-    public boolean redo() {
-        return mgr.redo();
-    }
-
     private void init() {
         TextViewCompat.setCustomSelectionActionModeCallback(this, new ActionMode.Callback() {
             @Override

@@ -8,7 +8,8 @@ import java.io.IOException
  * 描述:
  *
  * 拦截器
- * Created by allens on 2018/1/8.
+ *
+ * @author pigbayspy
  */
 class ProgressInterceptor : Interceptor {
     override fun intercept(chain: Interceptor.Chain): Response {

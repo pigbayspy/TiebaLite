@@ -233,7 +233,7 @@ data class PickerTime(
                 minutes = string.split(":")[1].toInt()
             } else {
                 val timesOfDay =
-                    TimesOfDay.values().first { it.string == string.split(":")[1].split(" ")[1] }
+                    TimesOfDay.entries.first { it.string == string.split(":")[1].split(" ")[1] }
                 hours = string.split(":")[0].toInt() + if (timesOfDay == TimesOfDay.PM) 12 else 0
                 minutes = string.split(":")[1].split(" ")[0].toInt()
             }

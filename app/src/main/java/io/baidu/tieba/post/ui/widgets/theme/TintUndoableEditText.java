@@ -75,9 +75,4 @@ public class TintUndoableEditText extends UndoableEditText implements Tintable {
         mTextColorResId = textColorResId;
         tint();
     }
-
-    public void setHintTextColorResId(int hintTextColorResId) {
-        mHintTextColorResId = hintTextColorResId;
-        tint();
-    }
 }
