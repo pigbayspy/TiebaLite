@@ -13,13 +13,18 @@ import android.widget.Toast
 import androidx.annotation.ColorRes
 import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.content.ContextCompat
+
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
+
 import io.baidu.tieba.post.utils.GsonUtil
 import io.baidu.tieba.post.utils.MD5Util
+
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
+
 import java.io.File
+
 import kotlin.math.roundToInt
 
 private val Context.scaledDensity: Float
@@ -114,11 +119,7 @@ fun pendingIntentFlagMutable(): Int {
 }
 
 fun pendingIntentFlagImmutable(): Int {
-    return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-        PendingIntent.FLAG_IMMUTABLE
-    } else {
-        0
-    }
+    return PendingIntent.FLAG_IMMUTABLE
 }
 
 fun <T> ImmutableList<T>.removeAt(index: Int): ImmutableList<T> {
