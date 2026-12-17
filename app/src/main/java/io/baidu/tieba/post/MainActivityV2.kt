@@ -10,6 +10,7 @@ import android.content.Intent
 import android.graphics.drawable.ColorDrawable
 import android.os.Build
 import android.os.Bundle
+import android.util.Log
 import android.os.Handler
 import android.os.Looper
 import androidx.compose.animation.AnimatedContentTransitionScope
@@ -333,6 +334,13 @@ class MainActivityV2 : BaseComposeActivity() {
         }, 100)
     }
 
+    override fun onStop() {
+        super.onStop()
+        runCatching {
+            unregisterReceiver(newMessageReceiver)
+        }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
         super.onCreate(savedInstanceState)
@@ -345,7 +353,9 @@ class MainActivityV2 : BaseComposeActivity() {
                 modes?.maxByOrNull { it.refreshRate }?.let {
                     window.attributes.preferredDisplayModeId = it.modeId
                 }
-            } catch (_: Exception) {}
+            } catch (e: Exception) {
+                Log.d("MainActivityV2", "set preferred display mode failed", e)
+            }
         }
         launch {
             ClientUtils.setActiveTimestamp()

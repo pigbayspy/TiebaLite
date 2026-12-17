@@ -92,10 +92,10 @@ object FileUtil {
             return false
         }
         try {
-            val fos = FileOutputStream(file)
-            fos.write(content.toByteArray())
-            fos.flush()
-            fos.close()
+            FileOutputStream(file).use { fos ->
+                fos.write(content.toByteArray())
+                fos.flush()
+            }
             return true
         } catch (e: IOException) {
             e.printStackTrace()

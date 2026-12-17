@@ -6,14 +6,15 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.InternalComposeApi
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.currentComposer
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.hilt.navigation.HiltViewModelFactory
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.ViewModelStoreOwner
@@ -51,6 +52,7 @@ inline fun <reified T : UiState, A> Flow<T>.collectPartialAsState(
     prop1: KProperty1<T, A>,
     initial: A,
 ): State<A> {
+    val lifecycleOwner = LocalLifecycleOwner.current
     val partialFlow = remember(this, prop1, initial) {
         this@collectPartialAsState
             .map {
@@ -59,7 +61,10 @@ inline fun <reified T : UiState, A> Flow<T>.collectPartialAsState(
             .distinctUntilChanged()
             .flowOn(Dispatchers.IO)
     }
-    return partialFlow.collectAsState(initial = initial)
+    return partialFlow.collectAsStateWithLifecycle(
+        lifecycle = lifecycleOwner.lifecycle,
+        initialValue = initial,
+    )
 }
 
 @Composable

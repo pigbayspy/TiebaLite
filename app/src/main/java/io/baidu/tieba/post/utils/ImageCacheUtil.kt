@@ -3,6 +3,7 @@ package io.baidu.tieba.post.utils
 import android.content.Context
 import android.os.Looper
 import android.text.TextUtils
+import android.util.Log
 import com.github.panpf.sketch.sketch
 import java.io.File
 import java.math.BigDecimal
@@ -38,7 +39,7 @@ object ImageCacheUtil {
                     .clear()
             }
         } catch (e: Exception) {
-            e.printStackTrace()
+            Log.w("ImageCacheUtil", "clearImageDiskCache failed", e)
         }
     }
 
@@ -53,7 +54,7 @@ object ImageCacheUtil {
                     .clear()
             }
         } catch (e: Exception) {
-            e.printStackTrace()
+            Log.w("ImageCacheUtil", "clearImageMemoryCache failed", e)
         }
     }
 
@@ -86,9 +87,9 @@ object ImageCacheUtil {
             val sketchCacheSize = context.sketch.run { downloadCache.size + resultCache.size }
             return getFormatSize(glideCacheSize + shareCacheSize + sketchCacheSize)
         } catch (e: Exception) {
-            e.printStackTrace()
+            Log.w("ImageCacheUtil", "getCacheSize failed", e)
         }
-        return ""
+        return "0B"
     }
 
     /**
@@ -109,7 +110,7 @@ object ImageCacheUtil {
                 }
             }
         } catch (e: Exception) {
-            e.printStackTrace()
+            Log.w("ImageCacheUtil", "getFolderSize failed", e)
         }
         return size
     }
@@ -139,7 +140,7 @@ object ImageCacheUtil {
                     }
                 }
             } catch (e: Exception) {
-                e.printStackTrace()
+                Log.w("ImageCacheUtil", "deleteFolderFile failed", e)
             }
         }
     }

@@ -2,6 +2,7 @@ package io.baidu.tieba.post.ui.page.main.user
 
 import android.graphics.Typeface
 import android.net.Uri
+import android.util.Log
 import androidx.compose.animation.core.animateIntAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -320,7 +321,12 @@ fun UserPage(
 
     var draftCount by remember { mutableStateOf(0) }
     LaunchedEffect(Unit) {
-        draftCount = try { LitePal.count(Draft::class.java) } catch (_: Exception) { 0 }
+        draftCount = try {
+            LitePal.count(Draft::class.java)
+        } catch (e: Exception) {
+            Log.w("UserPage", "count drafts failed", e)
+            0
+        }
     }
 
     val switchToNightDialogState = rememberDialogState()

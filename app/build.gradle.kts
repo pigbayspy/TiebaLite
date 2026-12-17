@@ -35,7 +35,7 @@ android {
     compileSdk = 36
     defaultConfig {
         applicationId = "io.baidu.tieba.post"
-        minSdk = 21
+        minSdk = 26
         //noinspection OldTargetApi
         targetSdk = 36
         ndk {
@@ -192,7 +192,7 @@ dependencies {
 
     implementation(libs.androidx.navigation.compose)
 
-    api(libs.wire.runtime)
+    implementation(libs.wire.runtime)
 
     implementation(libs.hilt.android)
     ksp(libs.hilt.compiler)
@@ -234,6 +234,7 @@ dependencies {
     implementation(libs.kotlinx.coroutines.android)
 
     implementation(libs.androidx.lifecycle.runtime.ktx)
+    implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.lifecycle.viewmodel.ktx)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
 

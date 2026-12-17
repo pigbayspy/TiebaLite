@@ -58,6 +58,9 @@ import io.baidu.tieba.post.utils.ImageUtil
 import io.baidu.tieba.post.utils.NetworkUtil
 import io.baidu.tieba.post.utils.appPreferences
 
+/** 列表内网络图解码的最大边（px），避免大图全尺寸解码造成内存/IO 峰值 */
+private const val MAX_DECODE_SIDE = 2048
+
 fun shouldLoadImage(context: Context, skipNetworkCheck: Boolean): Boolean {
     val imageLoadSettings =
         context.appPreferences.imageLoadType?.toIntOrNull() ?: ImageUtil.SETTINGS_SMART_ORIGIN
@@ -243,10 +246,19 @@ fun NetworkImage(
 
     var layoutOffset by remember { mutableStateOf(Offset.Zero) }
 
-    val request = remember(imageUri, shouldLoad, colorMask) {
+    val request = remember(imageUri, shouldLoad, colorMask, layoutSize) {
         DisplayRequest(context, imageUri) {
             placeholder(ImageUtil.getPlaceHolder(context, 0))
             crossfade()
+            // 按实际布局尺寸解码，避免列表大图全尺寸解码造成内存/IO 峰值
+            if (layoutSize != IntSize.Zero) {
+                resize(
+                    width = minOf(layoutSize.width, MAX_DECODE_SIDE),
+                    height = minOf(layoutSize.height, MAX_DECODE_SIDE),
+                    precision = null,
+                    scale = null
+                )
+            }
             if (!shouldLoad) {
                 depth(Depth.LOCAL)
             }

@@ -41,6 +41,8 @@ import io.baidu.tieba.post.utils.Util
 import io.baidu.tieba.post.utils.appPreferences
 import io.baidu.tieba.post.utils.packageInfo
 import dagger.hilt.android.HiltAndroidApp
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
 import org.litepal.LitePal
 import kotlin.concurrent.thread
 
@@ -85,6 +87,13 @@ class App : Application(), SketchFactory {
         thread {
             BlockManager.init()
             EmoticonManager.init(this@App)
+        }
+        // 预热 DataStore：让迁移与首次磁盘读取在后台完成，
+        // 避免设置/主题等处的同步读取在首次触发时阻塞主线程
+        thread {
+            runCatching {
+                runBlocking { dataStore.data.first() }
+            }
         }
     }
 
@@ -135,6 +144,7 @@ class App : Application(), SketchFactory {
         for (activity in mActivityList) {
             activity.finish()
         }
+        mActivityList.clear()
     }
 
     object Config {
