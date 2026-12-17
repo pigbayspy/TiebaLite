@@ -1,32 +1,15 @@
 package io.baidu.tieba.post.utils;
 
-import android.annotation.SuppressLint;
 import android.content.Context;
-import android.os.Build;
-import android.telephony.TelephonyManager;
 
 public class MobileInfoUtil {
     public static final String DEFAULT_IMEI = "000000000000000";
 
-    @SuppressLint("HardwareIds")
+    /**
+     * 系统自 Android 10 起禁止普通应用读取 IMEI，且项目未申请 READ_PHONE_STATE，
+     * 该值在所有设备上恒为默认值，直接返回常量以删除 IMEI 死代码。
+     */
     public static String getIMEI(Context context) {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            return DEFAULT_IMEI;
-        }
-        try {
-            TelephonyManager telephonyManager = (TelephonyManager) context.getSystemService(Context.TELEPHONY_SERVICE);
-            String imei = null;
-            if (telephonyManager != null) {
-                imei = telephonyManager.getDeviceId();
-            }
-            if (imei == null) {
-                imei = DEFAULT_IMEI;
-            }
-            return imei;
-        } catch (SecurityException e) {
-            return DEFAULT_IMEI;
-        } catch (Exception e) {
-            return DEFAULT_IMEI;
-        }
+        return DEFAULT_IMEI;
     }
 }
