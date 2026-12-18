@@ -1,7 +1,6 @@
 package io.baidu.tieba.post.api.retrofit.converter.gson
 
 import com.google.gson.Gson
-import com.google.gson.TypeAdapter
 import com.google.gson.reflect.TypeToken
 import okhttp3.RequestBody
 import okhttp3.ResponseBody

@@ -138,7 +138,7 @@ fun HistoryListPage(
 
                                     HistoryUtil.TYPE_THREAD -> {
                                         val extra =
-                                            if (it.extras != null) it.extras.fromJson<ThreadHistoryInfoBean>() else null
+                                            it.extras?.fromJson<ThreadHistoryInfoBean>()
                                         navigator.navigate("thread/${it.data.toLong()}")
                                     }
                                 }
@@ -174,7 +174,7 @@ fun HistoryListPage(
 
                                     HistoryUtil.TYPE_THREAD -> {
                                         val extra =
-                                            if (it.extras != null) it.extras.fromJson<ThreadHistoryInfoBean>() else null
+                                            it.extras?.fromJson<ThreadHistoryInfoBean>()
                                         navigator.navigate("thread/${it.data.toLong()}")
                                     }
                                 }

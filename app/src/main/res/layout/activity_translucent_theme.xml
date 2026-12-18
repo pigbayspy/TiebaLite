@@ -269,19 +269,5 @@
                     app:tint="@color/color_text_secondary" />
             </LinearLayout>
         </io.baidu.tieba.post.ui.widgets.theme.TintLinearLayout>
-
-        <FrameLayout
-            android:id="@+id/progress"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            tools:visibility="gone">
-
-            <io.baidu.tieba.post.ui.widgets.theme.TintProgressBar
-                style="@style/Widget.AppCompat.ProgressBar"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:indeterminate="true" />
-        </FrameLayout>
     </androidx.coordinatorlayout.widget.CoordinatorLayout>
 </FrameLayout>

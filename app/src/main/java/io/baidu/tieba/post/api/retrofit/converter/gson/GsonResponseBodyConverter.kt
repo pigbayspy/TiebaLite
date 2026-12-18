@@ -6,7 +6,6 @@ import com.google.gson.TypeAdapter
 import com.google.gson.stream.JsonToken
 import okhttp3.ResponseBody
 import retrofit2.Converter
-import java.io.IOException
 
 internal class GsonResponseBodyConverter<T>(
     private val gson: Gson,

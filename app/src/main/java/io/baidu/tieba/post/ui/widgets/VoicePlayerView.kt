@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.res.ColorStateList
 import android.graphics.ColorFilter
 import android.net.Uri
+import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.text.TextUtils
@@ -13,7 +14,6 @@ import android.view.MenuItem
 import android.view.View
 import android.view.View.OnLongClickListener
 import android.widget.ImageView
-import android.widget.ProgressBar
 import android.widget.RelativeLayout
 import android.widget.TextView
 import androidx.annotation.IntDef
@@ -52,7 +52,6 @@ class VoicePlayerView @JvmOverloads constructor(
     private lateinit var time: TextView
     private lateinit var icon: ImageView
     private lateinit var animationView: LottieAnimationView
-    private lateinit var progressBar: ProgressBar
 
     private var timer: Timer? = null
     private var player: Player? = null
@@ -115,7 +114,9 @@ class VoicePlayerView @JvmOverloads constructor(
         setBackgroundResource(R.drawable.bg_audio)
         setOnClickListener(this)
         setOnLongClickListener(this)
-        foreground = ContextCompat.getDrawable(context, R.drawable.fg_ripple_radius_50dp)
+        if (Build.VERSION.SDK_INT > Build.VERSION_CODES.M) {
+            foreground = ContextCompat.getDrawable(context, R.drawable.fg_ripple_radius_50dp)
+        }
         inflate(context, R.layout.layout_audio, this)
         time = findViewById(R.id.audio_text)
         icon = findViewById(R.id.audio_play_icon)
@@ -127,7 +128,6 @@ class VoicePlayerView @JvmOverloads constructor(
             val callback = LottieValueCallback<ColorFilter>(filter)
             addValueCallback(keyPath, LottieProperty.COLOR_FILTER, callback)
         }
-        progressBar = findViewById(R.id.audio_play_progress)
         reloadView()
     }
 
@@ -219,21 +219,18 @@ class VoicePlayerView @JvmOverloads constructor(
         when (state) {
             STATE_LOADING -> {
                 icon.visibility = GONE
-                progressBar.visibility = VISIBLE
                 animationView.pauseAnimation()
             }
 
             STATE_PLAYING -> {
                 icon.visibility = VISIBLE
                 icon.setImageResource(R.drawable.ic_round_pause_circle_filled_18dp)
-                progressBar.visibility = GONE
                 animationView.playAnimation()
             }
 
             STATE_PAUSING -> {
                 icon.visibility = VISIBLE
                 icon.setImageResource(R.drawable.ic_round_play_circle_filled_18dp)
-                progressBar.visibility = GONE
                 animationView.pauseAnimation()
             }
         }
@@ -362,12 +359,8 @@ class VoicePlayerView @JvmOverloads constructor(
     }
 
     class Player(voicePlayerView: VoicePlayerView) : PlayerInterface(voicePlayerView) {
-        private val mExoPlayer: ExoPlayer
+        private val mExoPlayer: ExoPlayer = Manager.getExoPlayer(voicePlayerView.context)
         private var dataSource: String? = null
-
-        init {
-            mExoPlayer = Manager.getExoPlayer(voicePlayerView.context)
-        }
 
         override fun reset() {
             mExoPlayer.stop()
