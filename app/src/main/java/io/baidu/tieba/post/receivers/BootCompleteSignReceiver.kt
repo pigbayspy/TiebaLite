@@ -6,10 +6,12 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.os.Build
+
 import io.baidu.tieba.post.pendingIntentFlagMutable
 import io.baidu.tieba.post.utils.TiebaUtil
 import io.baidu.tieba.post.utils.Util
 import io.baidu.tieba.post.utils.appPreferences
+
 import java.util.Calendar
 
 class BootCompleteSignReceiver : BroadcastReceiver() {
@@ -17,7 +19,7 @@ class BootCompleteSignReceiver : BroadcastReceiver() {
         if (Intent.ACTION_BOOT_COMPLETED == intent.action) {
             val autoSign = context.appPreferences.autoSign
             if (autoSign) {
-                val autoSignTimeStr = context.appPreferences.autoSignTime
+                val autoSignTimeStr = context.appPreferences.autoSignTime ?: return
                 if (Util.getTimeInMillis(autoSignTimeStr) > System.currentTimeMillis()) {
                     TiebaUtil.initAutoSign(context)
                 } else {
