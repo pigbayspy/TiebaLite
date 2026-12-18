@@ -21,15 +21,6 @@
             android:padding="0dp"
             app:srcCompat="@drawable/ic_round_play_circle_filled_18dp"
             app:tint="@color/default_color_accent" />
-
-        <io.baidu.tieba.post.ui.widgets.theme.TintProgressBar
-            android:id="@+id/audio_play_progress"
-            style="?android:attr/progressBarStyleSmallInverse"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:indeterminate="true"
-            android:visibility="gone"
-            app:progressTint="@color/default_color_primary" />
     </FrameLayout>
 
     <com.airbnb.lottie.LottieAnimationView

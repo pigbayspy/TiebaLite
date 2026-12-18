@@ -6,6 +6,7 @@ import android.content.ContextWrapper
 import android.content.pm.PackageManager
 import android.os.Build
 import androidx.core.content.ContextCompat
+
 import io.baidu.tieba.post.R
 import io.baidu.tieba.post.activities.BaseActivity
 import io.baidu.tieba.post.toastShort

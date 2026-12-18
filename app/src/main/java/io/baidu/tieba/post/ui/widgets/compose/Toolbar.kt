@@ -61,7 +61,7 @@ import io.baidu.tieba.post.utils.StringUtil
 import io.baidu.tieba.post.utils.compose.calcStatusBarColor
 
 @Composable
-fun accountNavIconIfCompact(): (@Composable () -> Unit)? =
+fun accountNavIconIfCompact(): (@Composable () -> Unit) =
     @Composable { AccountNavIcon() }
 
 @Composable

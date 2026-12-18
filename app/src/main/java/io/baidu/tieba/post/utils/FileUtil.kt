@@ -50,8 +50,7 @@ object FileUtil {
         // 允许漫游时下载
         request.setAllowedOverRoaming(false)
         // 设置下载文件保存的路径和文件名
-        val directory: String
-        directory = when (fileType) {
+        val directory: String = when (fileType) {
             FILE_TYPE_VIDEO -> Environment.DIRECTORY_MOVIES
             FILE_TYPE_AUDIO -> Environment.DIRECTORY_PODCASTS
             FILE_TYPE_DOWNLOAD -> Environment.DIRECTORY_DOWNLOADS

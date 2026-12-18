@@ -210,7 +210,7 @@ object ThemeUtil {
     private fun setAppBarFitsSystemWindow(view: View?, appBarFitsSystemWindow: Boolean) {
         if (view == null) return
         if (view is AppBarLayout) {
-            view.setFitsSystemWindows(appBarFitsSystemWindow)
+            view.fitsSystemWindows = appBarFitsSystemWindow
             view.clipToPadding = !appBarFitsSystemWindow
             return
         }
