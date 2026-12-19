@@ -2,6 +2,7 @@ package io.baidu.tieba.post.activities
 
 import android.annotation.SuppressLint
 import android.app.Activity
+import android.app.Dialog
 import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Color
@@ -9,39 +10,11 @@ import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.view.MenuItem
-import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.SeekBar
 import android.widget.SeekBar.OnSeekBarChangeListener
-import androidx.coordinatorlayout.widget.CoordinatorLayout
-import androidx.core.content.ContextCompat
-import androidx.core.text.HtmlCompat
-import androidx.palette.graphics.Palette
-import androidx.recyclerview.widget.RecyclerView
-import com.github.panpf.sketch.request.DisplayRequest
-import com.github.panpf.sketch.request.DisplayResult
-import com.github.panpf.sketch.request.LoadRequest
-import com.github.panpf.sketch.request.LoadResult
-import com.github.panpf.sketch.request.execute
-import com.github.panpf.sketch.resize.Scale
-import com.google.android.material.bottomsheet.BottomSheetBehavior
-import io.baidu.tieba.post.utils.applySystemBarStyle
-import io.baidu.tieba.post.*
-import io.baidu.tieba.post.App.Companion.translucentBackground
-import io.baidu.tieba.post.adapters.TranslucentThemeColorAdapter
-import io.baidu.tieba.post.components.MyLinearLayoutManager
-import io.baidu.tieba.post.components.dividers.HorizontalSpacesDecoration
-import io.baidu.tieba.post.components.transformations.SketchBlurTransformation
-import io.baidu.tieba.post.interfaces.OnItemClickListener
-import io.baidu.tieba.post.ui.common.theme.utils.ThemeUtils
-import io.baidu.tieba.post.ui.widgets.theme.TintMaterialButton
-import io.baidu.tieba.post.utils.*
-import io.baidu.tieba.post.utils.ThemeUtil.TRANSLUCENT_THEME_DARK
-import io.baidu.tieba.post.utils.ThemeUtil.TRANSLUCENT_THEME_LIGHT
-import io.baidu.tieba.post.utils.extension.toArgbHexString
-import com.yalantis.ucrop.UCrop
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.sizeIn
@@ -55,16 +28,54 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color as ComposeColor
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.unit.dp
+import androidx.coordinatorlayout.widget.CoordinatorLayout
+import androidx.core.content.ContextCompat
+import androidx.core.text.HtmlCompat
+import androidx.palette.graphics.Palette
+import androidx.recyclerview.widget.RecyclerView
+import com.github.panpf.sketch.request.DisplayRequest
+import com.github.panpf.sketch.request.DisplayResult
+import com.github.panpf.sketch.request.LoadRequest
+import com.github.panpf.sketch.request.LoadResult
+import com.github.panpf.sketch.request.execute
+import com.github.panpf.sketch.resize.Scale
 import com.godaddy.android.colorpicker.HsvColor
 import com.godaddy.android.colorpicker.harmony.ColorHarmonyMode
 import com.godaddy.android.colorpicker.harmony.HarmonyColorPicker
-import android.app.Dialog
+import com.google.android.material.bottomsheet.BottomSheetBehavior
+import com.yalantis.ucrop.UCrop
+import io.baidu.tieba.post.App
+import io.baidu.tieba.post.App.Companion.translucentBackground
+import io.baidu.tieba.post.R
+import io.baidu.tieba.post.adapters.TranslucentThemeColorAdapter
+import io.baidu.tieba.post.components.MyLinearLayoutManager
+import io.baidu.tieba.post.components.dividers.HorizontalSpacesDecoration
+import io.baidu.tieba.post.components.transformations.SketchBlurTransformation
+import io.baidu.tieba.post.dpToPx
+import io.baidu.tieba.post.enableChangingLayoutTransition
+import io.baidu.tieba.post.interfaces.OnItemClickListener
+import io.baidu.tieba.post.toastShort
+import io.baidu.tieba.post.ui.common.theme.utils.ThemeUtils
+import io.baidu.tieba.post.ui.widgets.theme.TintMaterialButton
+import io.baidu.tieba.post.utils.ColorUtils
+import io.baidu.tieba.post.utils.ImageCacheUtil
+import io.baidu.tieba.post.utils.ImageUtil
+import io.baidu.tieba.post.utils.PermissionUtils
+import io.baidu.tieba.post.utils.PickMediasRequest
+import io.baidu.tieba.post.utils.ThemeUtil
+import io.baidu.tieba.post.utils.ThemeUtil.TRANSLUCENT_THEME_DARK
+import io.baidu.tieba.post.utils.ThemeUtil.TRANSLUCENT_THEME_LIGHT
+import io.baidu.tieba.post.utils.applySystemBarStyle
+import io.baidu.tieba.post.utils.extension.toArgbHexString
+import io.baidu.tieba.post.utils.registerPickMediasLauncher
+import io.baidu.tieba.post.utils.requestPermission
+import io.baidu.tieba.post.utils.shouldUsePhotoPicker
 import kotlinx.coroutines.launch
 import java.io.File
+import androidx.compose.ui.graphics.Color as ComposeColor
 
 class TranslucentThemeActivity : BaseActivity(), View.OnClickListener, OnSeekBarChangeListener {
     private var mUri: Uri? = null
@@ -73,8 +84,6 @@ class TranslucentThemeActivity : BaseActivity(), View.OnClickListener, OnSeekBar
     private var mPalette: Palette? = null
 
     val mSelectColor: View by lazy { findViewById(R.id.select_color) }
-
-    val mProgress: View by lazy { findViewById(R.id.progress) }
 
     val darkColorBtn: TintMaterialButton by lazy { findViewById(R.id.dark_color) }
 
@@ -106,11 +115,9 @@ class TranslucentThemeActivity : BaseActivity(), View.OnClickListener, OnSeekBar
     }
 
     private fun launchUCrop(sourceUri: Uri) {
-        mProgress.visibility = View.VISIBLE
         launch {
             val result = LoadRequest(this@TranslucentThemeActivity, sourceUri.toString()).execute()
             if (result is LoadResult.Success) {
-                mProgress.visibility = View.GONE
                 val file =
                     ImageUtil.bitmapToFile(result.bitmap, File(cacheDir, "origin_background.jpg"))
                 val sourceFileUri = Uri.fromFile(file)
@@ -158,7 +165,6 @@ class TranslucentThemeActivity : BaseActivity(), View.OnClickListener, OnSeekBar
                     })
                     .start(this@TranslucentThemeActivity)
             } else if (result is LoadResult.Error) {
-                mProgress.visibility = View.GONE
                 toastShort(R.string.text_load_failed)
             }
         }
@@ -178,10 +184,8 @@ class TranslucentThemeActivity : BaseActivity(), View.OnClickListener, OnSeekBar
     }
 
     private fun refreshBackground() {
-        mProgress.visibility = View.VISIBLE
         if (mUri == null) {
             findViewById<View>(R.id.background).setBackgroundColor(Color.BLACK)
-            mProgress.visibility = View.GONE
             return
         }
         launch {
@@ -197,7 +201,6 @@ class TranslucentThemeActivity : BaseActivity(), View.OnClickListener, OnSeekBar
                 mPalette = Palette.from(ImageUtil.drawableToBitmap(result.drawable)).generate()
                 mTranslucentThemeColorAdapter.setPalette(mPalette)
                 mSelectColor.visibility = View.VISIBLE
-                mProgress.visibility = View.GONE
             }
         }
     }
@@ -261,8 +264,6 @@ class TranslucentThemeActivity : BaseActivity(), View.OnClickListener, OnSeekBar
             progress = this@TranslucentThemeActivity.blur
             setOnSeekBarChangeListener(this@TranslucentThemeActivity)
         }
-        mProgress.setOnTouchListener { _: View?, _: MotionEvent? -> true }
-        mProgress.visibility = View.GONE
         val file = File(filesDir, "cropped_background.jpg")
         if (file.exists()) {
             mUri = Uri.fromFile(file)
@@ -352,7 +353,6 @@ class TranslucentThemeActivity : BaseActivity(), View.OnClickListener, OnSeekBar
                 oldFile.delete()
             }
         }
-        mProgress.visibility = View.VISIBLE
         launch {
             val result = DisplayRequest(this@TranslucentThemeActivity, mUri.toString()) {
                 resizeScale(Scale.CENTER_CROP)
@@ -451,7 +451,6 @@ class TranslucentThemeActivity : BaseActivity(), View.OnClickListener, OnSeekBar
                         ThemeUtil.switchTheme(ThemeUtil.THEME_TRANSLUCENT, false)
                         toastShort(R.string.toast_save_pic_success)
                         translucentBackground = null
-                        mProgress.visibility = View.GONE
                         finish()
                     }
                 })
