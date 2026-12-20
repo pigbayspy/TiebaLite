@@ -41,7 +41,7 @@ public class ColorStateListUtils {
             final String file = value.string.toString();
             if (file.endsWith("xml")) {
                 try (XmlResourceParser rp = context.getResources().getAssets().openXmlResourceParser(
-                    value.assetCookie, file);) {
+                    value.assetCookie, file)) {
                     final AttributeSet attrs = Xml.asAttributeSet(rp);
                     int type;
 
