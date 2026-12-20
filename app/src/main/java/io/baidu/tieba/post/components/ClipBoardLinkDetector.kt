@@ -16,6 +16,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import org.intellij.lang.annotations.RegExp
 import java.util.regex.Pattern
+import androidx.core.net.toUri
 
 open class ClipBoardLink(
     val url: String,
@@ -73,7 +74,7 @@ object ClipBoardLinkDetector : Application.ActivityLifecycleCallbacks {
     }
 
     private fun parseLink(url: String): ClipBoardLink? {
-        val uri = Uri.parse(url)
+        val uri = url.toUri()
         if (!isTiebaDomain(uri.host)) {
             return null
         }
