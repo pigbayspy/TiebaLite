@@ -77,15 +77,9 @@ object ImageCacheUtil {
      */
     fun getCacheSize(context: Context): String {
         try {
-            val glideCacheSize = getFolderSize(
-                File(
-                    context.cacheDir,
-                    DEFAULT_DISK_CACHE_DIR
-                )
-            ).toDouble()
             val shareCacheSize = getFolderSize(File(context.cacheDir, ".shareTemp")).toDouble()
             val sketchCacheSize = context.sketch.run { downloadCache.size + resultCache.size }
-            return getFormatSize(glideCacheSize + shareCacheSize + sketchCacheSize)
+            return getFormatSize(shareCacheSize + sketchCacheSize)
         } catch (e: Exception) {
             Log.w("ImageCacheUtil", "getCacheSize failed", e)
         }

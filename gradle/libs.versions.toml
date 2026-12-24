@@ -9,7 +9,6 @@ sketch = "3.3.0"
 composeBom = "2024.12.01"
 coroutines = "1.7.3"
 media3 = "1.4.1"
-glide = "4.16.0"
 
 [libraries]
 # AndroidX
@@ -81,11 +80,6 @@ retrofit-core = { group = "com.squareup.retrofit2", name = "retrofit", version =
 retrofit-converter-wire = { group = "com.squareup.retrofit2", name = "converter-wire", version = "2.9.0" }
 okhttp-core = { group = "com.squareup.okhttp3", name = "okhttp", version = "4.12.0" }
 wire-runtime = { group = "com.squareup.wire", name = "wire-runtime", version.ref = "wire" }
-
-# Glide
-glide-core = { group = "com.github.bumptech.glide", name = "glide", version.ref = "glide" }
-glide-okhttp-integration = { group = "com.github.bumptech.glide", name = "okhttp3-integration", version.ref = "glide" }
-glide-ksp = { group = "com.github.bumptech.glide", name = "ksp", version.ref = "glide" }
 
 # Misc
 godaddy-colorpicker = { group = "com.godaddy.android.colorpicker", name = "compose-color-picker", version = "0.7.0" }

@@ -13,7 +13,7 @@ TiebaLite（贴吧 Lite）是**非官方**百度贴吧 Android 客户端，GPL v
 - 语言/UI：Kotlin 2.0.21 + Jetpack Compose（BOM 2024.12.01，Material 2）
 - 构建：AGP 8.7.3 / Gradle 8.9；依赖用 Version Catalog（`gradle/libs.versions.toml`）
 - 网络：Retrofit + OkHttp + Wire（proto 位于 `app/src/main/protos`）+ Gson / kotlinx.serialization
-- DI：Hilt；图片：Sketch（主）、Glide（遗留）；数据库：LitePal
+- DI：Hilt；图片：Sketch；数据库：LitePal
 - 兼容：minSdk 21（仅保证可编译）；**运行目标为 Android 15（API 35）及以上系统**（Android 15/16/…），采用 edge-to-edge + WindowInsets 适配
 
 ## 目录结构

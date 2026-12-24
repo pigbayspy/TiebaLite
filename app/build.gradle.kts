@@ -251,11 +251,6 @@ dependencies {
     implementation(libs.androidx.window)
     implementation(libs.androidx.startup)
 
-    //Glide
-    implementation(libs.glide.core)
-    ksp(libs.glide.ksp)
-    implementation(libs.glide.okhttp.integration)
-
     implementation(libs.google.material)
 
     implementation(libs.okhttp.core)
