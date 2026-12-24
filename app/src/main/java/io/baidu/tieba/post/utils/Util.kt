@@ -39,7 +39,7 @@ object Util {
         return color
     }
 
-    fun canLoadGlide(context: Context?): Boolean {
+    fun canLoadImage(context: Context?): Boolean {
         if (context is Activity) {
             return !context.isDestroyed
         }
