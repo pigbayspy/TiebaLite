@@ -1,6 +1,5 @@
 package io.baidu.tieba.post.utils
 
-import android.app.Activity
 import android.content.Context
 import androidx.annotation.AttrRes
 import androidx.annotation.ColorInt
@@ -37,13 +36,6 @@ object Util {
             context.resources.getColor(defaultColor))
         typedArray.recycle()
         return color
-    }
-
-    fun canLoadImage(context: Context?): Boolean {
-        if (context is Activity) {
-            return !context.isDestroyed
-        }
-        return context != null
     }
 
     fun getTimeInMillis(timeStr: String): Long {
