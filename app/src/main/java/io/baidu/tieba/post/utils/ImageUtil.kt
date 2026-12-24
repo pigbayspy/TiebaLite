@@ -1,6 +1,7 @@
 package io.baidu.tieba.post.utils
 
 import android.annotation.SuppressLint
+import android.app.Activity
 import android.content.ContentValues
 import android.content.Context
 import android.content.Intent
@@ -376,7 +377,8 @@ object ImageUtil {
         skipNetworkCheck: Boolean,
         noTransition: Boolean,
     ) {
-        if (!Util.canLoadImage(imageView.context)) {
+        val context = imageView.context ?: return
+        if (context is Activity && context.isDestroyed) {
             return
         }
         if (isNightMode()) {
